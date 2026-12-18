@@ -300,7 +300,8 @@ Implementation language: JavaScript (Node.js 22 LTS, `engines.node` `>=22.12.0`,
     - All fixed text in Spanish; Placeholder_Config and Content_Config values passed through verbatim (escaped); copy `assets/` and client files into `dist/`; templates follow the style chosen in task 0.2
     - _Requirements: 4.5, 5.1, 5.2, 5.3, 5.5, 5.6, 6.1, 7.1, 7.3, 7.4, 7.5, 9.1, 9.3, 9.4, 10.1, 10.2, 10.4, 12.1, 12.2, 12.3, 12.7, 12.9, 12.10, 13.1, 13.2, 13.3, 13.4, 13.5, 13.6, 13.7, 14.1, 14.3, 14.4, 14.5, 14.7, 14.8, 14.10, 14.11, 14.13, 14.14, 14.15, 14.17, 14.18, 14.23, 14.24, 14.26, 14.27, 14.28, 14.29, 14.30, 18.1, 18.2, 18.3, 18.4, 18.6, 18.7, 18.8, 19.4, 20.2, 20.4, 20.11, 20.18, 20.19, 20.22, 26.5_
 
-  - [~] 8.2 Write property tests for rendering
+  - [ ] 8.2 Write property tests for rendering
+    - _Deferred (lean plan, 2026-12-18): not needed for v1; the smoke tests in `tests/render/` and `tests/security/renderedSite.test.js` cover the essentials. See docs/spec-review.md._
     - **Property 12: Rendered catalog contains exactly one card per dog, with photo, name and link to its page**
     - **Property 14: Every rendered photo has alternative text containing the dog's name**
     - **Property 19: Placeholder configuration values pass through to rendered output unchanged**
@@ -313,7 +314,8 @@ Implementation language: JavaScript (Node.js 22 LTS, `engines.node` `>=22.12.0`,
     - Filter panel has the three filters with the four year-based ranges ("Menos de 1 año", "1-2 años", "3-5 años", "Más de 5 años"), Adoption page has at most 5 steps, the embedded form iframe (`src` with `embedded=true`, `sandbox`, `referrerpolicy`), the visible "Quiero adoptar" fallback link and the contact mailto (To `adopciones.ass@gmail.com`, BCC `ppp.sensesostre@gmail.com`), and renders no iframe when the adoption URL is not on `docs.google.com/forms/`; How_To_Help page has the default block order (Acoge, Adopta, Dona with Bizum, transferencia and Material, Merch, Amazon wish list, Ven a ayudar), the Acoge mailto with subject "Quiero ser casa de acogida" and the foster form link, the Adopta link to `adopta.html` without `target`, the Material list, the merch buttons and the "Ven al refugio" link to https://forms.gle/1dnnH9YYvGz8Ch7y8; Dog_Card and Dog_Page show the age only when present; the "Quiero adoptar" button of a Dog_Page links to the Adoption_Form_URL; form links open in a new tab; logo exists; the texts "Échanos una pata" and "Ellos te esperan" appear nowhere in the generated site
     - _Requirements: 5.6, 6.1, 6.4, 7.1, 7.4, 7.5, 7.6, 12.2, 13.1, 13.3, 13.5, 13.6, 13.7, 14.4, 14.15, 14.23, 14.24, 14.27, 14.28, 14.29, 14.30, 14.32_
 
-  - [~] 8.4 [security] Write property test for credential-free output
+  - [x] 8.4 [security] Write property test for credential-free output
+    - _Replaced (lean plan, 2026-12-18) by the rendered-site security test `tests/security/renderedSite.test.js`._
     - **Property 3: Generated output never contains credential values**
     - Run the generator with mocked APIs and scan all files in the output directory
     - **Validates: Requirements 2.2**
@@ -323,7 +325,8 @@ Implementation language: JavaScript (Node.js 22 LTS, `engines.node` `>=22.12.0`,
     - Render all Dog_Pages from the generator render step; template follows the style chosen in task 0.2
     - _Requirements: 5.4, 15.1, 15.3, 15.4, 15.5, 15.6, 15.7, 16.1, 16.2, 16.3, 16.4, 16.5, 16.7, 16.8, 17.2, 17.7, 20.2, 20.14_
 
-  - [~] 8.6 Write property tests for Dog_Page and link integrity
+  - [ ] 8.6 Write property tests for Dog_Page and link integrity
+    - _Deferred (lean plan, 2026-12-18): not needed for v1; the smoke tests in `tests/render/` and `tests/security/renderedSite.test.js` cover the essentials. See docs/spec-review.md._
     - **Property 35: Dog page contains all required content and actions**
     - **Property 38: Internal links and assets resolve**
     - Include dogs with exactly one photo and assert the Dog_Page has a single static `<img>` and no gallery container or previous/next controls
@@ -331,13 +334,15 @@ Implementation language: JavaScript (Node.js 22 LTS, `engines.node` `>=22.12.0`,
     - Property 38 runs on the full site: the six top-level pages (`index.html`, `manada.html`, `perros.html`, `adopta.html`, `ayuda.html`, `faq.html`) and every Dog_Page, with zero, one and several Hero_Photos and Volunteer_Photos; nav links, Brand_Link, the Front_Page call to action, Internal_Page_Links and every image resolve
     - **Validates: Requirements 5.3, 5.4, 5.6, 8.1, 12.5, 12.9, 14.28, 15.1, 15.3, 15.5, 15.6, 15.7, 16.1, 16.7, 16.8, 17.2, 23.1, 25.1**
 
-  - [~] 8.7 Write property tests for navigation and global elements
+  - [ ] 8.7 Write property tests for navigation and global elements
+    - _Deferred (lean plan, 2026-12-18): not needed for v1; the smoke tests in `tests/render/` and `tests/security/renderedSite.test.js` cover the essentials. See docs/spec-review.md._
     - **Property 33: Every page shows the five-link navigation with the right current page**
     - **Property 34: Every page shows brand, contact, Instagram and TikTok elements**
     - Assert on every page (including `index.html`, `manada.html` and `faq.html`): five nav links in order manada, perros, adopta, ayuda, faq with the configured labels; `aria-current` on the current Section_Page, on perros for Dog_Pages and on none for the Front_Page; Menu_Button with `aria-controls` and `aria-expanded`; Brand_Link to `index.html`; header Instagram and TikTok icon links with non-empty `aria-label`, footer "Instagram" and "TikTok" labelled buttons, same target URLs, `target="_blank"` with `rel` containing `noopener noreferrer`; the Who_We_Are page also has the "Conoce nuestro día a día" button and the TikTok button
     - **Validates: Requirements 8.5, 8.6, 8.7, 9.1, 9.4, 12.1, 12.2, 12.3, 12.4, 12.5, 12.7, 12.9, 12.10, 18.1, 18.2, 18.3, 18.4, 18.6, 18.7, 18.8**
 
-  - [~] 8.8 [security] Write property tests for escaping, CSP and link attributes
+  - [x] 8.8 [security] Write property tests for escaping, CSP and link attributes
+    - _Replaced (lean plan, 2026-12-18) by the rendered-site security test `tests/security/renderedSite.test.js`._
     - **Property 31: HTML escaping neutralizes markup in any context**
     - **Property 32: Every page declares a restrictive CSP**
     - **Property 39: Links that open a new tab or leave the site carry noopener noreferrer**
@@ -346,13 +351,15 @@ Implementation language: JavaScript (Node.js 22 LTS, `engines.node` `>=22.12.0`,
     - Extend Property 39 to the header and footer Instagram and TikTok links, the Who_We_Are buttons (including "¿Sigues interesado?"), the Adoption page fallback link, every external Help_Block link and every FAQ answer link; Property 32 also covers `index.html`, `manada.html` and `faq.html` (`frame-src 'none'` unless an Instagram feed is rendered on `manada.html`)
     - **Validates: Requirements 5.5, 7.4, 8.7, 8.10, 13.4, 13.5, 13.6, 14.17, 14.26, 18.8, 20.2, 20.4, 20.11, 20.14, 20.18, 25.6**
 
-  - [~] 8.9 [security] Write property test for the Bizum donation block
+  - [ ] 8.9 [security] Write property test for the Bizum donation block
+    - _Deferred (lean plan, 2026-12-18): not needed for v1; the smoke tests in `tests/render/` and `tests/security/renderedSite.test.js` cover the essentials. See docs/spec-review.md._
     - **Property 41: Bizum values pass through unchanged and escaped, and the donation link carries safe attributes**
     - Generate arbitrary identifier and concept strings (including markup characters) and assert the rendered `ayuda.html` shows them HTML-escaped with no injected elements; assert the donation link exists only when a URL is configured and then has the escaped `href`, `target="_blank"` and `rel` containing `noopener` and `noreferrer`; assert a non-https Bizum URL makes `assertConfigUrls` throw naming `donations.bizum.url`
     - Add unit tests: placeholder values rendered as given, no link without URL, identifier visible as text in both cases, Spanish call to donate and "Copiar" button present
     - **Validates: Requirements 14.5, 14.6, 14.7, 14.8, 14.10, 14.11, 14.12, 20.2, 20.4, 20.5**
 
-  - [~] 8.10 [security] Write property test for Help_Blocks rendering and link safety
+  - [ ] 8.10 [security] Write property test for Help_Blocks rendering and link safety
+    - _Deferred (lean plan, 2026-12-18): not needed for v1; the smoke tests in `tests/render/` and `tests/security/renderedSite.test.js` cover the essentials. See docs/spec-review.md._
     - **Property 43: Help blocks render in configuration order with escaped values and safe links**
     - Generate arbitrary non-empty lists of Help_Blocks of the known types (`acoge`, `donate` with random ordered `subBlocks` of bizum, bank and material, `merch`, `links` with external and internal links) with hostile titles, texts, labels, Material_Items and https URLs; assert blocks and sub-blocks appear in list order, text is HTML-escaped and creates no element or attribute, Material_Items render as list items in order, every external link is an anchor with the escaped `href`, `target="_blank"` and `rel` containing `noopener` and `noreferrer`, every Internal_Page_Link has the page file name as `href` and no `target`, the Acoge block has the mailto to the Contact_Email with subject "Quiero ser casa de acogida", the merch block has exactly Calendario, Tote bag and Sudadera, the bank sub-block shows IBAN, beneficiary and concept as escaped selectable text plus a copy button; assert a non-https link URL makes `assertConfigUrls` throw naming the field path and an invalid `page` is rejected naming the field
     - Add unit tests for the default configuration: block order Acoge, Adopta, Dona (Bizum, transferencia, Material), Merch, Amazon wish list, Ven a ayudar; "Ven al refugio" links to https://forms.gle/1dnnH9YYvGz8Ch7y8; the wish list links to the real Amazon URL; reordering the configured list reorders the rendered blocks without code changes
@@ -363,7 +370,8 @@ Implementation language: JavaScript (Node.js 22 LTS, `engines.node` `>=22.12.0`,
     - Without JavaScript only the first slide shows, so the page works as a static image
     - _Requirements: 10.4, 23.1, 23.4, 23.5, 23.6, 23.7, 23.13, 23.14, 26.1_
 
-  - [~] 8.12 Write unit tests for the Front_Page
+  - [ ] 8.12 Write unit tests for the Front_Page
+    - _Deferred (lean plan, 2026-12-18): not needed for v1; the smoke tests in `tests/render/` and `tests/security/renderedSite.test.js` cover the essentials. See docs/spec-review.md._
     - 3 Hero_Photos: one visible slide, three native buttons with Spanish accessible names, live status; 1 Hero_Photo: static image, no controls; 0: placeholder hero image, no controls; headline and call to action from the Content_Config, call to action `href` is `perros.html`; every hero `<img>` has the configured `alt`; no nav link has `aria-current`
     - _Requirements: 12.10, 23.1, 23.4, 23.5, 23.6, 23.7, 23.13, 23.14_
 
@@ -371,7 +379,8 @@ Implementation language: JavaScript (Node.js 22 LTS, `engines.node` `>=22.12.0`,
     - `src/render/renderManada.js`: render `manada.html` with the shared layout, in order: the volunteer grid (`<figure>` per Volunteer_Photo with `srcset`, `alt` = Volunteer_Caption or "Voluntario/a de Animals Sense Sostre", `<figcaption>` only for a non-empty caption; grid omitted when there are no Volunteer_Photos), "Qué hacemos" (`manada.queHacemos`), "¿Te unes?" (`manada.teUnes.intro` and a `<ul>` of `manada.teUnes.requirements` in order), "¿Sigues interesado?" (`manada.siguesInteresado.text` and a button to `forms.volunteer` with `target="_blank"` and `rel="noopener noreferrer"`); then the "Conoce nuestro día a día" Instagram button, the TikTok button and the optional Instagram feed iframe
     - _Requirements: 8.1, 8.2, 8.3, 8.4, 8.5, 8.6, 8.7, 8.8, 8.9, 8.10, 8.11, 8.12, 9.5, 9.6, 20.22_
 
-  - [~] 8.14 Write unit tests for the Who_We_Are page
+  - [ ] 8.14 Write unit tests for the Who_We_Are page
+    - _Deferred (lean plan, 2026-12-18): not needed for v1; the smoke tests in `tests/render/` and `tests/security/renderedSite.test.js` cover the essentials. See docs/spec-review.md._
     - Block order (grid, Qué hacemos, ¿Te unes?, ¿Sigues interesado?), requirements list in config order, "¿Sigues interesado?" button `href` equals https://forms.gle/1dnnH9YYvGz8Ch7y8 with `target="_blank"` and `rel="noopener noreferrer"`, Instagram and TikTok buttons present; `Ana_y_Luis.jpg` renders the caption "Ana y Luis" as `<figcaption>` and `alt`, `_grupo.jpg` renders no `<figcaption>` and the generic `alt`; a hostile caption (`<img onerror=x>`) is escaped; zero Volunteer_Photos renders the other blocks without the grid
     - Rendering half of Property 46: for generated file names the `<figcaption>` and `alt` equal the escaped caption
     - _Requirements: 8.1, 8.4, 8.8, 8.9, 8.10, 8.11, 8.12, 20.22, 24.4, 24.5_
@@ -380,7 +389,8 @@ Implementation language: JavaScript (Node.js 22 LTS, `engines.node` `>=22.12.0`,
     - `src/render/renderFaq.js`: render `faq.html` with the shared layout: an `<h1>` and one `<details class="faq-item">` per FAQ_Entry in configuration order, without the `open` attribute, with `<summary>` holding the escaped question and the content holding the escaped answer (blank lines split paragraphs) and the optional links as anchors with `target="_blank"` and `rel="noopener noreferrer"`
     - _Requirements: 10.5, 20.22, 20.23, 25.1, 25.2, 25.3, 25.6_
 
-  - [~] 8.16 [security] Write property and rendering tests for the FAQ_Page
+  - [ ] 8.16 [security] Write property and rendering tests for the FAQ_Page
+    - _Deferred (lean plan, 2026-12-18): not needed for v1; the smoke tests in `tests/render/` and `tests/security/renderedSite.test.js` cover the essentials. See docs/spec-review.md._
     - **Property 49: FAQ entries render in order as collapsed details with escaped text and safe links**
     - Generate ordered FAQ lists with hostile questions, answers and link labels and https links; assert one closed `<details>` per entry in order, one `<summary>` with the escaped question, escaped answer, no injected element or attribute, safe link attributes; a non-https link fails naming `faq[i].links[j].url`; an empty question or answer fails naming the entry
     - Rendering unit tests with the default Content_Config: the four initial entries appear in order ("¿Qué significa PPP?", "¿Qué licencia necesito para adoptar un PPP?", the PPP law requirements entry, "Consejos para convivir con un PPP"), all collapsed, and the FAQ nav link has `aria-current="page"`
@@ -402,19 +412,22 @@ Implementation language: JavaScript (Node.js 22 LTS, `engines.node` `>=22.12.0`,
     - All controls reachable and operable via keyboard; no `innerHTML` with data, no inline handlers
     - _Requirements: 6.5, 6.6, 6.7, 6.8, 9.7, 10.5, 12.7, 12.8, 14.9, 14.19, 15.4, 15.7, 17.9, 23.7, 23.8, 23.9, 23.10, 23.11, 23.12_
 
-  - [~] 9.3 Write property test for gallery navigation
+  - [ ] 9.3 Write property test for gallery navigation
+    - _Deferred (lean plan, 2026-12-18): not needed for v1; the smoke tests in `tests/render/` and `tests/security/renderedSite.test.js` cover the essentials. See docs/spec-review.md._
     - **Property 15: Gallery navigation reaches every photo of a multi-photo Dog_Page and a single-photo Dog_Page has no gallery controls**
     - Cover both cases: N greater than 1 (cycling reaches every photo) and N equal to 1 (static image, no gallery controls or viewer)
     - **Validates: Requirements 15.4, 15.7**
 
-  - [~] 9.4 Write unit tests for client behavior
+  - [ ] 9.4 Write unit tests for client behavior
+    - _Deferred (lean plan, 2026-12-18): not needed for v1; the smoke tests in `tests/render/` and `tests/security/renderedSite.test.js` cover the essentials. See docs/spec-review.md._
     - "No dogs found" message on empty filter result, keyboard operation of navigation, filters, gallery and buttons, embed failure leaves page and Instagram link intact, "Copiar" buttons write the Bizum_Identifier and the IBAN to a mocked clipboard, single-photo Dog_Page renders a static image and the client script attaches no gallery behavior
     - Menu_Button with a mocked 375px `matchMedia`: nav hidden on load, activation shows it and sets `aria-expanded="true"`, second activation hides it, Escape closes it and focuses the button; with a mocked 1024px `matchMedia` the nav stays visible
     - Hero_Carousel with fake timers: without reduced motion the slide advances after 6 seconds; with mocked `prefers-reduced-motion: reduce` no timer runs and only the buttons change slides; "Pausar" stops autoplay and switches the label to "Reanudar"; focus inside the carousel stops autoplay; keyboard Enter/Space on the three buttons works; a single-photo Front_Page gets no carousel behavior
     - FAQ accordion: each `<summary>` is focusable and toggles its `<details>` with Enter and Space (native behavior, no script)
     - _Requirements: 6.7, 9.7, 10.5, 12.7, 12.8, 14.9, 14.19, 15.7, 17.9, 23.5, 23.7, 23.8, 23.9, 23.10, 23.11, 25.2_
 
-  - [~] 9.5 Write unit tests for the monochrome style direction
+  - [ ] 9.5 Write unit tests for the monochrome style direction
+    - _Deferred (lean plan, 2026-12-18): not needed for v1; the smoke tests in `tests/render/` and `tests/security/renderedSite.test.js` cover the essentials. See docs/spec-review.md._
     - Read `src/client/styles.css` and the placeholder SVGs in `assets/`. Assert that no `filter`, `backdrop-filter` or `mix-blend-mode` declaration applies to `img` or `video` selectors and that no `grayscale(`, `sepia(` or `saturate(` function appears anywhere in the stylesheet
     - Assert that every colour value in the stylesheet and in the placeholder SVGs is black, white or a neutral grey (equal red, green and blue channels, or zero saturation), including named colours, hex, `rgb()` and `hsl()` values
     - Assert that every text/background pair declared in the palette custom properties has a contrast ratio of at least 4.5:1, computed with the WCAG relative luminance formula
@@ -426,13 +439,14 @@ Implementation language: JavaScript (Node.js 22 LTS, `engines.node` `>=22.12.0`,
     - `src/client/carousel.js` (pure, browser-compatible ES module): state `{ index, count, paused, reducedMotion, hovered, focused }`, `next` (wraps to 0), `previous` (wraps to count - 1), `togglePause`, `shouldAutoplay` (true only when count > 1 and not reducedMotion, paused, hovered or focused), `AUTOPLAY_MS = 6000`
     - _Requirements: 23.4, 23.8, 23.9, 23.10, 23.11, 23.12_
 
-  - [~] 9.7 Write property tests for the carousel
+  - [ ] 9.7 Write property tests for the carousel
+    - _Deferred (lean plan, 2026-12-18): not needed for v1; the smoke tests in `tests/render/` and `tests/security/renderedSite.test.js` cover the essentials. See docs/spec-review.md._
     - **Property 47: Carousel navigation cycles through every Hero_Photo and previous inverts next**
     - **Property 48: Carousel autoplay runs only when motion is allowed and nothing pauses it**
     - Generate counts from 2 to 50, random start indexes and all flag combinations; for N = 1 and N = 0 use the Front_Page renderer and assert no controls (static image or placeholder)
     - **Validates: Requirements 23.4, 23.5, 23.6, 23.8, 23.9, 23.10, 23.11, 23.12**
 
-- [~] 10. Checkpoint - Ensure all tests pass
+- [x] 10. Checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 11. CLI wiring and workflow
