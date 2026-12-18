@@ -1,0 +1,8 @@
+{
+  "_comment": "Datos de DEMOSTRACIÓN (ficticios) para `npm run build:demo`. No son perros reales del refugio.",
+  "values": [
+    ["Nombre", "Sexo", "Edad", "Tamaño", "Raza", "Año de llegada", "Descripción", "Instagram"],
+    ["Roïbos", "macho", "5", "Grande", "American Staffordshire Terrier", "2021", "[DEMO] Perro de ejemplo: le encanta jugar con la pelota.", ""],
+    ["Luna", "hembra", "3", "Mediano", "American Pit Bull Terrier", "2024", "[DEMO] Perra de ejemplo: tranquila y cariñosa.", ""]
+  ]
+}
