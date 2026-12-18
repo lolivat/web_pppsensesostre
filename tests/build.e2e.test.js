@@ -47,6 +47,14 @@ describe('runBuild with demo adapters', () => {
     expect(logged.some((line) => line.includes('fotos_old'))).toBe(true);
   });
 
+  it('skips the volunteer photos while volunteerGrid is off (no names published)', async () => {
+    const { readdir } = await import('node:fs/promises');
+    const images = await readdir(path.join(outDir, 'images'));
+    expect(images.some((name) => name.startsWith('voluntario'))).toBe(false);
+    const manada = await readFile(path.join(outDir, 'manada.html'), 'utf8');
+    expect(manada).not.toContain('voluntario-1');
+  });
+
   it('renders the dog data from the Sheet', async () => {
     const html = await readFile(path.join(outDir, 'dogs/roibos.html'), 'utf8');
     expect(html).toContain('Roïbos');

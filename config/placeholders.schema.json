@@ -91,7 +91,14 @@
         }
       }
     },
-    "logoPath": { "type": "string", "pattern": "^assets/[A-Za-z0-9_-]+(\\.[A-Za-z0-9_-]+)*\\.(svg|png|jpg|jpeg|webp)$" }
+    "logoPath": { "type": "string", "pattern": "^assets/[A-Za-z0-9_-]+(\\.[A-Za-z0-9_-]+)*\\.(svg|png|jpg|jpeg|webp)$" },
+    "volunteerGrid": {
+      "type": "object",
+      "$comment": "Optional. Volunteer photo grid with names on manada.html. Off by default (GDPR): turn on only with written consent of every person shown, kept outside the repository.",
+      "required": ["enabled"],
+      "additionalProperties": false,
+      "properties": { "enabled": { "type": "boolean" } }
+    }
   },
   "$defs": {
     "nonEmptyString": { "type": "string", "minLength": 1, "pattern": "\\S" },
