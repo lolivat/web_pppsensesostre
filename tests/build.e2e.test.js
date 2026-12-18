@@ -47,6 +47,13 @@ describe('runBuild with demo adapters', () => {
     expect(logged.some((line) => line.includes('fotos_old'))).toBe(true);
   });
 
+  it('uses each dog\'s latest folder up to the period (Luna: 202611, not 202610)', async () => {
+    const html = await readFile(path.join(outDir, 'dogs/luna.html'), 'utf8');
+    expect(html).toContain('images/luna-1-');
+    expect(html).not.toContain('placeholder-dog.svg');
+    expect(result.summary).toMatch(/Photos downloaded: 5\./);
+  });
+
   it('skips the volunteer photos while volunteerGrid is off (no names published)', async () => {
     const { readdir } = await import('node:fs/promises');
     const images = await readdir(path.join(outDir, 'images'));

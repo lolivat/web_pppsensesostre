@@ -166,6 +166,7 @@ Implementation language: JavaScript (Node.js 22 LTS, `engines.node` `>=22.12.0`,
     - **Property 2: Missing-period error always names the requested period**
     - **Property 44: Period folder selection keeps exactly the folders of the requested period**
     - **Validates: Requirements 1.4, 4.1, 4.17, 4.18**
+    - _Superseded 2026-12-18 (owner decision D1): each dog now uses its latest folder with period <= the build period. The property test was replaced by unit tests in `tests/matching/periodFolders.test.js`; see PROGRESS.md._
 
   - [x] 5.5 Implement folder matcher
     - `src/matching/matchFolders.js`: `matchFoldersToDogs(dogs, dogFolders)` comparing `normalizeName(dogNamePart)` with `normalizeName(dog.name)` (the `YYYYMM_` prefix is never compared; "202612_roïbos" matches "Roïbos"); returns matches map and `unmatchedFolders`
