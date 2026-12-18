@@ -3,8 +3,8 @@
 Read this first, then `SPEC-SUMMARY.md`. Never load the full `.kiro/specs/` files. Plan: "Lean task order" in `docs/spec-review.md`.
 
 ## Status
-- Current step: 8 (workflows) done.
-- Next: step 9, accessibility check of the demo build.
+- Current step: 9 (accessibility) done.
+- Next: step 10, volunteer guide + README.
 
 ## Log
 ### Step 1: housekeeping
@@ -43,6 +43,11 @@ Read this first, then `SPEC-SUMMARY.md`. Never load the full `.kiro/specs/` file
 - `.gitignore` now covers `.env*`, `*.pem`, `*.p12`, `*.key`, service-account/credentials JSON.
 - `tests/security/workflowHardening.test.js` (11.4 + the workflow part of 11.3; the CLI part of 11.3 is in `tests/build.e2e.test.js`).
 - The GitHub Actions API is blocked from the agent session: the workflows were pushed but never run by an agent. The first run (and its result) must be checked by the owner in the Actions tab.
+
+### Step 9: accessibility
+- Ran Lighthouse 12 (accessibility only, default mobile emulation, headless Chrome) on the local demo build (`npm run build:demo`, served with `python3 -m http.server`).
+- Before: all pages 100 except `adopta.html` 98 (heading-order: step titles were `h3` right after the `h1`). Fixed: step titles are `h2`. After: **every page 100** (index, manada, perros, adopta, ayuda, faq, both dog pages).
+- The preview deploy itself could not be run by the agent (Actions API blocked): the owner runs `build` with `demo: true` to see it online.
 
 ## Decisions
 - D1 (owner): period logic lists all dogs; each dog uses its latest `YYYYMM_<dog>` folder with period <= build period.

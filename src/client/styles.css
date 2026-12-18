@@ -1099,6 +1099,7 @@ video,
   line-height: 1.4;
 }
 
+.steps h2,
 .steps h3,
 .steps strong {
   display: block;
