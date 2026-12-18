@@ -92,5 +92,8 @@
       "privacyNote": "El repositorio es público: solo se pueden guardar aquí datos públicos de la cuenta de la organización. El identificador de Bizum y los datos bancarios reales deben ser confirmados antes de publicar."
     }
   },
-  "logoPath": "assets/placeholder-logo.svg"
+  "logoPath": "assets/placeholder-logo.svg",
+  "volunteerGrid": {
+    "enabled": false
+  }
 }

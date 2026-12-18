@@ -9,6 +9,7 @@ import sharp from 'sharp';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { classifyMedia, fileExtension, FOLDER_MIME_TYPE } from '../../src/domain/media.js';
 import { buildDogMedia } from '../../src/images/photoPipeline.js';
+import { normalizeName } from '../../src/matching/normalizeName.js';
 import { videoOutputPath } from '../../src/images/videoPipeline.js';
 import { confinedPath, variantPath } from '../../src/images/writeVariants.js';
 import { ValidationError } from '../../src/errors.js';
@@ -55,9 +56,10 @@ const dogNameArb = fc
   .map(([parts, n]) => `${parts.join('')}${n}`);
 
 const scenarioArb = fc.record({
-  dogs: fc.array(
+  // Unique normalized names: two Sheet rows with the same name would both match the same folder.
+  dogs: fc.uniqueArray(
     fc.record({ name: dogNameArb, hasFolder: fc.boolean(), entries: fc.array(entryArb, { maxLength: 4 }) }),
-    { minLength: 1, maxLength: 3 },
+    { minLength: 1, maxLength: 3, selector: (dog) => normalizeName(dog.name) },
   ),
   looseFiles: fc.array(hostileName([...ALLOWED, ...OTHER]), { maxLength: 2 }),
 });
@@ -134,7 +136,7 @@ describe('Feature: ppp-sense-sostre-website, Property 37: Output paths are gener
 
             const drive = buildDrive(scenario);
             const dogs = scenario.dogs.map((dog, i) => ({ id: `dog${i}`, name: dog.name }));
-            const result = await buildDogMedia({ dogs, picturesFolderId: 'pics', period: PERIOD, driveClient: drive, outDir });
+            const result = await buildDogMedia({ dogs, picturesFolderId: 'pics', period: PERIOD, driveClient: drive, outDir, stripVideoMetadata: async (b) => b });
 
             const resolvedOut = path.resolve(outDir);
             const allPaths = [];

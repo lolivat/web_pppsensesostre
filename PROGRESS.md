@@ -3,8 +3,8 @@
 Read this first, then `SPEC-SUMMARY.md`. Never load the full `.kiro/specs/` files. Plan: "Lean task order" in `docs/spec-review.md`.
 
 ## Status
-- Current step: 3 (CLI) done.
-- Next: step 4, privacy fixes.
+- Current step: 6 (period fix) done.
+- Next: step 7, rendered-site security test.
 
 ## Log
 ### Step 1: housekeeping
@@ -18,6 +18,20 @@ Read this first, then `SPEC-SUMMARY.md`. Never load the full `.kiro/specs/` file
 - `src/build.js` (`runBuild`, adapters injected) and `src/index.js` (CLI; `--demo` or `DEMO=true` uses the fixtures). Scripts: `npm run build`, `npm run build:demo`.
 - `tests/build.e2e.test.js`: demo build end to end, invalid period, missing secrets, key never printed.
 
+### Step 4: privacy fixes
+- `volunteerGrid.enabled` in `config/placeholders.json` (default `false`, validated, documented in the schema). While off, the build does not even download the volunteer photos.
+- `adopta.html`: Google Form iframe removed; only the "Quiero adoptar" link (new tab). CSP `frame-src 'none'`; `docs.google.com` removed from the allowed frame origins.
+- New `src/domain/placeholder.js` (`isPlaceholder`): header/footer/manada TikTok links, merch block, foster form link, Bizum and bank rows are hidden while their values contain "placeholder". Tests use `tests/helpers/exampleConfig.js` to still check the markup with example values.
+
+### Step 5: video metadata
+- `src/images/stripVideoMetadata.js`: `ffmpeg -map_metadata -1 -map_chapters -1 -c copy -fflags +bitexact`. If it fails the video is skipped with a `video-metadata-failed` warning (never published with metadata). Worked on the first try.
+- `tests/images/stripVideoMetadata.test.js` checks with ffprobe that the demo video's fake GPS location and title are gone; the e2e test checks the published bytes.
+- Fixed a pre-existing flaky property test (`outputPaths`): duplicate dog names in the generator.
+
+### Step 6: period fix
+- `selectPeriodFolders` now keeps, per dog (normalized name), the latest `YYYYMM_<dog>` folder with period <= build period; later folders are ignored. Fails only when no folder of the period or earlier exists.
+- `tests/matching/periodFolders.property.test.js` (old semantics) removed and replaced by unit tests; task 5.4 annotated.
+
 ## Decisions
 - D1 (owner): period logic lists all dogs; each dog uses its latest `YYYYMM_<dog>` folder with period <= build period.
 - D2 (owner): volunteer photo grid with names is off in v1 (config flag, default false).
@@ -28,6 +42,10 @@ Read this first, then `SPEC-SUMMARY.md`. Never load the full `.kiro/specs/` file
 
 - D7: the demo build defaults to period 202612; `PERIOD` overrides it. Output dir is `dist` (`OUT_DIR` overrides).
 - D8: the build deletes and recreates `dist/` on each run so stale media never ship.
+
+- D9: placeholder detection = value contains "placeholder" (any case). The Bizum block is hidden while its identifier is a placeholder; the bank block while the IBAN or beneficiary is.
+- D10: if a merch/links block has no real link left, the whole block is hidden.
+- D11: `ffmpeg` comes from the GitHub runner image (preinstalled on ubuntu-latest); no npm dependency added.
 
 ## Blockers
 - None.

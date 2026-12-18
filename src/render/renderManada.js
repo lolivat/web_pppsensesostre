@@ -1,11 +1,12 @@
 // Who_We_Are page renderer: manada.html (design component 12, Requirements 8.1 to 8.12, 9.5, 9.6, 20.22).
 // Pure function returning an HTML string. Every Content_Config and Placeholder_Config value is escaped and
-// passed through verbatim, with no placeholder-versus-real branching.
+// passed through verbatim; links whose value is still a placeholder are hidden (owner decision D5).
 
 import { escapeHtml } from './escape.js';
 import { EXTERNAL_LINK_ATTRS, FRAME_ORIGINS, icon, renderLayout } from './layout.js';
 import { t, tList } from './text.js';
 import { renderPhotoImg } from './renderSections.js';
+import { isPlaceholder } from '../domain/placeholder.js';
 
 /** Alternative text of a Volunteer_Photo whose Volunteer_Caption is empty (Requirement 8.11). */
 export const DEFAULT_VOLUNTEER_ALT = 'Voluntario/a de Animals Sense Sostre';
@@ -104,8 +105,10 @@ export function renderManadaPage({ config, content, volunteerPhotos = [] }) {
     kicker(4, 'Redes sociales'),
     '<h2 id="t-dia-a-dia" class="big">Síguenos</h2>',
     '<div class="actions">',
-    `<a class="btn btn-solid" href="${instagramUrl}"${EXTERNAL_LINK_ATTRS}>${icon('instagram')}${INSTAGRAM_BUTTON_TEXT}</a>`,
-    `<a class="btn btn-line" href="${tiktokUrl}"${EXTERNAL_LINK_ATTRS}>${icon('tiktok')}TikTok</a>`,
+    isPlaceholder(config.instagram.url)
+      ? ''
+      : `<a class="btn btn-solid" href="${instagramUrl}"${EXTERNAL_LINK_ATTRS}>${icon('instagram')}${INSTAGRAM_BUTTON_TEXT}</a>`,
+    isPlaceholder(config.tiktok.url) ? '' : `<a class="btn btn-line" href="${tiktokUrl}"${EXTERNAL_LINK_ATTRS}>${icon('tiktok')}TikTok</a>`,
     '</div>',
     feedHtml,
     '</div></section>',

@@ -163,6 +163,11 @@ export function validatePlaceholderConfig(config, content) {
     fail('logoPath', 'expected an image file inside assets/, for example assets/placeholder-logo.svg.');
   }
 
+  if (config.volunteerGrid !== undefined) {
+    const grid = requireObject(config.volunteerGrid, 'volunteerGrid');
+    if (typeof grid.enabled !== 'boolean') fail('volunteerGrid.enabled', 'expected true or false.');
+  }
+
   assertConfigUrls(config, content);
   assertBankConfig(config);
   return config;

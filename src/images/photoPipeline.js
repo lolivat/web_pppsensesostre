@@ -85,7 +85,7 @@ export async function processDogPhotos({ dogName, folderName, slug, images, driv
  * @param {string} [params.outDir='dist']
  * @returns {Promise<{ dogs: object[], warnings: object[] }>}
  */
-export async function buildDogMedia({ dogs, picturesFolderId, period, driveClient, outDir = DEFAULT_OUT_DIR }) {
+export async function buildDogMedia({ dogs, picturesFolderId, period, driveClient, outDir = DEFAULT_OUT_DIR, stripVideoMetadata }) {
   const inputDogs = Array.isArray(dogs) ? dogs : [];
   const warnings = [];
 
@@ -132,6 +132,7 @@ export async function buildDogMedia({ dogs, picturesFolderId, period, driveClien
       videos: selected.videos,
       driveClient,
       outDir,
+      ...(stripVideoMetadata ? { stripMetadata: stripVideoMetadata } : {}),
     });
     warnings.push(...videoResult.warnings);
 

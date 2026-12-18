@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { loadContentConfig } from '../../src/config/content.js';
 import { loadPlaceholderConfig } from '../../src/config/placeholders.js';
+import { withExampleValues } from '../helpers/exampleConfig.js';
 import { escapeHtml } from '../../src/render/escape.js';
 import { renderDogPage, renderDogPages } from '../../src/render/renderDogPage.js';
 import { renderFaqPage } from '../../src/render/renderFaq.js';
@@ -17,7 +18,9 @@ import { renderAdoptionPage, renderDogCard, renderHelpPage, renderSectionPages }
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const content = await loadContentConfig();
-const config = await loadPlaceholderConfig({ content });
+const realConfig = await loadPlaceholderConfig({ content });
+// Example values instead of placeholders, so the markup of every link and row can be checked.
+const config = withExampleValues(realConfig);
 
 const EXTERNAL = 'target="_blank" rel="noopener noreferrer"';
 const VOLUNTEER_URL = 'https://forms.gle/1dnnH9YYvGz8Ch7y8';
@@ -98,13 +101,10 @@ describe('Adoption page (Requirements 13.1, 13.3, 13.5 to 13.7)', () => {
     expect(steps.match(/<p>/g)).toHaveLength(items.length);
   });
 
-  it('embeds the form in a sandboxed iframe with embedded=true and no referrer', () => {
-    const iframe = html.match(/<iframe [^>]*>/)[0];
-    const src = iframe.match(/src="([^"]+)"/)[1].replaceAll('&amp;', '&');
-    expect(src.startsWith('https://docs.google.com/forms/')).toBe(true);
-    expect(new URL(src).searchParams.get('embedded')).toBe('true');
-    expect(iframe).toMatch(/sandbox="[^"]+"/);
-    expect(iframe).toContain('referrerpolicy="no-referrer"');
+  it('never embeds the form (no iframe, frame-src none) to avoid Google cookies', () => {
+    expect(html).not.toContain('<iframe');
+    expect(html).toContain("frame-src 'none'");
+    expect(html).not.toContain('docs.google.com https');
   });
 
   it('shows the visible "Quiero adoptar" fallback link opening in a new tab', () => {
@@ -121,7 +121,7 @@ describe('Adoption page (Requirements 13.1, 13.3, 13.5 to 13.7)', () => {
     expect(url.searchParams.has('cc')).toBe(false);
   });
 
-  it('renders no iframe when the adoption URL is not on docs.google.com/forms/', () => {
+  it('renders only a link for any adoption URL', () => {
     for (const adoption of ['https://forms.gle/abc', 'https://docs.google.com/document/d/x/edit', 'https://example.org/forms/x']) {
       const other = { ...config, forms: { ...config.forms, adoption } };
       const page = renderAdoptionPage({ config: other, content });
@@ -192,6 +192,35 @@ describe('How_To_Help page (Requirements 14.4, 14.15, 14.23, 14.24, 14.27 to 14.
   it('links "Ven al refugio" to the Volunteer_Form_URL in a new tab', () => {
     expect(config.forms.volunteer).toBe(VOLUNTEER_URL);
     expect(html).toContain(`href="${VOLUNTEER_URL}" ${EXTERNAL}>Ven al refugio</a>`);
+  });
+});
+
+describe('Placeholder values are hidden (owner decision D5)', () => {
+  const help = renderHelpPage({ config: realConfig, content });
+  const site = {
+    'ayuda.html': help,
+    'manada.html': renderManadaPage({ config: realConfig, content, volunteerPhotos: [] }),
+    'index.html': renderHomePage({ config: realConfig, content, heroPhotos: [] }),
+  };
+
+  it('renders no link, IBAN or Bizum value that is still a placeholder', () => {
+    for (const [name, html] of Object.entries(site)) {
+      expect(html, name).not.toContain('PLACEHOLDER'); // asset file names like placeholder-logo.svg are fine
+      expect(html, name).not.toContain('(placeholder)');
+      expect(html, name).not.toContain('tiktok.com');
+    }
+  });
+
+  it('hides the merch block and the Bizum and bank rows, keeps the material list and the foster mailto', () => {
+    expect(help).not.toContain('help-merch');
+    expect(help).not.toContain('help-bizum');
+    expect(help).not.toContain('help-bank');
+    expect(help).toContain('help-material');
+    expect(help).toContain('Quiero%20ser%20casa%20de%20acogida');
+  });
+
+  it('shows the real Instagram link', () => {
+    expect(site['manada.html']).toContain('https://www.instagram.com/ppp.sensesostre/');
   });
 });
 

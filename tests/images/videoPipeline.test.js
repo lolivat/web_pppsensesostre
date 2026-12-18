@@ -26,7 +26,7 @@ function mockDriveClient(sizes) {
 async function runFolder(files, sizes, outDir) {
   const selected = selectMedia(DOG, files);
   const driveClient = mockDriveClient(sizes);
-  const out = await processDogVideos({ dogName: DOG, slug: 'luna', videos: selected.videos, driveClient, outDir });
+  const out = await processDogVideos({ dogName: DOG, slug: 'luna', videos: selected.videos, driveClient, outDir, stripMetadata: async (b) => b });
   return { selected, out, driveClient, warnings: [...selected.warnings, ...out.warnings] };
 }
 

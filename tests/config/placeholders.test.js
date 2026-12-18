@@ -182,3 +182,14 @@ describe('donations.bank.iban', () => {
     ).not.toThrow();
   });
 });
+
+describe('volunteerGrid flag (owner decision D2)', () => {
+  it('is off in the committed config', () => {
+    expect(JSON.parse(readFileSync(new URL('../../config/placeholders.json', import.meta.url), 'utf8')).volunteerGrid.enabled).toBe(false);
+  });
+
+  it('is optional and must be a boolean when present', () => {
+    expect(() => validatePlaceholderConfig(configWith((c) => delete c.volunteerGrid))).not.toThrow();
+    expect(() => validatePlaceholderConfig(configWith((c) => (c.volunteerGrid = { enabled: 'yes' })))).toThrow(ConfigError);
+  });
+});

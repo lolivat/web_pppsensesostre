@@ -6,6 +6,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { loadContentConfig } from '../../src/config/content.js';
 import { loadPlaceholderConfig } from '../../src/config/placeholders.js';
+import { withExampleValues } from '../helpers/exampleConfig.js';
 import { ConfigError } from '../../src/errors.js';
 import { escapeHtml } from '../../src/render/escape.js';
 import { renderSectionPages } from '../../src/render/renderSections.js';
@@ -13,7 +14,7 @@ import { copyStaticAssets } from '../../src/render/staticAssets.js';
 import { t } from '../../src/render/text.js';
 
 const content = await loadContentConfig();
-const config = await loadPlaceholderConfig({ content });
+const config = withExampleValues(await loadPlaceholderConfig({ content }));
 
 const photo = (slug) => ({
   path: `images/${slug}-1-800.jpg`,
@@ -73,10 +74,10 @@ describe('section pages smoke test', () => {
     expect(html).toContain("frame-src 'none'");
   });
 
-  it('renders the adoption form iframe, fallback link and contact mailto', () => {
+  it('renders the adoption form link (no iframe) and contact mailto', () => {
     const html = pages['adopta.html'];
-    expect(html).toContain('frame-src https://docs.google.com');
-    expect(html).toMatch(/<iframe[^>]*embedded=true[^>]*sandbox="allow-scripts allow-same-origin allow-forms allow-popups"[^>]*referrerpolicy="no-referrer"/);
+    expect(html).toContain("frame-src 'none'");
+    expect(html).not.toContain('<iframe');
     expect(html).toContain('target="_blank" rel="noopener noreferrer">Quiero adoptar</a>');
     expect(html).toContain('mailto:adopciones.ass%40gmail.com?bcc=ppp.sensesostre%40gmail.com&amp;subject=');
   });

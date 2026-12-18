@@ -1,14 +1,15 @@
 // Section page renderers: perros.html, adopta.html and ayuda.html (design component 12).
 // The Front_Page, manada.html and faq.html have their own renderers (tasks 8.11, 8.13 and 8.15).
 // Pure functions returning HTML strings. Every Data_Sheet, Placeholder_Config and Content_Config value is
-// escaped and passed through verbatim, with no placeholder-versus-real branching (Requirements 7.3, 14.7).
+// escaped. Links and payment rows whose config value is still a placeholder are hidden (owner decision D5).
 
 import { ConfigError } from '../errors.js';
 import { buildAdoptionContactLink, buildFosterContactLink } from '../domain/contactLinks.js';
 import { buildFilterOptions } from '../domain/filterOptions.js';
-import { isAllowedHttpsUrl, isInternalPageLink, parseGoogleFormUrl } from '../security/urlPolicy.js';
+import { isAllowedHttpsUrl, isInternalPageLink } from '../security/urlPolicy.js';
+import { isPlaceholder } from '../domain/placeholder.js';
 import { escapeHtml } from './escape.js';
-import { EXTERNAL_LINK_ATTRS, FRAME_ORIGINS, renderLayout } from './layout.js';
+import { EXTERNAL_LINK_ATTRS, renderLayout } from './layout.js';
 import { listLength, t, tList } from './text.js';
 
 export const PLACEHOLDER_DOG_IMAGE = Object.freeze({ path: 'assets/placeholder-dog.svg', width: 400, height: 500 });
@@ -119,26 +120,19 @@ export function renderCatalogPage({ dogs, config, content }) {
 // ---------------------------------------------------------------------------------------------------
 
 /**
- * adopta.html: ordered steps, embedded Google Form (only when parseGoogleFormUrl accepts the URL),
- * "Quiero adoptar" fallback link and adoption contact mailto (Requirements 13.1 to 13.7, 20.18).
+ * adopta.html: ordered steps, "Quiero adoptar" link to the Google Form (new tab, no iframe)
+ * and adoption contact mailto (Requirements 13.1 to 13.7, 20.18).
  * @param {{ config: object, content: object }} params
  */
 export function renderAdoptionPage({ config, content }) {
   const title = config.navLabels.adoption;
   const formUrl = config.forms.adoption;
-  const form = parseGoogleFormUrl(formUrl);
   const stepCount = listLength(content, 'adoptionSteps');
   const steps = Array.from(
     { length: stepCount },
     (_, i) =>
       `<li><h3>${t(content, `adoptionSteps[${i}].title`)}</h3><p>${t(content, `adoptionSteps[${i}].description`)}</p></li>`,
   );
-  const iframe = form.valid
-    ? '<div class="form-embed">' +
-      `<iframe class="form-frame" src="${escapeHtml(form.embedUrl)}" title="${ADOPTION_FORM_TITLE}" ` +
-      'sandbox="allow-scripts allow-same-origin allow-forms allow-popups" referrerpolicy="no-referrer" ' +
-      'loading="lazy" height="1200"></iframe></div>'
-    : '';
   const main = [
     '<section class="band dark" aria-labelledby="t-adopta"><div class="wrap">',
     kicker(0, 'Cómo adoptar'),
@@ -148,18 +142,15 @@ export function renderAdoptionPage({ config, content }) {
     '<section class="band light" aria-labelledby="t-formulario"><div class="wrap">',
     kicker(1, 'Formulario'),
     `<h2 id="t-formulario" class="big">Solicitud de adopción</h2>`,
-    iframe,
-    form.valid
-      ? '<p>¿No ves el formulario? Ábrelo en una pestaña nueva.</p>'
-      : '<p>Abre el formulario de adopción en una pestaña nueva.</p>',
+    '<p>El formulario de adopción se abre en una pestaña nueva (Google Forms).</p>',
     '<div class="actions">',
     `<a class="btn btn-solid" href="${escapeHtml(formUrl)}"${EXTERNAL_LINK_ATTRS}>Quiero adoptar</a>`,
     `<a class="btn btn-line" href="${escapeHtml(buildAdoptionContactLink(config.contact.adoption))}">Escríbenos sobre la adopción</a>`,
     '</div>',
     '</div></section>',
   ].join('\n');
-  const frameOrigins = form.valid ? [FRAME_ORIGINS.googleForms] : [];
-  return renderLayout({ title, currentSection: 'adopta', config, content, frameOrigins, main });
+  // No iframe: embedding Google Forms would load Google cookies without consent (privacy fix).
+  return renderLayout({ title, currentSection: 'adopta', config, content, frameOrigins: [], main });
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -195,11 +186,24 @@ function renderHelpLink(link, { config, content, field, className = 'btn btn-sol
   return `<a class="${className}" href="${escapeHtml(url)}"${EXTERNAL_LINK_ATTRS}>${label}</a>`;
 }
 
+function linkUrl(link, config) {
+  if (Object.hasOwn(link, 'page')) return link.page;
+  return Object.hasOwn(link, 'urlFrom') ? configValue(config, link.urlFrom) : link.url;
+}
+
+/** Links whose URL is still a placeholder are hidden (owner decision D5). */
+function visibleLinks(block, config) {
+  return (Array.isArray(block.links) ? block.links : [])
+    .map((link, j) => ({ link, j }))
+    .filter(({ link }) => Object.hasOwn(link, 'page') || !isPlaceholder(linkUrl(link, config)));
+}
+
 function renderLinks(block, ctx, index, extra = []) {
-  const links = (Array.isArray(block.links) ? block.links : []).map((link, j) =>
+  const links = visibleLinks(block, ctx.config).map(({ link, j }) =>
     renderHelpLink(link, { ...ctx, field: `helpBlocks[${index}].links[${j}]` }),
   );
-  return `<div class="help-links">${[...extra, ...links].join('')}</div>`;
+  const all = [...extra, ...links];
+  return all.length > 0 ? `<div class="help-links">${all.join('')}</div>` : '';
 }
 
 function copyRow(label, value, id, copyLabel) {
@@ -218,7 +222,8 @@ function renderSubBlock(sub, { config, content, ids }) {
     case 'bizum': {
       const bizum = config.donations.bizum;
       const id = ids.next('bizum-identifier');
-      const hasUrl = typeof bizum.url === 'string' && bizum.url !== '';
+      if (isPlaceholder(bizum.identifier)) return '';
+      const hasUrl = !isPlaceholder(bizum.url);
       const donate = hasUrl
         ? `<div class="help-links"><a class="btn btn-solid" href="${escapeHtml(bizum.url)}"${EXTERNAL_LINK_ATTRS}>Donar por Bizum</a></div>`
         : '';
@@ -231,6 +236,7 @@ function renderSubBlock(sub, { config, content, ids }) {
     }
     case 'bank': {
       const bank = config.donations.bank;
+      if (isPlaceholder(bank.iban) || isPlaceholder(bank.beneficiary)) return '';
       const id = ids.next('bank-iban');
       return (
         `<section class="help-sub help-bank">${head}<dl class="pay-data">` +
@@ -266,6 +272,7 @@ function renderHelpBlock(block, index, ctx) {
     case 'merch':
     case 'links':
       body = renderLinks(block, ctx, index);
+      if (body === '') return ''; // every link is still a placeholder: hide the block
       break;
     default:
       throw new ConfigError(`Unknown help block type in field helpBlocks[${index}].type`);
@@ -291,7 +298,9 @@ function idGenerator() {
 export function renderHelpPage({ config, content }) {
   const title = config.navLabels.help;
   const ctx = { config, content, ids: idGenerator() };
-  const blocks = (Array.isArray(config.helpBlocks) ? config.helpBlocks : []).map((block, i) => renderHelpBlock(block, i, ctx));
+  const blocks = (Array.isArray(config.helpBlocks) ? config.helpBlocks : [])
+    .map((block, i) => renderHelpBlock(block, i, ctx))
+    .filter((html) => html !== '');
   const main = [
     '<section class="band dark" aria-labelledby="t-ayuda"><div class="wrap">',
     kicker(0, 'Cómo ayudar'),
