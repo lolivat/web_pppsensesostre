@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opción 3 · Blanco y negro alternos · PPP Sense Sostre (maqueta)</title>
+<style>
+/* =========================================================
+   OPCIÓN 3 · SECCIONES ALTERNAS BLANCO / NEGRO
+   Interfaz monocroma: solo negro, blanco y grises neutros.
+   Cada sección invierte la anterior. Tipografía grotesca muy
+   gruesa, bordes gruesos y numeración de secciones.
+   Contrastes: #000 / #fff = 21:1 · #525252 / #fff = 7.8:1
+               #bdbdbd / #000 = 11.3:1
+   ========================================================= */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font: 400 1rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: #fff; color: #000;
+}
+svg { display: block; max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+.light { --bg: #fff; --fg: #000; --muted: #525252; --ph-bg: #e3e3e3; --ph-fg: #8a8a8a; --line: #000; }
+.dark  { --bg: #000; --fg: #fff; --muted: #bdbdbd; --ph-bg: #262626; --ph-fg: #5e5e5e; --line: #fff; }
+.light, .dark { background: var(--bg); color: var(--fg); }
+
+.wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 1rem; }
+@media (min-width: 768px) { .wrap { padding: 0 2rem; } }
+.band { padding: 3rem 0; }
+@media (min-width: 768px) { .band { padding: 5rem 0; } }
+
+.skip { position: absolute; left: -9999px; top: 0; background: #000; color: #fff; padding: .5rem 1rem; z-index: 20; }
+.skip:focus { left: 1rem; }
+.mock-note { font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: .35rem 0; border-bottom: 1px solid #fff; }
+
+/* ---------- Cabecera ---------- */
+.topbar .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; padding-top: .45rem; padding-bottom: .45rem; }
+.brand-2 { font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.tools { display: flex; align-items: center; gap: .4rem; }
+.contact-btn {
+  display: inline-flex; align-items: center; gap: .4rem; min-height: 36px; padding: 0 .85rem;
+  border-radius: 999px; background: #fff; color: #000; text-decoration: none; font-size: .8rem; font-weight: 800;
+}
+.contact-btn:hover { background: #000; color: #fff; box-shadow: inset 0 0 0 2px #fff; }
+.contact-btn svg, .icon-btn svg { width: 18px; height: 18px; }
+.icon-btn {
+  display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px;
+  border-radius: 50%; box-shadow: inset 0 0 0 2px #fff; color: #fff;
+}
+.icon-btn:hover { background: #fff; color: #000; }
+
+.mainbar { border-bottom: 4px solid #000; }
+.mainbar .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; padding-top: .9rem; padding-bottom: .9rem; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; }
+.brand svg { width: 38px; height: 38px; flex: none; }
+.brand-name { font-size: 1.05rem; font-weight: 900; letter-spacing: -.02em; line-height: 1; }
+@media (min-width: 768px) { .brand svg { width: 46px; height: 46px; } .brand-name { font-size: 1.35rem; } }
+.menu-btn {
+  font: inherit; font-weight: 800; font-size: .95rem; min-height: 44px; padding: 0 .8rem;
+  background: #000; color: #fff; border: 3px solid #000; cursor: pointer;
+}
+.menu-btn[aria-expanded="true"] { background: #fff; color: #000; }
+.site-nav { width: 100%; }
+.site-nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.site-nav a {
+  display: block; padding: .75rem 1rem; text-decoration: none; font-weight: 800; font-size: 1.1rem;
+  border: 3px solid #000;
+}
+.site-nav a:hover { background: #000; color: #fff; }
+@media (min-width: 768px) {
+  .site-nav { width: auto; margin-left: auto; }
+  .site-nav ul { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .25rem; }
+  .site-nav a { border: 0; padding: .45rem .7rem; font-size: .95rem; }
+}
+
+/* ---------- Elementos comunes ---------- */
+.kicker { display: flex; align-items: baseline; gap: .75rem; margin: 0 0 1rem; font-weight: 800; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.kicker b { color: var(--fg); font-size: 1rem; letter-spacing: 0; }
+.big { font-weight: 900; letter-spacing: -.035em; line-height: .95; margin: 0; }
+h2.big { font-size: clamp(2.2rem, 9vw, 4.5rem); margin-bottom: 2rem; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 52px; padding: .75rem 1.5rem; text-decoration: none; text-align: center;
+  font-weight: 800; font-size: 1rem; border: 3px solid var(--line);
+}
+.btn-solid { background: var(--fg); color: var(--bg); }
+.btn-solid:hover { background: var(--bg); color: var(--fg); }
+.btn-line { background: var(--bg); color: var(--fg); }
+.btn-line:hover { background: var(--fg); color: var(--bg); }
+
+.photo {
+  position: relative; background: var(--ph-bg); color: var(--ph-fg);
+  aspect-ratio: 1; display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.photo svg { width: 72%; height: auto; }
+.photo.flip svg { transform: scaleX(-1); }
+.photo.color-sample {
+  background: linear-gradient(160deg, #f4b860 0%, #e2725b 38%, #7fb08f 70%, #35608c 100%);
+  color: #2a2a2a;
+}
+.sample-tag {
+  position: absolute; left: 0; bottom: 0; max-width: 100%;
+  background: #fff; color: #000; font-size: .78rem; font-weight: 700; line-height: 1.3; padding: .45rem .7rem;
+}
+
+/* ---------- Portada (negra) ---------- */
+.hero { display: grid; gap: 2rem; }
+@media (min-width: 900px) { .hero { grid-template-columns: 1fr 1fr; align-items: end; gap: 3rem; } }
+.hero h1 { font-size: clamp(2.6rem, 11vw, 5.6rem); margin-bottom: 1.5rem; }
+.hero p { color: var(--muted); font-size: 1.1rem; margin: 0 0 2rem; max-width: 36ch; }
+.carousel { border: 3px solid #fff; }
+.car-controls { display: grid; grid-template-columns: 1fr 1fr 1fr auto; border-top: 3px solid #fff; }
+.car-controls button {
+  font: inherit; font-weight: 800; font-size: .9rem; min-height: 48px; padding: 0 .4rem;
+  background: #000; color: #fff; border: 0; border-right: 3px solid #fff; cursor: pointer;
+}
+.car-controls button:hover { background: #fff; color: #000; }
+.car-controls button:focus-visible { outline-offset: -6px; }
+.car-status { display: flex; align-items: center; padding: 0 .75rem; font-weight: 800; font-size: .85rem; }
+
+/* ---------- Catálogo (blanco) ---------- */
+.grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr)); }
+@media (min-width: 768px) { .grid { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; } }
+.card a { display: block; text-decoration: none; border: 3px solid #000; }
+.card .photo { aspect-ratio: 4 / 5; }
+.card-name { display: flex; justify-content: space-between; align-items: center; gap: .5rem; background: #000; color: #fff; padding: .6rem .8rem; font-weight: 900; font-size: clamp(1.05rem, 4vw, 1.5rem); letter-spacing: -.02em; }
+.card-name::after { content: "→"; font-weight: 400; }
+.card a:hover .card-name, .card a:focus-visible .card-name { background: #fff; color: #000; }
+
+/* ---------- Ficha de perro (negra) ---------- */
+.dog { display: grid; gap: 2rem; }
+@media (min-width: 900px) { .dog { grid-template-columns: 5fr 7fr; gap: 3rem; align-items: start; } .dog .gallery { order: 2; } }
+.gallery .main { border: 3px solid #fff; }
+.gallery .main .photo { aspect-ratio: 4 / 3; }
+.thumbs { list-style: none; margin: .75rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; }
+.thumbs li { border: 2px solid #fff; }
+.video-badge {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .25rem;
+  font-size: .72rem; font-weight: 800; color: #fff;
+}
+.video-badge svg { width: 36%; color: #000; }
+.dog h2 { font-size: clamp(3rem, 14vw, 6rem); margin-bottom: .75rem; }
+.since { display: inline-block; background: #fff; color: #000; font-weight: 800; padding: .3rem .7rem; margin: 0 0 1.75rem; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr)); gap: .75rem; margin: 0 0 1.75rem; }
+.facts div { border: 2px solid #fff; padding: .7rem .8rem; }
+.facts dt { font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: .15rem 0 0; font-weight: 700; overflow-wrap: anywhere; }
+.desc { color: #e6e6e6; font-size: 1.05rem; margin: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+.actions .btn { flex: 1 1 210px; }
+
+/* ---------- FAQ (blanca) ---------- */
+.faq { display: grid; gap: .75rem; max-width: 860px; counter-reset: q; }
+.faq details { border: 3px solid #000; counter-increment: q; }
+.faq summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 1rem;
+  padding: 1rem; font-weight: 800; font-size: clamp(1.05rem, 4vw, 1.3rem); line-height: 1.25;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::before { content: counter(q, decimal-leading-zero); flex: none; font-weight: 900; font-size: .85rem; background: #000; color: #fff; padding: .2rem .45rem; }
+.faq summary::after { content: "+"; margin-left: auto; font-size: 1.6rem; line-height: 1; }
+.faq details[open] summary { background: #000; color: #fff; }
+.faq details[open] summary::before { background: #fff; color: #000; }
+.faq details[open] summary::after { content: "−"; }
+.faq details p { margin: 0; padding: 1rem; max-width: 66ch; }
+
+/* ---------- Pie (negro) ---------- */
+.site-footer .wrap { display: grid; gap: 1.5rem; }
+@media (min-width: 768px) { .site-footer .wrap { grid-template-columns: 1fr auto; align-items: end; } }
+.footer-brand { font-size: clamp(2rem, 8vw, 3.2rem); margin: 0 0 .5rem; }
+.site-footer p { margin: 0; color: var(--muted); }
+.site-footer p.footer-brand { color: var(--fg); margin-bottom: .5rem; }
+.social { display: flex; flex-wrap: wrap; gap: .75rem; }
+.social svg { width: 20px; height: 20px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="logo" viewBox="0 0 48 48">
+    <rect x="0" y="0" width="48" height="48" fill="currentColor"/>
+    <g fill="#fff">
+      <ellipse cx="24" cy="30" rx="8" ry="6.5"/>
+      <ellipse cx="14.5" cy="21" rx="3.2" ry="4.2"/>
+      <ellipse cx="20.5" cy="15.5" rx="3.2" ry="4.2"/>
+      <ellipse cx="27.5" cy="15.5" rx="3.2" ry="4.2"/>
+      <ellipse cx="33.5" cy="21" rx="3.2" ry="4.2"/>
+    </g>
+  </symbol>
+  <symbol id="dog" viewBox="0 0 200 150">
+    <ellipse cx="110" cy="96" rx="56" ry="27" fill="currentColor"/>
+    <circle cx="60" cy="62" r="25" fill="currentColor"/>
+    <ellipse cx="41" cy="58" rx="9" ry="18" transform="rotate(28 41 58)" fill="currentColor"/>
+    <ellipse cx="80" cy="56" rx="9" ry="18" transform="rotate(-22 80 56)" fill="currentColor"/>
+    <ellipse cx="38" cy="73" rx="17" ry="11" fill="currentColor"/>
+    <rect x="66" y="104" width="13" height="36" rx="6" fill="currentColor"/>
+    <rect x="88" y="108" width="13" height="32" rx="6" fill="currentColor"/>
+    <rect x="128" y="108" width="13" height="32" rx="6" fill="currentColor"/>
+    <rect x="148" y="104" width="13" height="36" rx="6" fill="currentColor"/>
+    <path d="M162 88 Q190 78 188 50" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ig" viewBox="0 0 24 24">
+    <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
+    <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+    <circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/>
+  </symbol>
+  <symbol id="tt" viewBox="0 0 24 24">
+    <path d="M14 3v11.5a3.6 3.6 0 1 1-3.6-3.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M14 3.2c.6 2.6 2.6 4.6 5.4 4.9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="mail" viewBox="0 0 24 24">
+    <rect x="3" y="5" width="18" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/>
+    <path d="M3.5 6l8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="2"/>
+  </symbol>
+  <symbol id="play" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="11" fill="#fff"/>
+    <path d="M10 8l6 4-6 4z" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="site-header">
+  <div class="dark">
+    <div class="mock-note"><div class="wrap">Maqueta de estilo · Opción 3 · Blanco y negro alternos</div></div>
+    <div class="topbar">
+      <div class="wrap">
+        <span class="brand-2">Animals Sense Sostre</span>
+        <div class="tools">
+          <a class="contact-btn" href="mailto:ppp.sensesostre@gmail.com"><svg aria-hidden="true"><use href="#mail"/></svg>Contacto</a>
+          <a class="icon-btn" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de PPP Sense Sostre (se abre en una pestaña nueva)"><svg aria-hidden="true"><use href="#ig"/></svg></a>
+          <a class="icon-btn" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok de PPP Sense Sostre (se abre en una pestaña nueva)"><svg aria-hidden="true"><use href="#tt"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="mainbar light">
+    <div class="wrap">
+      <a class="brand" href="#inicio"><svg aria-hidden="true"><use href="#logo"/></svg><span class="brand-name">PPP Sense Sostre</span></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menú</button>
+      <nav id="site-nav" class="site-nav" aria-label="Principal">
+        <ul>
+          <li><a href="manada.html">Nuestra manada</a></li>
+          <li><a href="#besties">Nuestros besties</a></li>
+          <li><a href="adopta.html">Adóptame</a></li>
+          <li><a href="ayuda.html">Ayúdanos</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="contenido">
+  <!-- ===== Portada (negra) ===== -->
+  <section id="inicio" class="band dark" aria-labelledby="titular">
+    <div class="wrap hero">
+      <div>
+        <p class="kicker"><b>00</b> Portada</p>
+        <h1 id="titular" class="big">Les falta un techo. Les sobra amor.</h1>
+        <p>Cada uno de ellos lleva años esperando a alguien que mire más allá de una etiqueta.</p>
+        <a class="btn btn-solid" href="#besties">Conoce a nuestros besties</a>
+      </div>
+      <div class="carousel" aria-roledescription="carrusel" aria-label="Fotos de nuestros perros">
+        <div class="slide" aria-roledescription="diapositiva" aria-label="1 de 3">
+          <div class="photo color-sample" role="img" aria-label="Muestra de foto en color: Roïbos al atardecer">
+            <svg aria-hidden="true"><use href="#dog"/></svg>
+            <span class="sample-tag">Muestra de foto en color: así destacan las fotos reales sobre la interfaz en blanco y negro</span>
+          </div>
+        </div>
+        <div class="slide" aria-roledescription="diapositiva" aria-label="2 de 3" hidden>
+          <div class="photo flip" role="img" aria-label="Luna tumbada en el patio del refugio"><svg aria-hidden="true"><use href="#dog"/></svg></div>
+        </div>
+        <div class="slide" aria-roledescription="diapositiva" aria-label="3 de 3" hidden>
+          <div class="photo" role="img" aria-label="Bruno esperando su paseo"><svg aria-hidden="true"><use href="#dog"/></svg></div>
+        </div>
+        <div class="car-controls" hidden>
+          <button type="button" data-prev>Anterior</button>
+          <button type="button" data-pause>Pausar</button>
+          <button type="button" data-next>Siguiente</button>
+          <span class="car-status">1 / 3</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Catálogo (blanco) ===== -->
+  <section id="besties" class="band light" aria-labelledby="t-besties">
+    <div class="wrap">
+      <p class="kicker"><b>01</b> Ejemplo · Página de los perros</p>
+      <h2 id="t-besties" class="big">Nuestros besties</h2>
+      <ul class="grid">
+        <li class="card"><a href="#ficha"><div class="photo" role="img" aria-label="Foto de Roïbos"><svg aria-hidden="true"><use href="#dog"/></svg></div><span class="card-name">Roïbos</span></a></li>
+        <li class="card"><a href="#ficha"><div class="photo flip" role="img" aria-label="Foto de Luna"><svg aria-hidden="true"><use href="#dog"/></svg></div><span class="card-name">Luna</span></a></li>
+        <li class="card"><a href="#ficha"><div class="photo" role="img" aria-label="Foto de Bruno"><svg aria-hidden="true"><use href="#dog"/></svg></div><span class="card-name">Bruno</span></a></li>
+        <li class="card"><a href="#ficha"><div class="photo flip" role="img" aria-label="Foto de Kira"><svg aria-hidden="true"><use href="#dog"/></svg></div><span class="card-name">Kira</span></a></li>
+        <li class="card"><a href="#ficha"><div class="photo" role="img" aria-label="Foto de Thor"><svg aria-hidden="true"><use href="#dog"/></svg></div><span class="card-name">Thor</span></a></li>
+        <li class="card"><a href="#ficha"><div class="photo flip" role="img" aria-label="Foto de Nala"><svg aria-hidden="true"><use href="#dog"/></svg></div><span class="card-name">Nala</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== Ficha de perro (negra) ===== -->
+  <section id="ficha" class="band dark" aria-labelledby="t-roibos">
+    <div class="wrap">
+      <p class="kicker"><b>02</b> Ejemplo · Página de un perro</p>
+      <article class="dog">
+        <div class="gallery">
+          <div class="main"><div class="photo" role="img" aria-label="Foto principal de Roïbos"><svg aria-hidden="true"><use href="#dog"/></svg></div></div>
+          <ul class="thumbs" aria-label="Galería de fotos y vídeos de Roïbos">
+            <li><div class="photo flip" role="img" aria-label="Foto 2 de Roïbos"><svg aria-hidden="true"><use href="#dog"/></svg></div></li>
+            <li><div class="photo" role="img" aria-label="Foto 3 de Roïbos"><svg aria-hidden="true"><use href="#dog"/></svg></div></li>
+            <li><div class="photo" role="img" aria-label="Vídeo de Roïbos jugando"><span class="video-badge"><svg aria-hidden="true"><use href="#play"/></svg>Vídeo</span></div></li>
+            <li><div class="photo flip" role="img" aria-label="Foto 4 de Roïbos"><svg aria-hidden="true"><use href="#dog"/></svg></div></li>
+          </ul>
+        </div>
+        <div class="dog-info">
+          <h2 id="t-roibos" class="big">Roïbos</h2>
+          <p class="since">En el refugio desde 2021</p>
+          <dl class="facts">
+            <div><dt>Raza</dt><dd>Cruce de American Staffordshire</dd></div>
+            <div><dt>Sexo</dt><dd>Macho</dd></div>
+            <div><dt>Tamaño</dt><dd>Grande</dd></div>
+          </dl>
+          <p class="desc">Roïbos es un grandullón tranquilo que adora los paseos largos y las siestas al sol. Con las personas es puro cariño; con otros perros prefiere ir poco a poco. Busca una familia paciente que le enseñe que el sofá también es para él.</p>
+          <div class="actions">
+            <a class="btn btn-line" href="mailto:ppp.sensesostre@gmail.com?subject=Quiero%20saber%20m%C3%A1s%20de%20Ro%C3%AFbos">Cuéntame más de él</a>
+            <a class="btn btn-solid" href="https://docs.google.com/forms/d/e/1FAIpQLSeNMTdeKhqDPrkiwBxdttGKsJVA_0pEEgzQ3N3pS_KOaM0PUA/viewform?c=0&amp;w=1&amp;pli=1" target="_blank" rel="noopener noreferrer">Quiero adoptar</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== FAQ (blanca) ===== -->
+  <section id="faq" class="band light" aria-labelledby="t-faq">
+    <div class="wrap">
+      <p class="kicker"><b>03</b> Ejemplo · Página de preguntas frecuentes</p>
+      <h2 id="t-faq" class="big">Preguntas frecuentes</h2>
+      <div class="faq">
+        <details open>
+          <summary>¿Qué significa PPP?</summary>
+          <p>PPP son las siglas de «perro potencialmente peligroso». Es una categoría legal que depende de la raza o de ciertos rasgos físicos, no del carácter de cada perro.</p>
+        </details>
+        <details>
+          <summary>¿Qué licencia necesito para adoptar un PPP?</summary>
+          <p>La licencia municipal de tenencia de PPP de tu ayuntamiento. Suele pedir ser mayor de edad, no tener antecedentes, un certificado de aptitud física y psicológica y un seguro de responsabilidad civil.</p>
+        </details>
+        <details>
+          <summary>Consejos para convivir con un PPP</summary>
+          <p>Paciencia, rutinas claras y refuerzo positivo. En espacios públicos, siempre con bozal y correa, como marca la ley.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer band dark">
+  <div class="wrap">
+    <div>
+      <p class="footer-brand big">PPP Sense Sostre</p>
+      <p>Un proyecto de Animals Sense Sostre · <a href="mailto:ppp.sensesostre@gmail.com">ppp.sensesostre@gmail.com</a></p>
+    </div>
+    <div class="social">
+      <a class="btn btn-line" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#ig"/></svg>Instagram</a>
+      <a class="btn btn-line" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#tt"/></svg>TikTok</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* Solo para la maqueta: menú móvil y carrusel. Sin JavaScript el menú queda visible y se ve la primera foto. */
+(function () {
+  var btn = document.querySelector('.menu-btn');
+  var nav = document.getElementById('site-nav');
+  var mq = window.matchMedia('(min-width: 768px)');
+  function sync() {
+    btn.setAttribute('aria-expanded', 'false');
+    btn.hidden = mq.matches;
+    nav.hidden = !mq.matches;
+  }
+  sync();
+  if (mq.addEventListener) { mq.addEventListener('change', sync); } else { mq.addListener(sync); }
+  btn.addEventListener('click', function () {
+    var open = nav.hidden;
+    nav.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+  });
+
+  var car = document.querySelector('.carousel');
+  var slides = car.querySelectorAll('.slide');
+  var controls = car.querySelector('.car-controls');
+  var pauseBtn = car.querySelector('[data-pause]');
+  var status = car.querySelector('.car-status');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var i = 0, paused = false, inside = false;
+  controls.hidden = false;
+  function show(n) {
+    slides[i].hidden = true;
+    i = (n + slides.length) % slides.length;
+    slides[i].hidden = false;
+    status.textContent = (i + 1) + ' / ' + slides.length;
+  }
+  car.querySelector('[data-prev]').addEventListener('click', function () { show(i - 1); });
+  car.querySelector('[data-next]').addEventListener('click', function () { show(i + 1); });
+  pauseBtn.addEventListener('click', function () {
+    paused = !paused;
+    pauseBtn.textContent = paused ? 'Reanudar' : 'Pausar';
+  });
+  car.addEventListener('mouseenter', function () { inside = true; });
+  car.addEventListener('mouseleave', function () { inside = false; });
+  car.addEventListener('focusin', function () { inside = true; });
+  car.addEventListener('focusout', function (e) { if (!car.contains(e.relatedTarget)) { inside = false; } });
+  setInterval(function () { if (!paused && !inside && !reduce.matches) { show(i + 1); } }, 6000);
+})();
+</script>
+</body>
+</html>

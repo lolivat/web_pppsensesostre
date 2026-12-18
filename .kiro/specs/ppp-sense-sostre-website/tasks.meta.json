@@ -1,0 +1,625 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "0.1 Produce three static style mockups": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390790360
+      },
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390802376
+      },
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796391882698
+      }
+    ],
+    "0.2 User approval checkpoint: choose one style": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390792208
+      },
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796395061398
+      },
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796395255554
+      }
+    ],
+    "1.1 Initialize Node.js project and tooling": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390792445
+      },
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796395258347
+      }
+    ],
+    "2.1 Implement secrets loader and log redaction": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390792549
+      }
+    ],
+    "2.2 [security] Write property tests for secrets and redaction": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390792613
+      }
+    ],
+    "2.3 Implement period validator": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390792735
+      }
+    ],
+    "2.4 Write property test for period validation": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390792792
+      }
+    ],
+    "2.5 Implement URL policy": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390792863
+      }
+    ],
+    "2.6 [security] Write property tests for URL policy": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390792925
+      }
+    ],
+    "2.7 Implement IBAN validation and bank config check": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390792990
+      }
+    ],
+    "2.8 [security] Write property test for IBAN validation": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390793090
+      }
+    ],
+    "3.1 Implement arrival year parser and year-based time range calculator": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390793180
+      }
+    ],
+    "3.2 Write property tests for arrival year and time range": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390793246
+      }
+    ],
+    "3.3 Implement sheet row parser": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390793315
+      }
+    ],
+    "3.4 Write property tests for row parsing": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390793381
+      }
+    ],
+    "3.5 Implement filter options builder and client-side filter function": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390793460
+      }
+    ],
+    "3.6 Write property tests for filters": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390793530
+      }
+    ],
+    "3.7 Implement slug generator": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390793597
+      }
+    ],
+    "3.8 Write property test for slugs": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390793657
+      }
+    ],
+    "3.9 Implement contact links and gender wording": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390793723
+      }
+    ],
+    "3.10 Write property test for gender wording": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390793785
+      }
+    ],
+    "3.11 [security] Write property test for mailto encoding": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390793851
+      }
+    ],
+    "3.12 Implement media classification and video size policy": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390793915
+      }
+    ],
+    "3.13 Write property tests for media classification and video size policy": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390793976
+      }
+    ],
+    "3.14 [security] Write property test for the media allowlist": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390794040
+      }
+    ],
+    "4. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390794107
+      }
+    ],
+    "5.1 Implement Sheets client": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390794163
+      }
+    ],
+    "5.2 Write unit tests for sheet read failure": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390794223
+      }
+    ],
+    "5.3 Implement Drive client": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390794279
+      }
+    ],
+    "5.4 Write property tests for period folder selection": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390794339
+      }
+    ],
+    "5.5 Implement folder matcher": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390794396
+      }
+    ],
+    "5.6 Write property test for folder matching": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390794455
+      }
+    ],
+    "5.7 Implement image resizer": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390794515
+      }
+    ],
+    "5.8 Write property test for image resizing": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390794578
+      }
+    ],
+    "5.9 Implement photo pipeline orchestration": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390794655
+      }
+    ],
+    "5.10 Write property tests for photo pipeline": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390794744
+      }
+    ],
+    "5.11 Implement image variant planner": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390794810
+      }
+    ],
+    "5.12 Write property test for image variants": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390794872
+      }
+    ],
+    "5.13 [security] Write property test for output path confinement": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390794931
+      }
+    ],
+    "5.14 Implement video pipeline": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390794991
+      }
+    ],
+    "5.15 Write unit tests for video pipeline": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390795054
+      }
+    ],
+    "5.16 [security] Write unit tests for photo pipeline skipped files and warnings": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390795111
+      }
+    ],
+    "5.17 Implement the hero and volunteer photo pipeline": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390795167
+      }
+    ],
+    "5.18 Write property test for volunteer captions": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390795231
+      }
+    ],
+    "5.19 [security] Write unit tests for the hero and volunteer photo pipeline": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390795291
+      }
+    ],
+    "6.1 Implement warnings and summary reporter": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390795348
+      }
+    ],
+    "6.2 Write property tests for reporting": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390795409
+      }
+    ],
+    "7.1 Create Placeholder_Config, schema and loader": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390795471
+      }
+    ],
+    "7.2 Write unit tests for Placeholder_Config schema": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390795529
+      }
+    ],
+    "7.3 Create the Content_Config loader and the page text key check": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390795627
+      }
+    ],
+    "7.4 Write the initial Spanish draft copy in the Content_Config": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390795685
+      }
+    ],
+    "7.5 Write property tests for the Content_Config": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390795734
+      }
+    ],
+    "7.6 Write unit tests for the initial drafts": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390795783
+      }
+    ],
+    "8.1 Implement HTML escaping, shared layout and section pages": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390795834
+      }
+    ],
+    "8.2 Write property tests for rendering": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390795883
+      }
+    ],
+    "8.3 Write unit tests for static structure": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390795935
+      }
+    ],
+    "8.4 [security] Write property test for credential-free output": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390795992
+      }
+    ],
+    "8.5 Implement Dog_Page renderer": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390796042
+      }
+    ],
+    "8.6 Write property tests for Dog_Page and link integrity": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390796092
+      }
+    ],
+    "8.7 Write property tests for navigation and global elements": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390796141
+      }
+    ],
+    "8.8 [security] Write property tests for escaping, CSP and link attributes": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390796193
+      }
+    ],
+    "8.9 [security] Write property test for the Bizum donation block": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390796241
+      }
+    ],
+    "8.10 [security] Write property test for Help_Blocks rendering and link safety": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390796291
+      }
+    ],
+    "8.11 Implement the Front_Page renderer": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390796340
+      }
+    ],
+    "8.12 Write unit tests for the Front_Page": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390796389
+      }
+    ],
+    "8.13 Implement the Who_We_Are page renderer": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390796440
+      }
+    ],
+    "8.14 Write unit tests for the Who_We_Are page": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390796490
+      }
+    ],
+    "8.15 Implement the FAQ_Page renderer": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390796543
+      }
+    ],
+    "8.16 [security] Write property and rendering tests for the FAQ_Page": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390796592
+      }
+    ],
+    "9.1 Implement site styles from the chosen style": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390796642
+      }
+    ],
+    "9.2 Implement client app, gallery and Instagram embed fallback": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390796694
+      }
+    ],
+    "9.3 Write property test for gallery navigation": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390796749
+      }
+    ],
+    "9.4 Write unit tests for client behavior": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390796802
+      }
+    ],
+    "9.5 Write unit tests for the monochrome style direction": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390796862
+      }
+    ],
+    "9.6 Implement the carousel state module": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390796915
+      }
+    ],
+    "9.7 Write property tests for the carousel": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390797015
+      }
+    ],
+    "10. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390797073
+      }
+    ],
+    "11.1 Implement CLI entry point": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390797126
+      }
+    ],
+    "11.2 Create GitHub Actions build and deploy workflow": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390797175
+      }
+    ],
+    "11.3 Write unit tests for workflow and CLI behavior": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390797228
+      }
+    ],
+    "11.4 [security] Write unit tests for workflow hardening and repository hygiene": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390797281
+      }
+    ],
+    "11.5 Write the Spanish \"Guía para voluntarios\"": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390797339
+      }
+    ],
+    "11.6 Write the pre-first-build setup checklist": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390797393
+      }
+    ],
+    "12. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796390797460
+      }
+    ],
+    "0. Style exploration (mandatory, before any implementation task)": [
+      {
+        "executionId": "1a456507-4228-4030-abe2-8d7bf5f18484",
+        "chatSessionId": "sess_9efcb324-444a-4444-a708-60b326132d68",
+        "timestamp": 1796395255635
+      }
+    ]
+  }
+}
