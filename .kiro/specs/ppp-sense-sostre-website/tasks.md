@@ -449,7 +449,7 @@ Implementation language: JavaScript (Node.js 22 LTS, `engines.node` `>=22.12.0`,
 - [x] 10. Checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 11. CLI wiring and workflow
+- [x] 11. CLI wiring and workflow
   - [x] 11.1 Implement CLI entry point
     - `src/index.js`: read `PERIOD` from the environment, call `loadSecrets` (`GOOGLE_SERVICE_ACCOUNT_KEY`, `GOOGLE_SHEET_ID`, `GOOGLE_PICTURES_FOLDER_ID`, `GOOGLE_HERO_FOLDER_ID`, `GOOGLE_VOLUNTEERS_FOLDER_ID`), `validatePeriod`, load and validate Placeholder_Config and Content_Config (`assertContentStatuses`, `assertContentKeys`, `countDrafts`; one `draft-content` warning when drafts remain, never a failure), compute the Build_Year once, Sheets read, `parseDogRows` (fails before any Drive call on missing headers, invalid arrival years or invalid Sexo), Pictures_Folder listing (`listPicturesEntries`, warning on loose files), `selectPeriodFolders` (fails naming the Period when no folder of the period exists; warns on non-matching folder names; silent for other periods), `matchFoldersToDogs`, `assignSlugs`, `selectMedia` once per dog, photo and video pipelines, `processSitePhotos` for the Hero_Folder (`hero`) and the Volunteers_Folder (`voluntario`), `computeTimeRange`, `buildFilterOptions`, render the Front_Page, the five section pages and all Dog_Pages; log each formatted warning and the summary (including "Textos en borrador") through `redact`, repeat the warnings list after the summary and append it to `$GITHUB_STEP_SUMMARY` when set; top-level try/catch logs a descriptive error (listing every offending row for `InvalidDogDataError`) and exits non-zero
     - _Requirements: 1.2, 1.3, 1.4, 2.1, 2.2, 2.3, 2.4, 3.4, 3.5, 3.7, 3.9, 4.6, 4.17, 4.18, 11.1, 11.2, 11.3, 20.9, 23.1, 23.2, 24.1, 25.1, 26.3, 26.4_
@@ -469,7 +469,7 @@ Implementation language: JavaScript (Node.js 22 LTS, `engines.node` `>=22.12.0`,
     - Repository: no tracked file matches credential patterns (`private_key`, `BEGIN PRIVATE KEY`, service account JSON fields); `package.json` dependency versions are exact; `package.json` declares `engines.node` `>=22.12.0`; `package-lock.json` exists; Google clients request only read-only scopes
     - _Requirements: 20.1, 20.6, 20.7, 20.8, 20.9, 20.10_
 
-  - [~] 11.5 Write the Spanish "Guía para voluntarios"
+  - [x] 11.5 Write the Spanish "Guía para voluntarios"
     - Create `docs/guia-voluntarios.md` (or a README section titled "Guía para voluntarios"), short and non-technical, in Spanish
     - Cover: the Drive structure (root folder containing the Sheet and the "pictures" folder); one folder per dog inside "pictures" named `YYYYMM_nombre` (for example `202612_roïbos`; accents allowed; the name must match the Sheet ignoring case and accents; the period must be the one typed when running the workflow, other periods are ignored; folders with another name produce a warning); only jpg, png and webp photos and mp4 and webm videos; the iPhone setting Ajustes > Cámara > Formatos > "Más compatible"; how to trigger the GitHub Actions workflow (Actions > build > Run workflow) typing the period YYYYMM (for example 202612); how to read the build warnings, with the action for HEIC ("exporta como JPEG o usa Más compatible") and MOV ("exporta como MP4 o usa Más compatible") warnings
     - Sheet columns: required Nombre, Sexo (macho o hembra), Tamaño, Raza, Año de llegada (4-digit year, from 1990 to the current year, for example 2021), Descripción (short, for example "le encanta jugar" or "necesita ser hijo único"); optional Edad (years, integer) and Instagram (post URL); tell the user to ADD the columns "Sexo", "Raza" and "Año de llegada" to the existing Sheet (current header: Nombre, Edad, Tamaño, Descripción) and to replace any "Fecha de llegada" column with "Año de llegada", because without them the build fails naming the missing columns; columns are found by header name, order does not matter; the dog page shows "En el refugio desde {año}" and the filter groups dogs by whole years
@@ -480,7 +480,7 @@ Implementation language: JavaScript (Node.js 22 LTS, `engines.node` `>=22.12.0`,
     - Link the guide from the README when it is a separate file
     - _Requirements: 3.7, 22.1, 22.2, 22.3, 22.4, 22.5, 22.6, 22.7, 22.8, 22.9, 22.11, 22.12_
 
-  - [~] 11.6 Write the pre-first-build setup checklist
+  - [x] 11.6 Write the pre-first-build setup checklist
     - Add a "Checklist de puesta en marcha" section to the guide (or `docs/checklist-puesta-en-marcha.md`, linked from the README), in Spanish, as a list of checkboxes the user completes before the first real build: Instagram URL (`instagram.url`), TikTok URL (`tiktok.url`), merch URLs (Calendario, Tote bag, Sudadera in the merch block), bank transfer data (IBAN, beneficiary, concept; public organisation account data only, because the repository is public; the IBAN is validated at build time), Bizum data (identifier, concept, optional URL), foster form URL (`forms.foster`), logo (`logoPath`), service account created with Viewer access to the Drive root folder, the hero folder and the Sheet, the five GitHub Secrets (with the IDs from task 11.5), the three new Sheet columns (Sexo, Raza, Año de llegada, replacing "Fecha de llegada"), and GitHub Pages enabled for the repository
     - Local tooling (only for running the build or tests on a computer): Node.js 22 LTS, version 22.12 or later, installed (`node --version` shows v22.12 or higher)
     - Already set as real values (check only): volunteering form URL `forms.volunteer` = https://forms.gle/1dnnH9YYvGz8Ch7y8 (used by "¿Sigues interesado?" and "Ven al refugio") and Amazon wish list `amazonWishlist.url` = https://www.amazon.es/hz/wishlist/ls/1NMRGCHD5OHNP/ref=hz_ls_biz_ex
@@ -490,8 +490,9 @@ Implementation language: JavaScript (Node.js 22 LTS, `engines.node` `>=22.12.0`,
     - Legal review (out of scope for code): the shelter reviews the FAQ answers about the Spanish PPP law before publishing, because the law can change and regional and municipal rules vary
     - State for each item which config key or secret it fills, so the placeholder values are easy to find
     - _Requirements: 22.10_
+    - _Done 2026-12-18 (lean plan): 11.5 is `docs/guia-voluntarios.md`, 11.6 is the "Checklist de configuración" in `README.md`. Drive and Sheet IDs are deliberately left out of the public docs (they live only in GitHub Secrets)._
 
-- [~] 12. Final checkpoint - Ensure all tests pass
+- [x] 12. Final checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
 ## Notes
