@@ -145,10 +145,10 @@ Implementation language: JavaScript (Node.js 22 LTS, `engines.node` `>=22.12.0`,
     - Also assert with a mocked Drive client that only the entries returned by `selectMedia` as images or videos are ever downloaded
     - **Validates: Requirements 4.8, 4.9, 4.11, 4.15, 20.15, 20.16**
 
-- [~] 4. Checkpoint - Ensure all tests pass
+- [x] 4. Checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 5. Google API adapters and media pipeline
+- [x] 5. Google API adapters and media pipeline
   - [x] 5.1 Implement Sheets client
     - `src/data/sheetsClient.js`: wrap `spreadsheets.values.get` with the read-only scope; wrap any failure in `SheetReadError` with a descriptive message that never includes credential values
     - _Requirements: 3.1, 3.5, 20.10_
@@ -189,7 +189,7 @@ Implementation language: JavaScript (Node.js 22 LTS, `engines.node` `>=22.12.0`,
     - `src/images/photoPipeline.js`: for each dog, call `selectMedia` once on the folder listing (the generator passes the resulting `images` and `videos` lists to the two pipelines, so each skipped file warns exactly once); download only the accepted images, verify with `sharp` that each decodes and is detected as jpeg, png or webp (otherwise discard and record a `corrupt-image` warning), resize re-encoding from decoded pixels, write the variants planned by `planImageVariants` to `dist/images/{slug}-{n}-{width}.jpg` (never using Drive file names), fill `photos` (`path`, `width`, `height`, `variants`); unmatched folder, empty folder or a folder with no valid image yields `photos: []` plus `no-photos` warning; unmatched folders yield `unmatched-folder` warnings; loose files of the Pictures_Folder yield `loose-file` warnings; dogs are always retained
     - _Requirements: 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 4.10, 4.11, 4.12, 4.13, 4.14, 19.3, 20.12, 20.15, 20.17_
 
-  - [-] 5.10 Write property tests for photo pipeline
+  - [x] 5.10 Write property tests for photo pipeline
     - **Property 9: Downloaded photos are exactly the matched folder's image files**
     - **Property 10: Valid dogs are always included regardless of photo-matching warnings**
     - Mock the Drive client with folders mixing allowed and non-allowed files; assert only decodable Image_Files become photos
@@ -203,7 +203,7 @@ Implementation language: JavaScript (Node.js 22 LTS, `engines.node` `>=22.12.0`,
     - **Property 36: Image variants never exceed the photo and always include the full size**
     - **Validates: Requirements 19.3, 19.4**
 
-  - [-] 5.13 [security] Write property test for output path confinement
+  - [x] 5.13 [security] Write property test for output path confinement
     - **Property 37: Output paths are generated and confined to the output directory**
     - Mock the Drive client with hostile file names (`..`, separators, absolute paths); cover photo and video pipelines
     - **Validates: Requirements 20.12**
@@ -217,7 +217,7 @@ Implementation language: JavaScript (Node.js 22 LTS, `engines.node` `>=22.12.0`,
     - The `.mov` warning has reason `mov-unsupported` and its text mentions exporting as MP4 and the iPhone setting "Más compatible" (H.264)
     - _Requirements: 4.8, 4.9, 4.15, 17.3, 17.4, 17.5, 17.6, 17.10_
 
-  - [-] 5.16 [security] Write unit tests for photo pipeline skipped files and warnings
+  - [x] 5.16 [security] Write unit tests for photo pipeline skipped files and warnings
     - Mock the Drive client and use synthetic `sharp` buffers. A Dog_Folder containing valid jpg/png/webp plus `.pdf`, `.docx`, `.txt`, `.zip`, `.exe`, `.svg`, `.html`, `.heic`, `.mov`, a `.jpg` whose mimeType is `application/pdf`, a text file renamed `.png`, a truncated corrupt `.jpg` and a nested subfolder: only the valid images are published; every other entry produces exactly one warning naming the dog folder and file name (the HEIC warning states it is unsupported and tells to export as JPEG or set iPhone Camera > Formats > "Más compatible"; the MOV warning tells to export as MP4 or use "Más compatible" (H.264)); the mock records no download for entries rejected by metadata; corrupt and disguised files are downloaded only because their metadata looks valid, then discarded with a `corrupt-image` warning and no output file
     - A loose file directly in the Pictures_Folder is ignored with a `loose-file` warning and never downloaded; a folder whose files are all skipped gets `no-photos` and the neutral placeholder
     - Hostile Drive names never appear in output file names
@@ -252,7 +252,7 @@ Implementation language: JavaScript (Node.js 22 LTS, `engines.node` `>=22.12.0`,
     - Cover the actionable hints: a `heic-unsupported` warning contains "JPEG" and "Más compatible"; a `mov-unsupported` warning contains "MP4" and "Más compatible"; an `images-only` warning names the folder; a `draft-content` warning contains its count; the summary contains the draft count
     - **Validates: Requirements 4.9, 4.10, 4.11, 4.12, 4.13, 4.15, 4.16, 11.1, 11.2, 11.3, 17.3, 17.4, 17.5, 17.8, 23.3, 23.6, 24.3**
 
-- [ ] 7. Placeholder configuration and static assets
+- [x] 7. Placeholder configuration and static assets
   - [x] 7.1 Create Placeholder_Config, schema and loader
     - `config/placeholders.json` with `navLabels` (confirmed set of five: Nuestra manada, Nuestros besties, Adóptame, Ayúdanos, FAQ), `contact` (`email` ppp.sensesostre@gmail.com and `adoption.to` adopciones.ass@gmail.com / `adoption.bcc` ppp.sensesostre@gmail.com), Instagram URL/`embedsEnabled: false`, `tiktok.url` (https placeholder), three form URLs (`forms.adoption` is the real value https://docs.google.com/forms/d/e/1FAIpQLSeNMTdeKhqDPrkiwBxdttGKsJVA_0pEEgzQ3N3pS_KOaM0PUA/viewform?c=0&w=1&pli=1; `forms.volunteer` is the real value https://forms.gle/1dnnH9YYvGz8Ch7y8; foster stays a placeholder), `amazonWishlist.url` (real value https://www.amazon.es/hz/wishlist/ls/1NMRGCHD5OHNP/ref=hz_ls_biz_ex), `helpBlocks` (ordered list referencing Content_Config text keys through `titleKey`/`textKey`/`labelKey`/`itemsKey`; types `acoge` | `donate` | `merch` | `links`; links with exactly one of `url`, `urlFrom` or `page`; initial blocks in this order: Acoge (mailto to Contact_Email with subject "Quiero ser casa de acogida" plus the foster form link), Adopta (Internal_Page_Link `page: adopta.html`), Dona (`subBlocks` bizum, bank, material), Merch "Llévate nuestro merch" with buttons Calendario, Tote bag and Sudadera using placeholder https URLs, Amazon wish list "Lista de deseos de Animals Sense Sostre" with `urlFrom: amazonWishlist.url`, Ven a ayudar with the "Ven al refugio" button `urlFrom: forms.volunteer`), `donations.bizum` (optional https `url`, required `identifier` text for a phone number or ONG donation code, required `concept` text such as "Donativo PPP Sense Sostre"; placeholder values only), `donations.bank` (`iban` placeholder containing the text "placeholder", `beneficiary`, `concept`, `privacyNote`), `logoPath`; no section copy in this file (the former `about` and `adoptionSteps` entries move to `config/content.json`, task 7.3)
     - `config/placeholders.schema.json` and `src/config/placeholders.js` validating required fields (including the five `navLabels`, `donations.bizum.identifier` and `concept` as non-empty strings, `donations.bank` fields, `helpBlocks` types, links and `donate` sub-blocks, the merch block with exactly its three buttons) and calling `assertConfigUrls` (https policy for every URL including external Help_Block links, `tiktok.url`, `forms.volunteer` and `amazonWishlist.url`; `donations.bizum.url` only when present and non-empty), `isInternalPageLink` for every `page` value, and `assertBankConfig`
@@ -286,7 +286,7 @@ Implementation language: JavaScript (Node.js 22 LTS, `engines.node` `>=22.12.0`,
     - Generate content trees by removing random subsets of `PAGE_TEXT_KEYS` from a complete config, and trees with random statuses (including missing and unknown statuses, and entries inside lists)
     - **Validates: Requirements 11.3, 26.2, 26.3, 26.4**
 
-  - [-] 7.6 Write unit tests for the initial drafts
+  - [x] 7.6 Write unit tests for the initial drafts
     - The default `config/content.json` passes `assertContentKeys` and `assertContentStatuses`; every entry is `borrador`; the four FAQ_Entries are present in order; the headline has at most 90 characters, every FAQ answer at most 900 and every other paragraph at most 400; the merch, wish list and Ven a ayudar titles equal "Llévate nuestro merch", "Lista de deseos de Animals Sense Sostre" and "Ven a ayudar"; `countDrafts` on the default file is greater than 0
     - _Requirements: 14.15, 14.23, 14.24, 25.5, 26.1, 26.7_
 
@@ -308,7 +308,7 @@ Implementation language: JavaScript (Node.js 22 LTS, `engines.node` `>=22.12.0`,
     - Property 19 covers Content_Entry texts with random Draft_Status values (status never rendered) and list order of volunteer requirements and Material_Items; Property 20 targets `manada.html`; Property 21 covers all six top-level pages and the Dog_Pages
     - **Validates: Requirements 4.5, 5.1, 5.2, 5.3, 10.4, 7.3, 8.2, 8.3, 8.9, 9.3, 9.5, 9.6, 10.2, 12.2, 13.2, 14.3, 14.30, 17.7, 18.5, 26.1, 26.5, 26.6**
 
-  - [ ] 8.3 Write unit tests for static structure
+  - [x] 8.3 Write unit tests for static structure
     - Filter panel has the three filters with the four year-based ranges ("Menos de 1 año", "1-2 años", "3-5 años", "Más de 5 años"), Adoption page has at most 5 steps, the embedded form iframe (`src` with `embedded=true`, `sandbox`, `referrerpolicy`), the visible "Quiero adoptar" fallback link and the contact mailto (To `adopciones.ass@gmail.com`, BCC `ppp.sensesostre@gmail.com`), and renders no iframe when the adoption URL is not on `docs.google.com/forms/`; How_To_Help page has the default block order (Acoge, Adopta, Dona with Bizum, transferencia and Material, Merch, Amazon wish list, Ven a ayudar), the Acoge mailto with subject "Quiero ser casa de acogida" and the foster form link, the Adopta link to `adopta.html` without `target`, the Material list, the merch buttons and the "Ven al refugio" link to https://forms.gle/1dnnH9YYvGz8Ch7y8; Dog_Card and Dog_Page show the age only when present; the "Quiero adoptar" button of a Dog_Page links to the Adoption_Form_URL; form links open in a new tab; logo exists; the texts "Échanos una pata" and "Ellos te esperan" appear nowhere in the generated site
     - _Requirements: 5.6, 6.1, 6.4, 7.1, 7.4, 7.5, 7.6, 12.2, 13.1, 13.3, 13.5, 13.6, 13.7, 14.4, 14.15, 14.23, 14.24, 14.27, 14.28, 14.29, 14.30, 14.32_
 
