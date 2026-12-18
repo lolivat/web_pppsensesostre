@@ -3,8 +3,8 @@
 Read this first, then `SPEC-SUMMARY.md`. Never load the full `.kiro/specs/` files. Plan: "Lean task order" in `docs/spec-review.md`.
 
 ## Status
-- Current step: 7 (rendered-site security test) done.
-- Next: step 8, workflows (build/deploy, test CI, Dependabot) + 11.4 hardening test.
+- Current step: 8 (workflows) done.
+- Next: step 9, accessibility check of the demo build.
 
 ## Log
 ### Step 1: housekeeping
@@ -36,6 +36,14 @@ Read this first, then `SPEC-SUMMARY.md`. Never load the full `.kiro/specs/` file
 - `tests/security/renderedSite.test.js` builds the demo site with a hostile third dog and checks every page: strict meta CSP, no iframe, no inline script/style/handlers, escaping, external links https + `rel`, every internal reference resolves, no credentials/secret names/placeholder links, no volunteer photos.
 - `tasks.md`: 8.4 and 8.8 ticked as replaced by it; 8.2, 8.6, 8.7, 8.9, 8.10, 8.12, 8.14, 8.16, 9.3, 9.4, 9.5, 9.7 marked deferred; checkpoint 10 ticked.
 
+### Step 8: workflows (tasks 11.2, 11.3, 11.4)
+- `.github/workflows/build.yml`: manual `workflow_dispatch` with `period` (required) and `demo` (boolean). Build job: `contents: read`, secrets only via `secrets.*` into env, `PERIOD` only via env, `npm ci`, ffmpeg ensured, uploads `dist` with `upload-pages-artifact`. Deploy job: `needs: build`, only `pages: write` + `id-token: write`, environment `github-pages` (owner = required reviewer, so every deploy waits for approval), `deploy-pages`.
+- `.github/workflows/test.yml`: `npm ci && npm test` on pull requests and pushes to main. `.github/dependabot.yml`: npm + github-actions weekly.
+- All actions pinned by full SHA (checkout v7.0.1, setup-node v7.2.0, upload-pages-artifact v5.0.1, deploy-pages v5.0.1; SHAs read with `git ls-remote`).
+- `.gitignore` now covers `.env*`, `*.pem`, `*.p12`, `*.key`, service-account/credentials JSON.
+- `tests/security/workflowHardening.test.js` (11.4 + the workflow part of 11.3; the CLI part of 11.3 is in `tests/build.e2e.test.js`).
+- The GitHub Actions API is blocked from the agent session: the workflows were pushed but never run by an agent. The first run (and its result) must be checked by the owner in the Actions tab.
+
 ## Decisions
 - D1 (owner): period logic lists all dogs; each dog uses its latest `YYYYMM_<dog>` folder with period <= build period.
 - D2 (owner): volunteer photo grid with names is off in v1 (config flag, default false).
@@ -50,6 +58,8 @@ Read this first, then `SPEC-SUMMARY.md`. Never load the full `.kiro/specs/` file
 - D9: placeholder detection = value contains "placeholder" (any case). The Bizum block is hidden while its identifier is a placeholder; the bank block while the IBAN or beneficiary is.
 - D10: if a merch/links block has no real link left, the whole block is hidden.
 - D11: `ffmpeg` comes from the GitHub runner image (preinstalled on ubuntu-latest); no npm dependency added.
+
+- D12: the demo build is deployable through the same workflow (`demo: true`), so the owner can preview the site before the real data is ready. It shows fictional dogs marked [DEMO].
 
 ## Blockers
 - None.

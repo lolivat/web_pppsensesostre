@@ -1,0 +1,74 @@
+# Builds the site and deploys it to GitHub Pages. Manual only (Actions > build > Run workflow).
+# The deploy job uses the "github-pages" environment: with the owner set as required reviewer,
+# every deploy waits for the owner's approval before anything is published.
+name: build
+
+on:
+  workflow_dispatch:
+    inputs:
+      period:
+        description: "YYYYMM, e.g. 202612"
+        required: true
+        type: string
+      demo:
+        description: "Demo build: fictional data from demo/, no Google secrets needed"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Ensure ffmpeg (strips video metadata)
+        run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg)
+      - run: npm ci
+      - name: Build site from Google Sheets and Drive
+        if: ${{ !inputs.demo }}
+        env:
+          PERIOD: ${{ inputs.period }}
+          GOOGLE_SERVICE_ACCOUNT_KEY: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_KEY }}
+          GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
+          GOOGLE_PICTURES_FOLDER_ID: ${{ secrets.GOOGLE_PICTURES_FOLDER_ID }}
+          GOOGLE_HERO_FOLDER_ID: ${{ secrets.GOOGLE_HERO_FOLDER_ID }}
+          GOOGLE_VOLUNTEERS_FOLDER_ID: ${{ secrets.GOOGLE_VOLUNTEERS_FOLDER_ID }}
+        run: npm run build
+      - name: Build demo site (fictional data)
+        if: ${{ inputs.demo }}
+        env:
+          PERIOD: ${{ inputs.period }}
+        run: npm run build:demo
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
