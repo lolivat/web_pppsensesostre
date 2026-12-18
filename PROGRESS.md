@@ -3,8 +3,8 @@
 Read this first, then `SPEC-SUMMARY.md`. Never load the full `.kiro/specs/` files. Plan: "Lean task order" in `docs/spec-review.md`.
 
 ## Status
-- Current step: 9 (accessibility) done.
-- Next: step 10, volunteer guide + README.
+- Steps 1-10 of the lean plan are done. All v1 implementation tasks are ticked; only deferred test tasks (8.x, 9.x) remain unticked on purpose.
+- Next: step 11, **owner hand-off and go-live** (owner only, see "Owner actions" below). Agents must not deploy to production or change domains/DNS without the owner's OK.
 
 ## Log
 ### Step 1: housekeeping
@@ -48,6 +48,18 @@ Read this first, then `SPEC-SUMMARY.md`. Never load the full `.kiro/specs/` file
 - Ran Lighthouse 12 (accessibility only, default mobile emulation, headless Chrome) on the local demo build (`npm run build:demo`, served with `python3 -m http.server`).
 - Before: all pages 100 except `adopta.html` 98 (heading-order: step titles were `h3` right after the `h1`). Fixed: step titles are `h2`. After: **every page 100** (index, manada, perros, adopta, ayuda, faq, both dog pages).
 - The preview deploy itself could not be run by the agent (Actions API blocked): the owner runs `build` with `demo: true` to see it online.
+
+### Step 10: docs (tasks 11.5, 11.6)
+- `docs/guia-voluntarios.md`: plain-Spanish guide (privacy rule "solo fotos donde no se pueda identificar a personas", Sheet columns, Drive folders, formats/iPhone, texts, placeholders, how to run `build` and approve the deploy, warnings table).
+- `README.md` (Spanish): how to update content, how to redeploy, "Checklist de configuración", developer commands.
+- `INSTALL.md`: removed outdated statements (no repo/lockfile, single test file, no video tools), added ffmpeg (optional) and the demo build.
+- Final checkpoint 12 ticked: 57 test files, 401 tests, all pass.
+
+## Owner actions (step 11)
+1. Go through the "Checklist de configuración" in `README.md` (secrets, sharing as Viewer with the service account, Pages source = GitHub Actions, required reviewer on `github-pages`, Dependabot alerts).
+2. Run Actions > build with `demo` checked to preview, approve the deploy, and check the run went green (agents could not run or inspect Actions).
+3. Fill in the real values in `config/placeholders.json` (TikTok, foster form, merch, Bizum, association IBAN, logo) when available; review `config/content.json` drafts and the PPP-law FAQ.
+4. Run a real build with the current period and approve the deploy: that is the first public go-live.
 
 ## Decisions
 - D1 (owner): period logic lists all dogs; each dog uses its latest `YYYYMM_<dog>` folder with period <= build period.
