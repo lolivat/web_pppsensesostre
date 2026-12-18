@@ -55,6 +55,13 @@ describe('runBuild with demo adapters', () => {
     expect(manada).not.toContain('voluntario-1');
   });
 
+  it('publishes the demo video without its location and title metadata', async () => {
+    const video = await readFile(path.join(outDir, 'videos/roibos-1.mp4'));
+    expect(video.length).toBeGreaterThan(0);
+    expect(video.includes('demo-secret-title')).toBe(false);
+    expect(video.includes('+41.3851')).toBe(false);
+  });
+
   it('renders the dog data from the Sheet', async () => {
     const html = await readFile(path.join(outDir, 'dogs/roibos.html'), 'utf8');
     expect(html).toContain('Roïbos');

@@ -108,6 +108,7 @@ describe('photo pipeline properties', () => {
               period: PERIOD,
               driveClient,
               outDir,
+              stripVideoMetadata: async (b) => b,
             });
 
             const kinds = specs.map((s) => KINDS[s.kind]);

@@ -69,6 +69,8 @@ export function formatWarning(warning) {
       return `Large video "${warning.fileName}" for dog "${warning.dogName}" included: ${formatSize(warning.sizeBytes)}.`;
     case 'video-skipped':
       return `Video "${warning.fileName}" for dog "${warning.dogName}" excluded: ${formatSize(warning.sizeBytes)} is over 100 MiB.`;
+    case 'video-metadata-failed':
+      return `Video "${warning.fileName}" for dog "${warning.dogName}" excluded: its metadata (date, location) could not be removed. Check that ffmpeg is installed.`;
     case 'skipped-file':
       return skippedFileMessage(warning);
     case 'corrupt-image':

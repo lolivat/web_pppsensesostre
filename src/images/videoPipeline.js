@@ -14,6 +14,7 @@ import {
   videoSizePolicy,
 } from '../domain/media.js';
 import { ValidationError } from '../errors.js';
+import { stripVideoMetadata } from './stripVideoMetadata.js';
 
 export const DEFAULT_OUT_DIR = 'dist';
 export const VIDEOS_SUBDIR = 'videos';
@@ -68,7 +69,7 @@ export function videoOutputPath(slug, n, extension) {
  *                     warnings: Array<object> }>}
  *          `path` is relative to `outDir` (e.g. `videos/luna-1.mp4`).
  */
-export async function processDogVideos({ dogName, slug, videos, driveClient, outDir = DEFAULT_OUT_DIR }) {
+export async function processDogVideos({ dogName, slug, videos, driveClient, outDir = DEFAULT_OUT_DIR, stripMetadata = stripVideoMetadata }) {
   assertSlug(slug);
   if (!driveClient || typeof driveClient.downloadFile !== 'function') {
     throw new Error('processDogVideos requires a Drive client with downloadFile.');
@@ -108,6 +109,15 @@ export async function processDogVideos({ dogName, slug, videos, driveClient, out
       warnings.push({ type: 'large-video', dogName, fileName, sizeBytes });
     }
 
+    // Never publish a video with its metadata (it can hold the GPS location): skip it if stripping fails.
+    let cleaned;
+    try {
+      cleaned = await stripMetadata(buffer, entry.extension);
+    } catch {
+      warnings.push({ type: 'video-metadata-failed', dogName, fileName });
+      continue;
+    }
+
     n += 1;
     const relPath = videoOutputPath(slug, n, entry.extension);
     const absPath = confinedPath(outDir, relPath);
@@ -115,8 +125,8 @@ export async function processDogVideos({ dogName, slug, videos, driveClient, out
       await mkdir(path.dirname(absPath), { recursive: true });
       created = true;
     }
-    await writeFile(absPath, buffer);
-    result.push({ path: relPath, mimeType: entry.mimeType, sizeBytes });
+    await writeFile(absPath, cleaned);
+    result.push({ path: relPath, mimeType: entry.mimeType, sizeBytes: cleaned.length });
   }
 
   return { videos: result, warnings };
