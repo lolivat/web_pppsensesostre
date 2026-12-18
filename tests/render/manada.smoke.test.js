@@ -3,11 +3,12 @@
 import { describe, expect, it } from 'vitest';
 import { loadContentConfig } from '../../src/config/content.js';
 import { loadPlaceholderConfig } from '../../src/config/placeholders.js';
+import { withExampleValues } from '../helpers/exampleConfig.js';
 import { DEFAULT_VOLUNTEER_ALT, parseInstagramProfileUrl, renderManadaPage } from '../../src/render/renderManada.js';
 import { t } from '../../src/render/text.js';
 
 const content = await loadContentConfig();
-const config = await loadPlaceholderConfig({ content });
+const config = withExampleValues(await loadPlaceholderConfig({ content }));
 
 const volunteer = (n, caption) => ({
   path: `images/voluntario-${n}-1600.jpg`,

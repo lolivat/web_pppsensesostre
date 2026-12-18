@@ -8,6 +8,7 @@
 
 import { escapeHtml } from './escape.js';
 import { t } from './text.js';
+import { isPlaceholder } from '../domain/placeholder.js';
 
 /** Attributes of every link that opens a new tab or leaves the site (Requirement 20.4). */
 export const EXTERNAL_LINK_ATTRS = ' target="_blank" rel="noopener noreferrer"';
@@ -15,7 +16,7 @@ export const EXTERNAL_LINK_ATTRS = ' target="_blank" rel="noopener noreferrer"';
 /** Frame origins a page may embed. frame-src lists exactly the origins of the embeds on the page. */
 export const FRAME_ORIGINS = Object.freeze({
   instagram: 'https://www.instagram.com',
-  googleForms: 'https://docs.google.com',
+  // Google Forms is no longer embedded (privacy fix): adopta.html links to the form instead.
 });
 
 const ALLOWED_FRAME_ORIGINS = Object.values(FRAME_ORIGINS);
@@ -105,8 +106,12 @@ function renderHeader({ config, currentSection, rootPrefix }) {
     `<span class="brand-2">${SECONDARY_BRAND}</span>`,
     '<div class="tools">',
     `<a class="contact-btn" href="${escapeHtml(contactMailto(email))}">${icon('mail')}Contacto</a>`,
-    `<a class="icon-btn" href="${instagram}"${EXTERNAL_LINK_ATTRS} aria-label="Instagram (se abre en una pestaña nueva)" title="Instagram">${icon('instagram')}</a>`,
-    `<a class="icon-btn" href="${tiktok}"${EXTERNAL_LINK_ATTRS} aria-label="TikTok (se abre en una pestaña nueva)" title="TikTok">${icon('tiktok')}</a>`,
+    isPlaceholder(config.instagram.url)
+      ? ''
+      : `<a class="icon-btn" href="${instagram}"${EXTERNAL_LINK_ATTRS} aria-label="Instagram (se abre en una pestaña nueva)" title="Instagram">${icon('instagram')}</a>`,
+    isPlaceholder(config.tiktok.url)
+      ? ''
+      : `<a class="icon-btn" href="${tiktok}"${EXTERNAL_LINK_ATTRS} aria-label="TikTok (se abre en una pestaña nueva)" title="TikTok">${icon('tiktok')}</a>`,
     '</div>',
     '</div></div>',
     '<div class="mainbar light"><div class="wrap">',
@@ -134,8 +139,8 @@ function renderFooter({ config, content }) {
     `<p><a href="${escapeHtml(contactMailto(email))}">${escapeHtml(email)}</a></p>`,
     '</div>',
     '<div class="social">',
-    `<a class="btn btn-line" href="${instagram}"${EXTERNAL_LINK_ATTRS}>${icon('instagram')}Instagram</a>`,
-    `<a class="btn btn-line" href="${tiktok}"${EXTERNAL_LINK_ATTRS}>${icon('tiktok')}TikTok</a>`,
+    isPlaceholder(config.instagram.url) ? '' : `<a class="btn btn-line" href="${instagram}"${EXTERNAL_LINK_ATTRS}>${icon('instagram')}Instagram</a>`,
+    isPlaceholder(config.tiktok.url) ? '' : `<a class="btn btn-line" href="${tiktok}"${EXTERNAL_LINK_ATTRS}>${icon('tiktok')}TikTok</a>`,
     '</div>',
     '</div></footer>',
   ].join('\n');
