@@ -131,7 +131,7 @@ export function renderAdoptionPage({ config, content }) {
   const steps = Array.from(
     { length: stepCount },
     (_, i) =>
-      `<li><h3>${t(content, `adoptionSteps[${i}].title`)}</h3><p>${t(content, `adoptionSteps[${i}].description`)}</p></li>`,
+      `<li><h2>${t(content, `adoptionSteps[${i}].title`)}</h2><p>${t(content, `adoptionSteps[${i}].description`)}</p></li>`,
   );
   const main = [
     '<section class="band dark" aria-labelledby="t-adopta"><div class="wrap">',

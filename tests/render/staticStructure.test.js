@@ -97,7 +97,7 @@ describe('Adoption page (Requirements 13.1, 13.3, 13.5 to 13.7)', () => {
     const items = steps.match(/<li>/g) ?? [];
     expect(items.length).toBeGreaterThan(0);
     expect(items.length).toBeLessThanOrEqual(5);
-    expect(steps.match(/<h3>/g)).toHaveLength(items.length);
+    expect(steps.match(/<h2>/g)).toHaveLength(items.length);
     expect(steps.match(/<p>/g)).toHaveLength(items.length);
   });
 
