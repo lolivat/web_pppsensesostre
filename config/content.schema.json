@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "content.schema.json",
+  "title": "Content_Config (config/content.json)",
+  "$comment": "Shape documentation. The build enforces these rules in src/config/content.js (no JSON Schema library is used): every Content_Entry has a status 'borrador' or 'revisado' (assertContentStatuses), adoptionSteps has 1 to 5 steps, faq has at least one entry with a non-empty question and answer; FAQ link URLs follow the https policy (assertConfigUrls, field faq[i].links[j].url); every text key required by a page exists (assertContentKeys in src/content/pageTextKeys.js). The status is never rendered.",
+  "type": "object",
+  "required": ["footer", "home", "manada", "adoptionSteps", "help", "faq"],
+  "properties": {
+    "footer": {
+      "type": "object",
+      "required": ["text"],
+      "properties": { "text": { "$ref": "#/$defs/entry" } }
+    },
+    "home": {
+      "type": "object",
+      "required": ["headline", "cta", "heroAlt"],
+      "properties": {
+        "headline": { "$ref": "#/$defs/entry" },
+        "cta": { "$ref": "#/$defs/entry" },
+        "heroAlt": { "$ref": "#/$defs/entry" }
+      }
+    },
+    "manada": {
+      "type": "object",
+      "required": ["queHacemos", "teUnes", "siguesInteresado"],
+      "properties": {
+        "queHacemos": { "$ref": "#/$defs/entry" },
+        "teUnes": {
+          "type": "object",
+          "required": ["intro", "requirements"],
+          "properties": {
+            "intro": { "$ref": "#/$defs/entry" },
+            "requirements": { "$ref": "#/$defs/entryList" }
+          }
+        },
+        "siguesInteresado": {
+          "type": "object",
+          "required": ["text", "button"],
+          "properties": {
+            "text": { "$ref": "#/$defs/entry" },
+            "button": { "$ref": "#/$defs/entry" }
+          }
+        }
+      }
+    },
+    "adoptionSteps": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": ["title", "description"],
+        "properties": {
+          "title": { "$ref": "#/$defs/nonEmptyEntry" },
+          "description": { "$ref": "#/$defs/nonEmptyEntry" }
+        }
+      }
+    },
+    "help": {
+      "type": "object",
+      "$comment": "Holds every key referenced by helpBlocks in config/placeholders.json (titleKey, textKey, labelKey, itemsKey).",
+      "required": ["acoge", "adopta", "dona", "merch", "wishlist", "venAAyudar"],
+      "properties": {
+        "acoge": { "$ref": "#/$defs/titleText", "required": ["title", "text", "formLabel"], "properties": { "formLabel": { "$ref": "#/$defs/entry" } } },
+        "adopta": { "$ref": "#/$defs/titleText", "required": ["title", "text", "label"], "properties": { "label": { "$ref": "#/$defs/entry" } } },
+        "dona": {
+          "$ref": "#/$defs/titleText",
+          "required": ["title", "text", "bizum", "bank", "material"],
+          "properties": {
+            "bizum": { "$ref": "#/$defs/titleText" },
+            "bank": { "$ref": "#/$defs/titleText" },
+            "material": { "$ref": "#/$defs/titleText", "required": ["title", "text", "items"], "properties": { "items": { "$ref": "#/$defs/entryList" } } }
+          }
+        },
+        "merch": { "$ref": "#/$defs/titleText" },
+        "wishlist": { "$ref": "#/$defs/titleText" },
+        "venAAyudar": { "$ref": "#/$defs/titleText" }
+      }
+    },
+    "faq": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["question", "answer"],
+        "properties": {
+          "question": { "$ref": "#/$defs/nonEmptyEntry" },
+          "answer": { "$ref": "#/$defs/nonEmptyEntry" },
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["label", "url"],
+              "properties": {
+                "label": { "type": "string", "minLength": 1 },
+                "url": { "type": "string", "pattern": "^https://" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "required": ["text", "status"],
+      "properties": {
+        "text": { "type": "string" },
+        "status": { "enum": ["borrador", "revisado"] }
+      }
+    },
+    "nonEmptyEntry": {
+      "allOf": [{ "$ref": "#/$defs/entry" }],
+      "properties": { "text": { "type": "string", "pattern": "\\S" } }
+    },
+    "entryList": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/entry" }
+    },
+    "titleText": {
+      "type": "object",
+      "required": ["title", "text"],
+      "properties": {
+        "title": { "$ref": "#/$defs/entry" },
+        "text": { "$ref": "#/$defs/entry" }
+      }
+    }
+  }
+}

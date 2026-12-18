@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "placeholders.schema.json",
+  "title": "Placeholder_Config (config/placeholders.json)",
+  "$comment": "Shape documentation. The build enforces these rules in src/config/placeholders.js (no JSON Schema library is used), plus the https URL policy (assertConfigUrls), Internal_Page_Links (isInternalPageLink), the IBAN rule (assertBankConfig) and the merch rule (exactly the buttons Calendario, Tote bag and Sudadera). The repository is public: the real Bizum identifier and bank data must be confirmed by the user before publishing, and only public organisation account data may be committed.",
+  "type": "object",
+  "required": ["navLabels", "contact", "instagram", "tiktok", "forms", "amazonWishlist", "helpBlocks", "donations", "logoPath"],
+  "properties": {
+    "navLabels": {
+      "type": "object",
+      "required": ["whoWeAre", "dogs", "adoption", "help", "faq"],
+      "additionalProperties": false,
+      "properties": {
+        "whoWeAre": { "$ref": "#/$defs/nonEmptyString" },
+        "dogs": { "$ref": "#/$defs/nonEmptyString" },
+        "adoption": { "$ref": "#/$defs/nonEmptyString" },
+        "help": { "$ref": "#/$defs/nonEmptyString" },
+        "faq": { "$ref": "#/$defs/nonEmptyString" }
+      }
+    },
+    "contact": {
+      "type": "object",
+      "required": ["email", "adoption"],
+      "properties": {
+        "email": { "$ref": "#/$defs/email" },
+        "adoption": {
+          "type": "object",
+          "required": ["to", "bcc"],
+          "properties": {
+            "to": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/email" } },
+            "bcc": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/email" } }
+          }
+        }
+      }
+    },
+    "instagram": {
+      "type": "object",
+      "required": ["url", "embedsEnabled"],
+      "properties": {
+        "url": { "$ref": "#/$defs/httpsUrl" },
+        "embedsEnabled": { "type": "boolean" }
+      }
+    },
+    "tiktok": {
+      "type": "object",
+      "required": ["url"],
+      "properties": { "url": { "$ref": "#/$defs/httpsUrl" } }
+    },
+    "forms": {
+      "type": "object",
+      "required": ["adoption", "foster", "volunteer"],
+      "additionalProperties": { "$ref": "#/$defs/httpsUrl" },
+      "properties": {
+        "adoption": { "$ref": "#/$defs/httpsUrl" },
+        "foster": { "$ref": "#/$defs/httpsUrl" },
+        "volunteer": { "$ref": "#/$defs/httpsUrl" }
+      }
+    },
+    "amazonWishlist": {
+      "type": "object",
+      "required": ["url"],
+      "properties": { "url": { "$ref": "#/$defs/httpsUrl" } }
+    },
+    "helpBlocks": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/helpBlock" }
+    },
+    "donations": {
+      "type": "object",
+      "required": ["bizum", "bank"],
+      "properties": {
+        "bizum": {
+          "type": "object",
+          "required": ["identifier", "concept"],
+          "properties": {
+            "url": { "$comment": "Optional. Checked against the https policy only when present and non-empty.", "type": "string" },
+            "identifier": { "$comment": "Phone number or ONG donation code. Placeholder until confirmed by the user.", "$ref": "#/$defs/nonEmptyString" },
+            "concept": { "$ref": "#/$defs/nonEmptyString" }
+          }
+        },
+        "bank": {
+          "type": "object",
+          "required": ["iban", "beneficiary", "concept", "privacyNote"],
+          "properties": {
+            "iban": { "$comment": "Contains \"placeholder\" (case-insensitive) or is a valid IBAN (mod-97; ES = \"ES\" + 22 digits).", "$ref": "#/$defs/nonEmptyString" },
+            "beneficiary": { "$ref": "#/$defs/nonEmptyString" },
+            "concept": { "$ref": "#/$defs/nonEmptyString" },
+            "privacyNote": { "$comment": "Maintainer-facing, never rendered.", "$ref": "#/$defs/nonEmptyString" }
+          }
+        }
+      }
+    },
+    "logoPath": { "type": "string", "pattern": "^assets/[A-Za-z0-9_-]+(\\.[A-Za-z0-9_-]+)*\\.(svg|png|jpg|jpeg|webp)$" }
+  },
+  "$defs": {
+    "nonEmptyString": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "email": { "type": "string", "pattern": "^[^\\s@<>\"',;]+@[^\\s@<>\"',;]+\\.[^\\s@<>\"',;]+$" },
+    "httpsUrl": { "type": "string", "pattern": "^https://" },
+    "internalPage": { "enum": ["index.html", "manada.html", "perros.html", "adopta.html", "ayuda.html", "faq.html"] },
+    "helpLink": {
+      "type": "object",
+      "$comment": "Exactly one of label/labelKey and exactly one of url/urlFrom/page. urlFrom is a dot path to another config field (e.g. forms.volunteer).",
+      "oneOf": [
+        { "required": ["label"], "not": { "required": ["labelKey"] } },
+        { "required": ["labelKey"], "not": { "required": ["label"] } }
+      ],
+      "properties": {
+        "label": { "$ref": "#/$defs/nonEmptyString" },
+        "labelKey": { "$ref": "#/$defs/nonEmptyString" },
+        "url": { "$ref": "#/$defs/httpsUrl" },
+        "urlFrom": { "$ref": "#/$defs/nonEmptyString" },
+        "page": { "$ref": "#/$defs/internalPage" }
+      },
+      "allOf": [
+        {
+          "oneOf": [
+            { "required": ["url"], "not": { "anyOf": [{ "required": ["urlFrom"] }, { "required": ["page"] }] } },
+            { "required": ["urlFrom"], "not": { "anyOf": [{ "required": ["url"] }, { "required": ["page"] }] } },
+            { "required": ["page"], "not": { "anyOf": [{ "required": ["url"] }, { "required": ["urlFrom"] }] } }
+          ]
+        }
+      ]
+    },
+    "helpSubBlock": {
+      "type": "object",
+      "required": ["type", "titleKey", "textKey"],
+      "properties": {
+        "type": { "enum": ["bizum", "bank", "material"] },
+        "titleKey": { "$ref": "#/$defs/nonEmptyString" },
+        "textKey": { "$ref": "#/$defs/nonEmptyString" },
+        "itemsKey": { "$ref": "#/$defs/nonEmptyString" }
+      },
+      "if": { "properties": { "type": { "const": "material" } } },
+      "then": { "required": ["itemsKey"] }
+    },
+    "helpBlock": {
+      "type": "object",
+      "required": ["type", "titleKey", "textKey"],
+      "properties": {
+        "type": { "enum": ["acoge", "donate", "merch", "links"] },
+        "titleKey": { "$ref": "#/$defs/nonEmptyString" },
+        "textKey": { "$ref": "#/$defs/nonEmptyString" },
+        "links": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/helpLink" } },
+        "subBlocks": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/helpSubBlock" } }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "const": "donate" } } },
+          "then": { "required": ["subBlocks"] },
+          "else": { "required": ["links"] }
+        },
+        {
+          "if": { "properties": { "type": { "const": "merch" } } },
+          "then": {
+            "$comment": "Exactly the three buttons Calendario, Tote bag and Sudadera, each with a fixed label and an https url.",
+            "properties": { "links": { "minItems": 3, "maxItems": 3 } }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "navLabels": {
+    "whoWeAre": "Nuestra manada",
+    "dogs": "Nuestros besties",
+    "adoption": "Adóptame",
+    "help": "Ayúdanos",
+    "faq": "FAQ"
+  },
+  "contact": {
+    "email": "ppp.sensesostre@gmail.com",
+    "adoption": {
+      "to": ["adopciones.ass@gmail.com"],
+      "bcc": ["ppp.sensesostre@gmail.com"]
+    }
+  },
+  "instagram": {
+    "url": "https://instagram.com/PLACEHOLDER",
+    "embedsEnabled": false
+  },
+  "tiktok": {
+    "url": "https://www.tiktok.com/@PLACEHOLDER"
+  },
+  "forms": {
+    "adoption": "https://docs.google.com/forms/d/e/1FAIpQLSeNMTdeKhqDPrkiwBxdttGKsJVA_0pEEgzQ3N3pS_KOaM0PUA/viewform?c=0&w=1&pli=1",
+    "foster": "https://forms.google.com/PLACEHOLDER_FOSTER",
+    "volunteer": "https://forms.gle/1dnnH9YYvGz8Ch7y8"
+  },
+  "amazonWishlist": {
+    "url": "https://www.amazon.es/hz/wishlist/ls/1NMRGCHD5OHNP/ref=hz_ls_biz_ex"
+  },
+  "helpBlocks": [
+    {
+      "type": "acoge",
+      "titleKey": "help.acoge.title",
+      "textKey": "help.acoge.text",
+      "links": [{ "labelKey": "help.acoge.formLabel", "urlFrom": "forms.foster" }]
+    },
+    {
+      "type": "links",
+      "titleKey": "help.adopta.title",
+      "textKey": "help.adopta.text",
+      "links": [{ "labelKey": "help.adopta.label", "page": "adopta.html" }]
+    },
+    {
+      "type": "donate",
+      "titleKey": "help.dona.title",
+      "textKey": "help.dona.text",
+      "subBlocks": [
+        { "type": "bizum", "titleKey": "help.dona.bizum.title", "textKey": "help.dona.bizum.text" },
+        { "type": "bank", "titleKey": "help.dona.bank.title", "textKey": "help.dona.bank.text" },
+        {
+          "type": "material",
+          "titleKey": "help.dona.material.title",
+          "textKey": "help.dona.material.text",
+          "itemsKey": "help.dona.material.items"
+        }
+      ]
+    },
+    {
+      "type": "merch",
+      "titleKey": "help.merch.title",
+      "textKey": "help.merch.text",
+      "links": [
+        { "label": "Calendario", "url": "https://example.org/PLACEHOLDER_MERCH_CALENDARIO" },
+        { "label": "Tote bag", "url": "https://example.org/PLACEHOLDER_MERCH_TOTE" },
+        { "label": "Sudadera", "url": "https://example.org/PLACEHOLDER_MERCH_SUDADERA" }
+      ]
+    },
+    {
+      "type": "links",
+      "titleKey": "help.wishlist.title",
+      "textKey": "help.wishlist.text",
+      "links": [{ "label": "Lista de deseos de Animals Sense Sostre", "urlFrom": "amazonWishlist.url" }]
+    },
+    {
+      "type": "links",
+      "titleKey": "help.venAAyudar.title",
+      "textKey": "help.venAAyudar.text",
+      "links": [{ "label": "Ven al refugio", "urlFrom": "forms.volunteer" }]
+    }
+  ],
+  "donations": {
+    "bizum": {
+      "url": "https://example.org/PLACEHOLDER_BIZUM",
+      "identifier": "000 000 000 (placeholder)",
+      "concept": "Donativo PPP Sense Sostre"
+    },
+    "bank": {
+      "iban": "ES00 0000 0000 0000 0000 0000 (placeholder)",
+      "beneficiary": "Beneficiario de ejemplo (placeholder)",
+      "concept": "Donativo PPP Sense Sostre",
+      "privacyNote": "El repositorio es público: solo se pueden guardar aquí datos públicos de la cuenta de la organización. El identificador de Bizum y los datos bancarios reales deben ser confirmados antes de publicar."
+    }
+  },
+  "logoPath": "assets/placeholder-logo.svg"
+}

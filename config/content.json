@@ -1,0 +1,117 @@
+{
+  "footer": {
+    "text": { "text": "Hecho con cariño por el equipo de voluntarios de PPP Sense Sostre. Cada perro merece una segunda oportunidad: gracias por ayudarnos a dársela.", "status": "borrador" }
+  },
+  "home": {
+    "headline": { "text": "Detrás de cada etiqueta hay un perro que solo quiere un sofá y alguien a quien querer.", "status": "borrador" },
+    "cta": { "text": "Conoce a nuestros besties", "status": "borrador" },
+    "heroAlt": { "text": "Perros del refugio Animals Sense Sostre esperando una familia", "status": "borrador" }
+  },
+  "manada": {
+    "queHacemos": { "text": "Somos un grupo de voluntarios que dedica su tiempo a los perros potencialmente peligrosos del refugio Animals Sense Sostre. Los paseamos, jugamos con ellos, les enseñamos a confiar y les buscamos familia. Ellos ponen el resto: lametones, colas que no paran y muchas ganas de querer.", "status": "borrador" },
+    "teUnes": {
+      "intro": { "text": "No hace falta ser experto, solo tener ganas, paciencia y un hueco en la agenda. Te acompañaremos desde el primer paseo. Esto es lo que te pedimos:", "status": "borrador" },
+      "requirements": [
+        { "text": "Ser mayor de edad.", "status": "borrador" },
+        { "text": "Tener disponibilidad regular, aunque sean unas horas al mes.", "status": "borrador" },
+        { "text": "Comprometerte con el bienestar de los perros y seguir las indicaciones del refugio.", "status": "borrador" },
+        { "text": "Venir con paciencia: algunos perros necesitan tiempo para confiar.", "status": "borrador" }
+      ]
+    },
+    "siguesInteresado": {
+      "text": { "text": "Rellena el formulario de voluntariado y nos pondremos en contacto contigo para contarte cómo empezar. Hay un bestie esperando su paseo.", "status": "borrador" },
+      "button": { "text": "Quiero ser voluntario/a", "status": "borrador" }
+    }
+  },
+  "adoptionSteps": [
+    {
+      "title": { "text": "Conócelos", "status": "borrador" },
+      "description": { "text": "Mira las fichas de nuestros besties y descubre quién encaja contigo.", "status": "borrador" }
+    },
+    {
+      "title": { "text": "Rellena el formulario", "status": "borrador" },
+      "description": { "text": "Cuéntanos cómo es tu casa, tu familia y tu día a día. Así podremos acertar.", "status": "borrador" }
+    },
+    {
+      "title": { "text": "Ven a conocerle", "status": "borrador" },
+      "description": { "text": "Os presentamos en el refugio y pasáis un rato juntos, sin prisas.", "status": "borrador" }
+    },
+    {
+      "title": { "text": "Prepara los papeles", "status": "borrador" },
+      "description": { "text": "Te orientamos con la licencia, el seguro y el registro que pide la ley para un PPP.", "status": "borrador" }
+    },
+    {
+      "title": { "text": "¡Bienvenido a casa!", "status": "borrador" },
+      "description": { "text": "Tu bestie empieza su nueva vida contigo. Seguimos a tu lado para lo que necesites.", "status": "borrador" }
+    }
+  ],
+  "help": {
+    "acoge": {
+      "title": { "text": "Acoge", "status": "borrador" },
+      "text": { "text": "Abre tu casa a un perro mientras encuentra su familia definitiva. Unas semanas en un hogar le cambian la vida y nos ayudan a conocerle mejor.", "status": "borrador" },
+      "formLabel": { "text": "Quiero acoger", "status": "borrador" }
+    },
+    "adopta": {
+      "title": { "text": "Adopta", "status": "borrador" },
+      "text": { "text": "Dale un hogar para siempre a uno de nuestros besties. Te devolverá cada gesto de cariño multiplicado.", "status": "borrador" },
+      "label": { "text": "Cómo adoptar", "status": "borrador" }
+    },
+    "dona": {
+      "title": { "text": "Dona", "status": "borrador" },
+      "text": { "text": "Cada euro se convierte en pienso, visitas al veterinario y una cama caliente mientras esperan a su familia.", "status": "borrador" },
+      "bizum": {
+        "title": { "text": "Bizum", "status": "borrador" },
+        "text": { "text": "La forma más rápida de ayudar. Envía tu Bizum con este concepto y llegará directo a los perros.", "status": "borrador" }
+      },
+      "bank": {
+        "title": { "text": "Transferencia", "status": "borrador" },
+        "text": { "text": "Si lo prefieres, puedes hacer una transferencia a la cuenta de la asociación.", "status": "borrador" }
+      },
+      "material": {
+        "title": { "text": "Material", "status": "borrador" },
+        "text": { "text": "¿Prefieres ayudar con cosas? Esto es lo que más necesitamos en el refugio:", "status": "borrador" },
+        "items": [
+          { "text": "Pienso para perros adultos", "status": "borrador" },
+          { "text": "Mantas y toallas", "status": "borrador" },
+          { "text": "Correas, collares y arneses", "status": "borrador" },
+          { "text": "Juguetes resistentes", "status": "borrador" },
+          { "text": "Productos de limpieza", "status": "borrador" }
+        ]
+      }
+    },
+    "merch": {
+      "title": { "text": "Llévate nuestro merch", "status": "borrador" },
+      "text": { "text": "Lleva a nuestros besties contigo. Todo lo que recaudamos va para los perros del refugio.", "status": "borrador" }
+    },
+    "wishlist": {
+      "title": { "text": "Lista de deseos de Animals Sense Sostre", "status": "borrador" },
+      "text": { "text": "Elige un regalo de nuestra lista de deseos y llegará directo al refugio. Ellos no podrán darte las gracias con palabras, pero lo notarás.", "status": "borrador" }
+    },
+    "venAAyudar": {
+      "title": { "text": "Ven a ayudar", "status": "borrador" },
+      "text": { "text": "Únete a la manada: paseos, juegos y mucho cariño. Unas horas tuyas son el mejor momento de su semana.", "status": "borrador" }
+    }
+  },
+  "faq": [
+    {
+      "question": { "text": "¿Qué significa PPP?", "status": "borrador" },
+      "answer": { "text": "PPP son las siglas de «perro potencialmente peligroso», una categoría legal. Incluye a ciertas razas, como el pit bull terrier, el staffordshire bull terrier, el american staffordshire terrier, el rottweiler, el dogo argentino, el fila brasileño, el tosa inu o el akita inu, a sus cruces y a perros con determinadas características físicas. La etiqueta se basa en la raza o el físico, no en el carácter: la mayoría de nuestros PPP son perros cariñosos que solo necesitan una oportunidad. La lista concreta puede variar según la comunidad autónoma, así que te recomendamos consultarla con tu ayuntamiento.", "status": "borrador" },
+      "links": []
+    },
+    {
+      "question": { "text": "¿Qué licencia necesito para adoptar un PPP?", "status": "borrador" },
+      "answer": { "text": "Necesitas la licencia administrativa para la tenencia de perros potencialmente peligrosos, que se tramita en el ayuntamiento donde vives. En general se pide: ser mayor de edad, no tener antecedentes penales por determinados delitos (por ejemplo, contra la vida, la integridad o la libertad de las personas), no haber sido sancionado por infracciones graves o muy graves en materia de PPP, un certificado de aptitud física y psicológica y un seguro de responsabilidad civil. La licencia tiene una validez limitada y hay que renovarla. Los requisitos y los plazos pueden cambiar según la comunidad autónoma y el municipio: consulta siempre con tu ayuntamiento antes de empezar. Si tienes dudas, te ayudamos a orientarte.", "status": "borrador" },
+      "links": []
+    },
+    {
+      "question": { "text": "¿Qué exige la ley a quien convive con un PPP?", "status": "borrador" },
+      "answer": { "text": "Según la normativa estatal (Ley 50/1999 y Real Decreto 287/2002), además de la licencia necesitas: un seguro de responsabilidad civil por daños a terceros; inscribir al perro en el Registro Municipal de Animales Potencialmente Peligrosos de tu ayuntamiento; que el perro lleve microchip; y, en espacios públicos, llevarlo con bozal adecuado y con una correa no extensible de menos de 2 metros, sin llevar más de un PPP a la vez. La normativa de bienestar animal está cambiando y cada comunidad autónoma y ayuntamiento puede añadir sus propias normas, así que consulta las reglas vigentes en tu ayuntamiento.", "status": "borrador" },
+      "links": []
+    },
+    {
+      "question": { "text": "Consejos para convivir con un PPP", "status": "borrador" },
+      "answer": { "text": "Dale tiempo: los primeros días todo es nuevo y necesita conocerte a su ritmo. Mantén rutinas claras de paseos, comida y descanso. Usa el refuerzo positivo: premios, juego y paciencia funcionan mucho mejor que los castigos. Preséntale poco a poco a otras personas y animales. Ofrécele ejercicio y juegos de olfato para que esté tranquilo y feliz. Si surge alguna duda, pide ayuda a un educador canino profesional. Y recuerda cumplir siempre las normas en la calle: bozal, correa corta y papeles al día. Así demuestras, paseo a paseo, que la etiqueta no le define.", "status": "borrador" },
+      "links": []
+    }
+  ]
+}

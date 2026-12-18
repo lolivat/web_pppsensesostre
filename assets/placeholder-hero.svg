@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" width="1600" height="1200" role="img" aria-label="Perros de PPP Sense Sostre">
+  <rect x="0" y="0" width="1600" height="1200" fill="#262626"/>
+  <g fill="#5e5e5e" transform="translate(310 210) scale(4.6)">
+    <ellipse cx="110" cy="96" rx="56" ry="27"/>
+    <circle cx="60" cy="62" r="25"/>
+    <ellipse cx="41" cy="58" rx="9" ry="18" transform="rotate(28 41 58)"/>
+    <ellipse cx="80" cy="56" rx="9" ry="18" transform="rotate(-22 80 56)"/>
+    <ellipse cx="38" cy="73" rx="17" ry="11"/>
+    <rect x="66" y="104" width="13" height="36" rx="6"/>
+    <rect x="88" y="108" width="13" height="32" rx="6"/>
+    <rect x="128" y="108" width="13" height="32" rx="6"/>
+    <rect x="148" y="104" width="13" height="36" rx="6"/>
+    <path d="M162 88 Q190 78 188 50" fill="none" stroke="#5e5e5e" stroke-width="9" stroke-linecap="round"/>
+  </g>
+</svg>
