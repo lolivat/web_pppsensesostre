@@ -3,8 +3,8 @@
 Read this first, then `SPEC-SUMMARY.md`. Never load the full `.kiro/specs/` files. Plan: "Lean task order" in `docs/spec-review.md`.
 
 ## Status
-- Current step: 6 (period fix) done.
-- Next: step 7, rendered-site security test.
+- Current step: 7 (rendered-site security test) done.
+- Next: step 8, workflows (build/deploy, test CI, Dependabot) + 11.4 hardening test.
 
 ## Log
 ### Step 1: housekeeping
@@ -31,6 +31,10 @@ Read this first, then `SPEC-SUMMARY.md`. Never load the full `.kiro/specs/` file
 ### Step 6: period fix
 - `selectPeriodFolders` now keeps, per dog (normalized name), the latest `YYYYMM_<dog>` folder with period <= build period; later folders are ignored. Fails only when no folder of the period or earlier exists.
 - `tests/matching/periodFolders.property.test.js` (old semantics) removed and replaced by unit tests; task 5.4 annotated.
+
+### Step 7: rendered-site security test
+- `tests/security/renderedSite.test.js` builds the demo site with a hostile third dog and checks every page: strict meta CSP, no iframe, no inline script/style/handlers, escaping, external links https + `rel`, every internal reference resolves, no credentials/secret names/placeholder links, no volunteer photos.
+- `tasks.md`: 8.4 and 8.8 ticked as replaced by it; 8.2, 8.6, 8.7, 8.9, 8.10, 8.12, 8.14, 8.16, 9.3, 9.4, 9.5, 9.7 marked deferred; checkpoint 10 ticked.
 
 ## Decisions
 - D1 (owner): period logic lists all dogs; each dog uses its latest `YYYYMM_<dog>` folder with period <= build period.
