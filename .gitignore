@@ -1,2 +1,10 @@
 node_modules/
 dist/
+# Secrets: never commit these (use GitHub Secrets)
+.env
+.env.*
+*.pem
+*.p12
+*.key
+*service-account*.json
+*credentials*.json
