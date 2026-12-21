@@ -23,10 +23,10 @@ function mockDriveClient(sizes) {
   };
 }
 
-async function runFolder(files, sizes, outDir) {
+async function runFolder(files, sizes, outDir, { transcodeMov = async (b) => b.subarray(0, Math.ceil(b.length / 10)) } = {}) {
   const selected = selectMedia(DOG, files);
   const driveClient = mockDriveClient(sizes);
-  const out = await processDogVideos({ dogName: DOG, slug: 'luna', videos: selected.videos, driveClient, outDir, stripMetadata: async (b) => b });
+  const out = await processDogVideos({ dogName: DOG, slug: 'luna', videos: selected.videos, driveClient, outDir, stripMetadata: async (b) => b, transcodeMov });
   return { selected, out, driveClient, warnings: [...selected.warnings, ...out.warnings] };
 }
 
@@ -86,21 +86,45 @@ describe('processDogVideos', () => {
     expect(out.warnings).toEqual([{ type: 'video-skipped', dogName: DOG, fileName: 'mentira.mp4', sizeBytes: actual }]);
   });
 
-  it('skips a .mov file with a mov-unsupported warning naming the folder and file, without downloading', async () => {
+  it('transcodes an 85 MiB iPhone .MOV to a smaller .mp4 (size policy applied to the output)', async () => {
+    const size = 85 * MiB;
     const { warnings, driveClient, out } = await runFolder(
-      [{ id: 'm1', name: 'IMG_0001.mov', mimeType: 'video/quicktime', size: 5 * MiB }],
-      {},
+      [{ id: 'm1', name: 'IMG_0001.MOV', mimeType: 'video/quicktime', size }],
+      { m1: size },
       outDir,
     );
-    expect(driveClient.calls).toEqual([]);
+    expect(driveClient.calls).toEqual(['m1']);
+    expect(warnings).toEqual([]);
+    expect(out.videos).toEqual([{ path: 'videos/luna-1.mp4', mimeType: 'video/mp4', sizeBytes: Math.ceil(size / 10) }]);
+  });
+
+  it('retries a failed MOV transcode once, then skips it with a video-transcode-failed warning', async () => {
+    let attempts = 0;
+    const failing = async () => {
+      attempts += 1;
+      throw new Error('ffmpeg failed');
+    };
+    const { warnings, out } = await runFolder(
+      [{ id: 'm1', name: 'IMG_0001.mov', mimeType: 'video/quicktime', size: 1024 }],
+      { m1: 1024 },
+      outDir,
+      { transcodeMov: failing },
+    );
+    expect(attempts).toBe(2);
     expect(out.videos).toEqual([]);
-    expect(warnings).toEqual([{ type: 'skipped-file', dogName: DOG, fileName: 'IMG_0001.mov', reason: 'mov-unsupported' }]);
-    const msg = formatWarning(warnings[0]);
-    expect(msg).toContain(DOG);
-    expect(msg).toContain('IMG_0001.mov');
-    expect(msg).toContain('MP4');
-    expect(msg).toContain('Más compatible');
-    expect(msg).toContain('H.264');
+    expect(warnings).toEqual([{ type: 'video-transcode-failed', dogName: DOG, fileName: 'IMG_0001.mov' }]);
+    expect(formatWarning(warnings[0])).toContain('IMG_0001.mov');
+  });
+
+  it('succeeds when the second transcode attempt works', async () => {
+    let attempts = 0;
+    const flaky = async (b) => {
+      attempts += 1;
+      if (attempts === 1) throw new Error('transient');
+      return b;
+    };
+    const { out } = await runFolder([{ id: 'm1', name: 'a.mov', mimeType: 'video/quicktime', size: 10 }], { m1: 10 }, outDir, { transcodeMov: flaky });
+    expect(out.videos.map((v) => v.path)).toEqual(['videos/luna-1.mp4']);
   });
 
   it('rejects an .mp4 with a non-video mimeType with a skipped-file warning', async () => {
@@ -139,12 +163,12 @@ describe('processDogVideos', () => {
         { id: 'c', name: 'c.webm', mimeType: 'video/webm', size: 200 },
         { id: 'd', name: 'foto.jpg', mimeType: 'image/jpeg', size: 300 },
       ],
-      { a: 100, c: 200 },
+      { a: 100, b: 100, c: 200 },
       outDir,
     );
-    expect(driveClient.calls).toEqual(['a', 'c']);
-    expect(out.videos.map((v) => v.path)).toEqual(['videos/luna-1.mp4', 'videos/luna-2.webm']);
-    expect(warnings).toEqual([{ type: 'skipped-file', dogName: DOG, fileName: 'b.mov', reason: 'mov-unsupported' }]);
+    expect(driveClient.calls).toEqual(['a', 'b', 'c']);
+    expect(out.videos.map((v) => v.path)).toEqual(['videos/luna-1.mp4', 'videos/luna-2.mp4', 'videos/luna-3.webm']);
+    expect(warnings).toEqual([]);
   });
 });
 

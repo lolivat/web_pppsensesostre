@@ -21,7 +21,7 @@ Static site generator (Node >= 22.12, ESM, `vitest`) for the **PPP Sense Sostre*
 - **Drive `pictures`** (`GOOGLE_PICTURES_FOLDER_ID`): one folder per dog `YYYYMM_<name>` (name matched to the Sheet ignoring case/accents). Each dog uses its **latest folder with period <= build period**.
 - **Hero folder** (`GOOGLE_HERO_FOLDER_ID`), **volunteers folder** (`GOOGLE_VOLUNTEERS_FOLDER_ID`): images only.
 - `GOOGLE_SERVICE_ACCOUNT_KEY`: JSON key. Never commit any of these values or the real IDs.
-- Media allowlist: jpg/png/webp photos (sharp: decode check, auto-orient, metadata stripped, several widths), mp4/webm videos (<= 100 MiB, metadata stripped with ffmpeg). HEIC/MOV produce warnings with a hint. Site size: warn 900 MiB, fail 1 GiB.
+- Media allowlist: jpg/png/webp photos (sharp: decode check, auto-orient, metadata stripped, several widths), mp4/webm videos (<= 100 MiB, metadata stripped with ffmpeg); iPhone .mov (<= 500 MiB source) transcoded to H.264/AAC mp4, max 720p, CRF 26, metadata removed. HEIC produces a warning with a hint. Site size: warn 900 MiB, fail 1 GiB.
 
 ## Config (in repo, public)
 - `config/placeholders.json`: nav labels, contact emails, instagram/tiktok, forms (adoption/foster/volunteer), wish list, help blocks, donations (Bizum, IBAN validated), logo, `volunteerGrid.enabled` (default false). Values containing `PLACEHOLDER`/`placeholder` are hidden on the site.

@@ -9,7 +9,7 @@ Only needed to run the build or the tests on your own computer. The real build r
 | Node.js LTS (includes npm) | 22.x, at least 22.12.0 | Runs the site generator and the tests. `package.json` declares `engines.node >=22.12.0`; the pinned dependencies require it | `winget install OpenJS.NodeJS.22` (currently 22.23.5). Do not use `OpenJS.NodeJS.LTS`: it now installs Node 26, not the version the project and CI target |
 | Git | latest | Version control, `package-lock.json` must be committed, push to GitHub | `winget install Git.Git` |
 | GitHub CLI (optional) | latest | Set secrets, trigger the workflow from the terminal | `winget install GitHub.cli` |
-| ffmpeg (optional) | any recent | Removes metadata (date, GPS location) from dog videos during the build, and runs the video test. Without it, videos are skipped with a warning | `winget install Gyan.FFmpeg` |
+| ffmpeg (optional) | any recent | Removes metadata (date, GPS location) from dog videos and converts iPhone .mov to mp4 (needs libx264, included in the usual builds) during the build, and runs the video tests. Without it, videos are skipped with a warning | `winget install Gyan.FFmpeg` |
 | A modern browser | any | Open the `design-options/*.html` mockups and the generated site | already available |
 
 After installing, close and reopen the terminal (and Kiro) so PATH updates, then check:
@@ -51,7 +51,7 @@ npm run build:demo  # builds dist/ from the fictional data in demo/ (no Google a
 ## Not needed
 
 - No Python, no C/C++ build tools: `sharp` uses prebuilt binaries.
-- No HEIC or MOV converters: HEIC and MOV files are skipped with a warning by design; export them as JPEG / MP4 or set the iPhone camera to "Más compatible".
+- No HEIC converter: HEIC files are skipped with a warning by design; export them as JPEG or set the iPhone camera to "Más compatible". MOV videos are converted to MP4 with ffmpeg.
 - No web server or database: the output is a static site in `dist/`.
 
 See `README.md` for the full setup checklist and `docs/guia-voluntarios.md` for the day-to-day guide.
