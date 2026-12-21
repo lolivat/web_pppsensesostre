@@ -98,7 +98,7 @@ describe('section pages smoke test', () => {
 
   it('renders the help blocks in configuration order', () => {
     const html = pages['ayuda.html'];
-    const order = ['help-acoge', 'help-links', 'help-donate', 'help-merch'].map((c) => html.indexOf(`help-block ${c}`));
+    const order = ['help-item help-acoge', 'help-item help-links', 'help-item help-donate', 'help-merch'].map((c) => html.indexOf(c));
     expect(order.every((i, k) => i > 0 && (k === 0 || i > order[k - 1]))).toBe(true);
     expect(html).toContain('mailto:ppp.sensesostre%40gmail.com?subject=Quiero%20ser%20casa%20de%20acogida');
     expect(html).toContain('<a class="btn btn-solid" href="adopta.html">');
@@ -107,7 +107,7 @@ describe('section pages smoke test', () => {
     expect(html).toContain('<ul class="material-list">');
     expect(html).toContain('Donar por Bizum');
     expect(html).toContain('href="https://forms.gle/1dnnH9YYvGz8Ch7y8" target="_blank" rel="noopener noreferrer">Ven al refugio</a>');
-    for (const label of ['Calendario', 'Tote bag', 'Sudadera']) expect(html).toContain(`>${label}</a>`);
+    for (const label of ['sudaderas', 'calendarios', 'tote bags']) expect(html).toContain(`>Comprar ${label}</a>`);
   });
 });
 

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Sudadera (imagen provisional)">
+  <rect x="0" y="0" width="400" height="400" fill="#e3e3e3"/>
+  <path d="M150 90 Q200 130 250 90 L320 120 L360 230 L315 245 L295 190 L295 320 L105 320 L105 190 L85 245 L40 230 L80 120 Z" fill="#8a8a8a"/>
+  <path d="M160 92 Q200 160 240 92" fill="none" stroke="#e3e3e3" stroke-width="8"/>
+  <rect x="150" y="235" width="100" height="45" rx="6" fill="none" stroke="#e3e3e3" stroke-width="6"/>
+</svg>

@@ -32,18 +32,21 @@
     {
       "type": "acoge",
       "titleKey": "help.acoge.title",
+      "summaryKey": "help.acoge.summary",
       "textKey": "help.acoge.text",
       "links": [{ "labelKey": "help.acoge.formLabel", "urlFrom": "forms.foster" }]
     },
     {
       "type": "links",
       "titleKey": "help.adopta.title",
+      "summaryKey": "help.adopta.summary",
       "textKey": "help.adopta.text",
       "links": [{ "labelKey": "help.adopta.label", "page": "adopta.html" }]
     },
     {
       "type": "donate",
       "titleKey": "help.dona.title",
+      "summaryKey": "help.dona.summary",
       "textKey": "help.dona.text",
       "subBlocks": [
         { "type": "bizum", "titleKey": "help.dona.bizum.title", "textKey": "help.dona.bizum.text" },
@@ -61,20 +64,22 @@
       "titleKey": "help.merch.title",
       "textKey": "help.merch.text",
       "links": [
+        { "label": "Sudadera", "url": "https://example.org/PLACEHOLDER_MERCH_SUDADERA" },
         { "label": "Calendario", "url": "https://example.org/PLACEHOLDER_MERCH_CALENDARIO" },
-        { "label": "Tote bag", "url": "https://example.org/PLACEHOLDER_MERCH_TOTE" },
-        { "label": "Sudadera", "url": "https://example.org/PLACEHOLDER_MERCH_SUDADERA" }
+        { "label": "Tote bag", "url": "https://example.org/PLACEHOLDER_MERCH_TOTE" }
       ]
     },
     {
       "type": "links",
       "titleKey": "help.wishlist.title",
+      "summaryKey": "help.wishlist.summary",
       "textKey": "help.wishlist.text",
       "links": [{ "label": "Lista de deseos de Animals Sense Sostre", "urlFrom": "amazonWishlist.url" }]
     },
     {
       "type": "links",
       "titleKey": "help.venAAyudar.title",
+      "summaryKey": "help.venAAyudar.summary",
       "textKey": "help.venAAyudar.text",
       "links": [{ "label": "Ven al refugio", "urlFrom": "forms.volunteer" }]
     }

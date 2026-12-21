@@ -33,12 +33,15 @@ export const PAGE_TEXT_KEYS = Object.freeze({
   'adopta.html': Object.freeze(['adoptionSteps']),
   'ayuda.html': Object.freeze([
     'help.acoge.title',
+    'help.acoge.summary',
     'help.acoge.text',
     'help.acoge.formLabel',
     'help.adopta.title',
+    'help.adopta.summary',
     'help.adopta.text',
     'help.adopta.label',
     'help.dona.title',
+    'help.dona.summary',
     'help.dona.text',
     'help.dona.bizum.title',
     'help.dona.bizum.text',
@@ -50,8 +53,10 @@ export const PAGE_TEXT_KEYS = Object.freeze({
     'help.merch.title',
     'help.merch.text',
     'help.wishlist.title',
+    'help.wishlist.summary',
     'help.wishlist.text',
     'help.venAAyudar.title',
+    'help.venAAyudar.summary',
     'help.venAAyudar.text',
   ]),
   'faq.html': Object.freeze(['faq']),
@@ -60,7 +65,7 @@ export const PAGE_TEXT_KEYS = Object.freeze({
 
 /**
  * Every text key referenced by the helpBlocks of a Placeholder_Config
- * (titleKey, textKey, labelKey of links, and titleKey, textKey, itemsKey of donate sub-blocks).
+ * (titleKey, summaryKey, textKey, labelKey of links, and titleKey, textKey, itemsKey of donate sub-blocks).
  * @param {unknown} helpBlocks
  * @returns {{ keys: string[], listKeys: string[] }}
  */
@@ -74,6 +79,7 @@ export function helpBlockTextKeys(helpBlocks) {
   for (const block of blocks) {
     if (block === null || typeof block !== 'object') continue;
     add(block.titleKey);
+    add(block.summaryKey);
     add(block.textKey);
     for (const link of Array.isArray(block.links) ? block.links : []) add(link?.labelKey);
     for (const sub of Array.isArray(block.subBlocks) ? block.subBlocks : []) {

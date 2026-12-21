@@ -147,6 +147,7 @@
       "properties": {
         "type": { "enum": ["acoge", "donate", "merch", "links"] },
         "titleKey": { "$ref": "#/$defs/nonEmptyString" },
+        "summaryKey": { "$ref": "#/$defs/nonEmptyString", "$comment": "Optional brief sentence shown next to the bold title in the ayuda.html accordion." },
         "textKey": { "$ref": "#/$defs/nonEmptyString" },
         "links": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/helpLink" } },
         "subBlocks": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/helpSubBlock" } }

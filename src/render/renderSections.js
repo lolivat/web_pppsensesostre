@@ -255,10 +255,28 @@ function renderSubBlock(sub, { config, content, ids }) {
   }
 }
 
+/** Merch boxes, in display order (owner request 2026-12): image placeholder and plural title per config label. */
+export const MERCH_CARDS = Object.freeze([
+  Object.freeze({ label: 'Sudadera', title: 'Sudaderas', image: 'assets/placeholder-merch-sudadera.svg' }),
+  Object.freeze({ label: 'Calendario', title: 'Calendarios', image: 'assets/placeholder-merch-calendario.svg' }),
+  Object.freeze({ label: 'Tote bag', title: 'Tote bags', image: 'assets/placeholder-merch-tote.svg' }),
+]);
+const MERCH_IMAGE_SIZE = Object.freeze({ width: 400, height: 400 });
+
+/** Visible summary of an accordion item: "**Title**: brief sentence" (summary optional). */
+function renderHelpSummary(block, content) {
+  const title = `<strong>${t(content, block.titleKey)}</strong>`;
+  const summary = typeof block.summaryKey === 'string' ? `: ${t(content, block.summaryKey)}` : '';
+  return `<summary><span class="help-summary">${title}${summary}</span></summary>`;
+}
+
+/**
+ * One Help_Block as an accordion item with the FAQ markup (native <details>, collapsed by default):
+ * the summary shows the bold title and a brief sentence, the "+" reveals the full text and actions.
+ */
 function renderHelpBlock(block, index, ctx) {
   const { content, config } = ctx;
-  const titleId = `help-${index}`;
-  const head = `<h2 id="${titleId}">${t(content, block.titleKey)}</h2><p>${t(content, block.textKey)}</p>`;
+  const text = `<p>${t(content, block.textKey)}</p>`;
   let body;
   switch (block.type) {
     case 'acoge': {
@@ -267,9 +285,11 @@ function renderHelpBlock(block, index, ctx) {
       break;
     }
     case 'donate':
-      body = (Array.isArray(block.subBlocks) ? block.subBlocks : []).map((sub) => renderSubBlock(sub, ctx)).join('\n');
+      body = (Array.isArray(block.subBlocks) ? block.subBlocks : [])
+        .map((sub) => renderSubBlock(sub, ctx))
+        .filter((html) => html !== '')
+        .join('\n');
       break;
-    case 'merch':
     case 'links':
       body = renderLinks(block, ctx, index);
       if (body === '') return ''; // every link is still a placeholder: hide the block
@@ -277,7 +297,40 @@ function renderHelpBlock(block, index, ctx) {
     default:
       throw new ConfigError(`Unknown help block type in field helpBlocks[${index}].type`);
   }
-  return `<section class="help-block help-${block.type}" aria-labelledby="${titleId}">${head}\n${body}</section>`;
+  return (
+    `<details class="faq-item help-item help-${block.type}" id="help-${index}">` +
+    `${renderHelpSummary(block, content)}<div class="faq-answer">${text}\n${body}</div></details>`
+  );
+}
+
+/**
+ * Merchandising section at the bottom of ayuda.html: one box per product with a placeholder image and
+ * title. The boxes always show; a "Comprar" link appears only once its URL is no longer a placeholder.
+ */
+function renderMerchSection(block, index, ctx, kickerNumber) {
+  const { content, config } = ctx;
+  const links = Array.isArray(block.links) ? block.links : [];
+  const cards = MERCH_CARDS.map((card) => {
+    const j = links.findIndex((link) => link.label === card.label);
+    const link = j >= 0 ? links[j] : null;
+    const buy =
+      link && !isPlaceholder(link.url)
+        ? `<div class="help-links">${renderHelpLink({ ...link, label: `Comprar ${card.title.toLowerCase()}` }, { config, content, field: `helpBlocks[${index}].links[${j}]` })}</div>`
+        : '';
+    const img = renderPhotoImg(
+      { path: card.image, ...MERCH_IMAGE_SIZE },
+      { alt: `${card.title} de PPP Sense Sostre (imagen provisional)`, className: 'merch-photo' },
+    );
+    return `<li class="merch-card">${img}<h3>${escapeHtml(card.title)}</h3>${buy}</li>`;
+  });
+  return [
+    `<section class="band light help-merch" aria-labelledby="t-merch"><div class="wrap">`,
+    kicker(kickerNumber, 'Merch'),
+    `<h2 id="t-merch" class="big">${t(content, block.titleKey)}</h2>`,
+    `<p>${t(content, block.textKey)}</p>`,
+    `<ul class="merch-grid">${cards.join('')}</ul>`,
+    '</div></section>',
+  ].join('\n');
 }
 
 function idGenerator() {
@@ -292,24 +345,30 @@ function idGenerator() {
 }
 
 /**
- * ayuda.html ("Ayúdanos"): the Help_Blocks in the order of `helpBlocks` (Requirements 14.1 to 14.30).
+ * ayuda.html ("Ayúdanos"): the Help_Blocks as an accordion (FAQ markup) in the order of `helpBlocks`,
+ * then the merch boxes (Requirements 14.1 to 14.30; owner request 2026-12).
  * @param {{ config: object, content: object }} params
  */
 export function renderHelpPage({ config, content }) {
   const title = config.navLabels.help;
   const ctx = { config, content, ids: idGenerator() };
-  const blocks = (Array.isArray(config.helpBlocks) ? config.helpBlocks : [])
-    .map((block, i) => renderHelpBlock(block, i, ctx))
+  const all = (Array.isArray(config.helpBlocks) ? config.helpBlocks : []).map((block, i) => ({ block, i }));
+  const items = all
+    .filter(({ block }) => block.type !== 'merch')
+    .map(({ block, i }) => renderHelpBlock(block, i, ctx))
     .filter((html) => html !== '');
+  const merch = all.find(({ block }) => block.type === 'merch');
   const main = [
     '<section class="band dark" aria-labelledby="t-ayuda"><div class="wrap">',
     kicker(0, 'Cómo ayudar'),
     `<h1 id="t-ayuda" class="big">${escapeHtml(title)}</h1>`,
     '</div></section>',
-    '<section class="band light" aria-label="Formas de ayudar"><div class="wrap">',
+    '<section class="band light" aria-labelledby="t-formas"><div class="wrap">',
     kicker(1, 'Elige cómo'),
-    `<div class="help-blocks">\n${blocks.join('\n')}\n</div>`,
+    '<h2 id="t-formas" class="big">Formas de ayudar</h2>',
+    `<div class="faq help-accordion">\n${items.join('\n')}\n</div>`,
     '</div></section>',
+    ...(merch ? [renderMerchSection(merch.block, merch.i, ctx, 2)] : []),
   ].join('\n');
   return renderLayout({ title, currentSection: 'ayuda', config, content, main });
 }

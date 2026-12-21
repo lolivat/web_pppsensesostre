@@ -114,6 +114,7 @@ function validateHelpBlocks(helpBlocks) {
     if (!HELP_BLOCK_TYPES.includes(block.type)) fail(`${base}.type`, `expected one of ${HELP_BLOCK_TYPES.join(', ')}.`);
     requireString(block.titleKey, `${base}.titleKey`);
     requireString(block.textKey, `${base}.textKey`);
+    if (Object.hasOwn(block, 'summaryKey')) requireString(block.summaryKey, `${base}.summaryKey`);
 
     if (block.type === 'donate') {
       validateSubBlocks(block.subBlocks, `${base}.subBlocks`);

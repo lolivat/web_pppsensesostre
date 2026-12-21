@@ -48,17 +48,20 @@
   "help": {
     "acoge": {
       "title": { "text": "Acoge", "status": "borrador" },
-      "text": { "text": "Abre tu casa a un perro mientras encuentra su familia definitiva. Unas semanas en un hogar le cambian la vida y nos ayudan a conocerle mejor.", "status": "borrador" },
+      "summary": { "text": "abre tu casa a un perro mientras encuentra su familia definitiva", "status": "borrador" },
+      "text": { "text": "Unas semanas en un hogar le cambian la vida y nos ayudan a conocerle mejor. No tendrás que preocuparte por los gastos: el refugio se hace cargo de los gastos veterinarios y médicos y, si el perro necesita una alimentación especial, también de su comida.", "status": "borrador" },
       "formLabel": { "text": "Quiero acoger", "status": "borrador" }
     },
     "adopta": {
       "title": { "text": "Adopta", "status": "borrador" },
-      "text": { "text": "Dale un hogar para siempre a uno de nuestros peludos. Te devolverá cada gesto de cariño multiplicado.", "status": "borrador" },
+      "summary": { "text": "dale un hogar para siempre a uno de nuestros peludos", "status": "borrador" },
+      "text": { "text": "Te devolverá cada gesto de cariño multiplicado. Te contamos paso a paso cómo es el proceso de adopción.", "status": "borrador" },
       "label": { "text": "Cómo adoptar", "status": "borrador" }
     },
     "dona": {
       "title": { "text": "Dona", "status": "borrador" },
-      "text": { "text": "Cada euro se convierte en pienso, visitas al veterinario y una cama caliente mientras esperan a su familia.", "status": "borrador" },
+      "summary": { "text": "cada euro se convierte en pienso, visitas al veterinario y una cama caliente", "status": "borrador" },
+      "text": { "text": "Tu ayuda les cuida mientras esperan a su familia. Elige la forma que mejor te vaya:", "status": "borrador" },
       "bizum": {
         "title": { "text": "Bizum", "status": "borrador" },
         "text": { "text": "La forma más rápida de ayudar. Envía tu Bizum con este concepto y llegará directo a los perros.", "status": "borrador" }
@@ -80,16 +83,18 @@
       }
     },
     "merch": {
-      "title": { "text": "Llévate nuestro merch", "status": "borrador" },
+      "title": { "text": "Merchandising", "status": "borrador" },
       "text": { "text": "Lleva a nuestros peludos contigo. Todo lo que recaudamos va para los perros del refugio.", "status": "borrador" }
     },
     "wishlist": {
       "title": { "text": "Lista de deseos de Animals Sense Sostre", "status": "borrador" },
-      "text": { "text": "Elige un regalo de nuestra lista de deseos y llegará directo al refugio. Ellos no podrán darte las gracias con palabras, pero lo notarás.", "status": "borrador" }
+      "summary": { "text": "elige un regalo de nuestra lista de Amazon y llegará directo al refugio", "status": "borrador" },
+      "text": { "text": "Ellos no podrán darte las gracias con palabras, pero lo notarás.", "status": "borrador" }
     },
     "venAAyudar": {
       "title": { "text": "Ven a ayudar", "status": "borrador" },
-      "text": { "text": "Únete a la manada: paseos, juegos y mucho cariño. Unas horas tuyas son el mejor momento de su semana.", "status": "borrador" }
+      "summary": { "text": "únete a la manada para pasear, jugar y dar mucho cariño", "status": "borrador" },
+      "text": { "text": "Unas horas tuyas son el mejor momento de su semana. Rellena el formulario y te contamos cómo empezar.", "status": "borrador" }
     }
   },
   "faq": [
