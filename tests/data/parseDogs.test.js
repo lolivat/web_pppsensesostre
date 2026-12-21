@@ -55,7 +55,7 @@ describe('parseDogRows', () => {
   it('names every missing required header and no present one', () => {
     const error = catchError(() => parseDogRows([['Nombre', 'Tamaño', 'Descripción']], BUILD_DATE));
     expect(error).toBeInstanceOf(InvalidDogDataError);
-    expect(error.message).toBe('Missing required column(s) in the Sheet: Sexo, Raza, Año de llegada');
+    expect(error.message).toBe('Missing required column(s) in the Sheet: Sexo, Año de llegada');
   });
 
   it('skips rows without Nombre with a missing-name warning', () => {
@@ -101,5 +101,14 @@ describe('parseDogRows', () => {
     expect(error.message).toContain('row 4 (Toby): "2030"');
     expect(error.message).toContain('row 5 (Nube): "hembrita"');
     expect(error.message).not.toContain('row 3');
+  });
+});
+
+describe('optional Raza column', () => {
+  it('parses a Sheet without a Raza column and leaves breed empty', () => {
+    const rows = [['Nombre', 'Sexo', 'Edad', 'Año de llegada', 'Tamaño', 'Descripción'], ['Pollito', 'Macho', '10', '2020', 'grande', 'osito']];
+    const { dogs } = parseDogRows(rows, BUILD_DATE);
+    expect(dogs).toHaveLength(1);
+    expect(dogs[0].breed).toBe('');
   });
 });

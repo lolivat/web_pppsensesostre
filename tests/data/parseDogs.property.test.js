@@ -99,12 +99,14 @@ const ageCell = fc.oneof(validAge, invalidAge, blank);
 /** Header layout: shuffled required headers (as variants), optional headers and extra columns. */
 const layoutArb = fc
   .record({
+    withBreed: fc.boolean(),
     withAge: fc.boolean(),
     withInstagram: fc.boolean(),
     extras: fc.array(extraHeader, { maxLength: 3 }),
   })
-  .chain(({ withAge, withInstagram, extras }) => {
+  .chain(({ withBreed, withAge, withInstagram, extras }) => {
     const canon = [...REQUIRED_HEADERS];
+    if (withBreed) canon.push('Raza');
     if (withAge) canon.push('Edad');
     if (withInstagram) canon.push('Instagram');
     const cols = [...canon.map((h) => ({ canon: h })), ...extras.map((e) => ({ extra: e }))];
@@ -116,6 +118,7 @@ const layoutArb = fc
       return {
         columns: shuffled,
         header: shuffled.map((c) => (c.canon ? variantByCanon[c.canon] : c.extra)),
+        withBreed,
         withAge,
         withInstagram,
       };
@@ -174,7 +177,7 @@ describe('Feature: ppp-sense-sostre-website, Property 6: Sheet row parsing prese
             expect(dog.id).toBe(normalizeName(r.name));
             expect(dog.sex).toBe(normalizeName(r.sex));
             expect(dog.size).toBe(r.size.trim());
-            expect(dog.breed).toBe(r.breed.trim());
+            expect(dog.breed).toBe(layout.withBreed ? r.breed.trim() : '');
             expect(dog.arrivalYear).toBe(Number(r.arrivalYear.trim()));
             expect(dog.description).toBe(r.description.trim());
             const ig = layout.withInstagram ? r.instagram.trim() : '';
@@ -234,13 +237,13 @@ describe('Feature: ppp-sense-sostre-website, Property 6: Sheet row parsing prese
     }
   });
 
-  it('fails the demo sheet naming Sexo, Raza and Año de llegada', () => {
+  it('fails the demo sheet naming Sexo and Año de llegada (Raza is optional)', () => {
     const error = catchError(() =>
       parseDogRows([['Nombre', 'Edad', 'Tamaño', 'Descripción'], ['Luna', '3', 'Mediano', 'Dulce']], new Date(Date.UTC(2026, 0, 1))),
     );
     expect(error).toBeInstanceOf(InvalidDogDataError);
     expect(error.message).toMatch(/Sexo/);
-    expect(error.message).toMatch(/Raza/);
+    expect(error.message).not.toMatch(/Raza/);
     expect(error.message).toMatch(/Año de llegada/);
     expect(error.message).not.toMatch(/Nombre|Tamaño|Descripción/);
   });

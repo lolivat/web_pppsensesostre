@@ -103,10 +103,9 @@ function renderInstagram(dog, embedUrl) {
 const fact = (label, value) => `<div><dt>${label}</dt><dd>${escapeHtml(value)}</dd></div>`;
 
 function renderFacts(dog) {
-  const rows = [
-    fact('Raza', dog.breed),
-    fact('Sexo', SEX_LABELS[dog.sex] ?? dog.sex),
-  ];
+  const rows = [];
+  if (dog.breed) rows.push(fact('Raza', dog.breed));
+  rows.push(fact('Sexo', SEX_LABELS[dog.sex] ?? dog.sex));
   if (hasAge(dog)) rows.push(fact('Edad', formatAge(dog.age)));
   rows.push(fact('Tamaño', dog.size));
   return `<dl class="facts">${rows.join('')}</dl>`;

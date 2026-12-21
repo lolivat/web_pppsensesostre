@@ -541,7 +541,7 @@ h2.big {
 @media (min-width: 900px) {
   .home {
     grid-template-columns: 1fr 1fr;
-    align-items: end;
+    align-items: center;
     gap: 3rem;
   }
 
