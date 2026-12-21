@@ -140,7 +140,18 @@ describe('rendered demo site: security invariants', () => {
     expect(logged.join('\n')).not.toContain(FAKE_SECRET);
   });
 
-  it('publishes no volunteer photos while the grid is off', () => {
-    expect(files.some((f) => f.includes('voluntario'))).toBe(false);
+  it('publishes volunteer photos (grid on, written consent) without captions from camera file names', () => {
+    expect(files.some((f) => f.includes('voluntario'))).toBe(true);
+    const manada = Object.fromEntries(pages)['manada.html'];
+    expect(manada).toContain('class="volunteer-grid"');
+    expect(manada).not.toMatch(/IMG|<figcaption>/);
+    expect(manada).toContain('alt="Voluntaria o voluntario de PPP Sense Sostre"');
+  });
+
+  it('renders the Ayúdanos accordion collapsed and the three merch boxes', () => {
+    const ayuda = Object.fromEntries(pages)['ayuda.html'];
+    expect(ayuda.match(/<details class="faq-item help-item /g)?.length).toBeGreaterThanOrEqual(4);
+    expect(ayuda).not.toMatch(/<details[^>]* open/);
+    expect(ayuda.match(/<li class="merch-card"><img [^>]*alt="[^"]+"/g)).toHaveLength(3);
   });
 });

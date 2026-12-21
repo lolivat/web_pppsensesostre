@@ -8,7 +8,7 @@ import path from 'node:path';
 import fc from 'fast-check';
 import sharp from 'sharp';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { processSitePhotos, volunteerCaption } from '../../src/images/sitePhotos.js';
+import { looksLikeHumanName, processSitePhotos, volunteerCaption } from '../../src/images/sitePhotos.js';
 import { normalizeName } from '../../src/matching/normalizeName.js';
 
 // Characters chosen to stress the caption rule and path safety.
@@ -30,7 +30,8 @@ function expectedCaption(name) {
   if (name.startsWith('_')) return '';
   const dot = name.lastIndexOf('.');
   const base = dot >= 0 ? name.slice(0, dot) : name;
-  return base.split('_').join(' ').split(/\s+/).filter(Boolean).join(' ');
+  const caption = base.split('_').join(' ').split(/\s+/).filter(Boolean).join(' ');
+  return looksLikeHumanName(caption) ? caption : '';
 }
 
 describe('Property 46: volunteerCaption', () => {
@@ -46,6 +47,38 @@ describe('Property 46: volunteerCaption', () => {
       }),
       { numRuns: 500 },
     );
+  });
+});
+
+describe('volunteerCaption: only human-looking names become captions (owner data 2026-12)', () => {
+  it('keeps names', () => {
+    expect(volunteerCaption('Marta.jpg')).toBe('Marta');
+    expect(volunteerCaption('Marta_y_Pau.jpeg')).toBe('Marta y Pau');
+    expect(volunteerCaption('José Luis.png')).toBe('José Luis');
+  });
+
+  it('drops camera, phone and UUID file names', () => {
+    for (const name of [
+      'IMG_0815.jpeg',
+      'IMG_ABCD.jpeg',
+      '31A78667-A710-440D-AF92-397DD1EC032E_1_105_c.jpeg',
+      'PXL_20260815_101010.jpg',
+      'DSC0001.JPG',
+      'dscf_foto.jpg',
+      'WhatsApp Image 2026-08-01.jpeg',
+      'Marta2.jpg',
+      'foto.jpg',
+      'a<b>.jpg',
+    ]) {
+      expect(volunteerCaption(name), name).toBe('');
+    }
+  });
+
+  it('looksLikeHumanName rejects digits and generated prefixes', () => {
+    expect(looksLikeHumanName('Pau')).toBe(true);
+    expect(looksLikeHumanName('IMG')).toBe(false);
+    expect(looksLikeHumanName('Ana 2')).toBe(false);
+    expect(looksLikeHumanName('')).toBe(false);
   });
 });
 

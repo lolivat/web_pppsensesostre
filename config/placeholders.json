@@ -103,6 +103,6 @@
   },
   "logoPath": "assets/placeholder-logo.svg",
   "volunteerGrid": {
-    "enabled": false
+    "enabled": true
   }
 }

@@ -40,9 +40,28 @@ export function selectImagesOnly(folderLabel, files) {
   return { images, warnings };
 }
 
+// Camera, phone and app prefixes of generated file names (IMG_0815.jpeg, PXL_2026..., WhatsApp Image ...).
+const GENERATED_NAME_PREFIX = /^(img|dsc|dscn|dscf|pxl|mvimg|vid|pic|photo|foto|image|imagen|screenshot|captura|whatsapp|signal|telegram)(\b|[\s_-]|$)/i;
+// Letters (any script, with combining accents), separated by single spaces, hyphens or apostrophes.
+const HUMAN_NAME = /^[\p{L}\p{M}]+(?:[ '\u2019-][\p{L}\p{M}]+)*$/u;
+
+/**
+ * True when a caption looks like one or more human first names ("Marta", "Marta y Pau", "José Luis"):
+ * letters and spaces only, no digits, not a camera/phone generated name, at most 60 characters.
+ * Generated names such as IMG_0815 or a UUID never pass (they contain digits or a camera prefix).
+ * @param {string} caption
+ */
+export function looksLikeHumanName(caption) {
+  if (typeof caption !== 'string') return false;
+  const value = caption.normalize('NFC');
+  return value.length > 0 && value.length <= 60 && HUMAN_NAME.test(value) && !GENERATED_NAME_PREFIX.test(value);
+}
+
 /**
  * Volunteer_Caption from a Drive file name. Pure.
  * '' when the name starts with '_'; otherwise drop the last extension, '_' -> ' ', collapse whitespace, trim.
+ * The result is kept only when it looks like a human name (looksLikeHumanName); otherwise '' (no visible
+ * caption, generic alt), so names like IMG_0815.jpeg or a UUID are never shown (owner data 2026-12).
  *
  * @param {string} fileName
  * @returns {string}
@@ -51,7 +70,8 @@ export function volunteerCaption(fileName) {
   if (typeof fileName !== 'string' || fileName.startsWith('_')) return '';
   const dot = fileName.lastIndexOf('.');
   const base = dot >= 0 ? fileName.slice(0, dot) : fileName;
-  return base.replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
+  const caption = base.replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
+  return looksLikeHumanName(caption) ? caption : '';
 }
 
 function compareByNormalizedName(a, b) {
