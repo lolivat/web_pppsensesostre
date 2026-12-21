@@ -156,6 +156,11 @@ export function validatePlaceholderConfig(config, content) {
   const forms = requireObject(config.forms, 'forms');
   for (const key of REQUIRED_FORMS) requireString(forms[key], `forms.${key}`);
   requireObject(config.amazonWishlist, 'amazonWishlist');
+  if (config.moreInfoForm !== undefined) {
+    const form = requireObject(config.moreInfoForm, 'moreInfoForm');
+    requireString(form.url, 'moreInfoForm.url');
+    if (form.dogNameEntry !== undefined) requireString(form.dogNameEntry, 'moreInfoForm.dogNameEntry');
+  }
 
   validateHelpBlocks(config.helpBlocks);
   validateDonations(config.donations);

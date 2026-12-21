@@ -6,6 +6,7 @@ import {
   buildMoreInfoLink,
   buildFosterContactLink,
   buildAdoptionContactLink,
+  buildMoreInfoFormLink,
   ADOPTION_SUBJECT,
 } from '../src/domain/contactLinks.js';
 
@@ -68,5 +69,30 @@ describe('specific links', () => {
     expect(url).toBe(
       `mailto:adopciones.ass%40gmail.com?bcc=ppp.sensesostre%40gmail.com&subject=${encodeURIComponent(ADOPTION_SUBJECT)}`,
     );
+  });
+});
+
+describe('buildMoreInfoFormLink (Cuéntame más -> Google Form)', () => {
+  const url = 'https://docs.google.com/forms/d/abc/viewform';
+
+  it('pre-fills the percent-encoded dog name when the entry id is known', () => {
+    expect(buildMoreInfoFormLink({ url, dogNameEntry: 'entry.123456' }, 'Roïbos & Co')).toBe(
+      `${url}?usp=pp_url&entry.123456=Ro%C3%AFbos%20%26%20Co`,
+    );
+    expect(buildMoreInfoFormLink({ url: `${url}?hl=es`, dogNameEntry: 'entry.1' }, 'Pollito')).toBe(
+      `${url}?hl=es&usp=pp_url&entry.1=Pollito`,
+    );
+  });
+
+  it('keeps the plain form link when the entry id is a placeholder or malformed', () => {
+    for (const dogNameEntry of ['entry.PLACEHOLDER', 'entry.1&x=y', '', undefined]) {
+      expect(buildMoreInfoFormLink({ url, dogNameEntry }, 'Pollito')).toBe(url);
+    }
+  });
+
+  it('returns null (mailto fallback) without a usable https form URL', () => {
+    expect(buildMoreInfoFormLink(undefined, 'Pollito')).toBeNull();
+    expect(buildMoreInfoFormLink({ url: 'https://forms.google.com/PLACEHOLDER' }, 'Pollito')).toBeNull();
+    expect(buildMoreInfoFormLink({ url: 'http://example.org/form', dogNameEntry: 'entry.1' }, 'Pollito')).toBeNull();
   });
 });

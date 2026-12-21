@@ -248,7 +248,7 @@ describe('Whole generated site', () => {
   const site = renderSite();
 
   it('opens every Google Form link in a new tab (Requirements 7.1, 7.4, 7.6)', () => {
-    const formUrls = [config.forms.adoption, config.forms.foster, config.forms.volunteer].map(escapeHtml);
+    const formUrls = [config.forms.adoption, config.forms.foster, config.forms.volunteer, config.moreInfoForm.url].map(escapeHtml);
     const seen = new Set();
     for (const [name, html] of Object.entries(site)) {
       for (const tag of anchors(html)) {

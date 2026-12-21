@@ -25,6 +25,10 @@
     "foster": "https://forms.google.com/PLACEHOLDER_FOSTER",
     "volunteer": "https://forms.gle/1dnnH9YYvGz8Ch7y8"
   },
+  "moreInfoForm": {
+    "url": "https://docs.google.com/forms/d/1jJfBrIuhgOOZN24wueIYRG88FUtBDv_Hy7SicqT0QZM/viewform",
+    "dogNameEntry": "entry.PLACEHOLDER"
+  },
   "amazonWishlist": {
     "url": "https://www.amazon.es/hz/wishlist/ls/1NMRGCHD5OHNP/ref=hz_ls_biz_ex"
   },

@@ -61,6 +61,12 @@
       "required": ["url"],
       "properties": { "url": { "$ref": "#/$defs/httpsUrl" } }
     },
+    "moreInfoForm": {
+      "type": "object",
+      "$comment": "Optional. Google Form opened by the 'Cuéntame más' button of each Dog_Page (new tab). dogNameEntry is the pre-fill id of the dog-name question (entry.<digits>); any other value skips the pre-fill. Without this object, or with a placeholder url, the button is a mailto.",
+      "required": ["url"],
+      "properties": { "url": { "type": "string", "pattern": "^https://" }, "dogNameEntry": { "type": "string" } }
+    },
     "helpBlocks": {
       "type": "array",
       "minItems": 1,

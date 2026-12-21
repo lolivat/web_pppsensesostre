@@ -144,6 +144,9 @@ export function assertConfigUrls(config, content) {
 
   assertHttps(getPath(config, 'amazonWishlist.url'), 'amazonWishlist.url');
 
+  const moreInfoUrl = getPath(config, 'moreInfoForm.url');
+  if (isPresent(moreInfoUrl)) assertHttps(moreInfoUrl, 'moreInfoForm.url');
+
   const bizumUrl = getPath(config, 'donations.bizum.url');
   if (isPresent(bizumUrl)) assertHttps(bizumUrl, 'donations.bizum.url');
 
