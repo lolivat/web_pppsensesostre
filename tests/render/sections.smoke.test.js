@@ -98,7 +98,7 @@ describe('section pages smoke test', () => {
 
   it('renders the help blocks in configuration order', () => {
     const html = pages['ayuda.html'];
-    const order = ['help-item help-acoge', 'help-item help-links', 'help-item help-donate', 'help-merch'].map((c) => html.indexOf(c));
+    const order = ['help-item help-type-acoge', 'help-item help-type-links', 'help-item help-type-donate', 'help-merch'].map((c) => html.indexOf(c));
     expect(order.every((i, k) => i > 0 && (k === 0 || i > order[k - 1]))).toBe(true);
     expect(html).toContain('mailto:ppp.sensesostre%40gmail.com?subject=Quiero%20ser%20casa%20de%20acogida');
     expect(html).toContain('<a class="btn btn-solid" href="adopta.html">');

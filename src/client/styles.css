@@ -1438,3 +1438,8 @@ video,
 .merch-card .help-links {
   margin-top: .75rem;
 }
+
+/* Accordion summary text fills the row so the +/− always sits at the right edge */
+.help-accordion .help-summary {
+  flex: 1;
+}

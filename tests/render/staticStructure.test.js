@@ -52,7 +52,7 @@ const block = (html, type) => {
   const re =
     type === 'merch'
       ? /<section class="band light help-merch"[\s\S]*?<\/section>/
-      : new RegExp(`<details class="faq-item help-item help-${type}"[\\s\\S]*?</details>`);
+      : new RegExp(`<details class="faq-item help-item help-type-${type}"[\\s\\S]*?</details>`);
   const m = html.match(re);
   return m ? m[0] : '';
 };

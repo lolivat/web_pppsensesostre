@@ -298,7 +298,7 @@ function renderHelpBlock(block, index, ctx) {
       throw new ConfigError(`Unknown help block type in field helpBlocks[${index}].type`);
   }
   return (
-    `<details class="faq-item help-item help-${block.type}" id="help-${index}">` +
+    `<details class="faq-item help-item help-type-${block.type}" id="help-${index}">` +
     `${renderHelpSummary(block, content)}<div class="faq-answer">${text}\n${body}</div></details>`
   );
 }
