@@ -21,10 +21,10 @@ export const FRAME_ORIGINS = Object.freeze({
 
 const ALLOWED_FRAME_ORIGINS = Object.values(FRAME_ORIGINS);
 
-/** Navigation_Bar items in order (Requirement 12.1); labels come from navLabels. */
+/** Navigation_Bar items in order (Requirement 12.1; owner 2026-12: dogs before people); labels come from navLabels. */
 export const NAV_ITEMS = Object.freeze([
-  Object.freeze({ section: 'manada', href: 'manada.html', labelKey: 'whoWeAre' }),
   Object.freeze({ section: 'perros', href: 'perros.html', labelKey: 'dogs' }),
+  Object.freeze({ section: 'manada', href: 'manada.html', labelKey: 'whoWeAre' }),
   Object.freeze({ section: 'adopta', href: 'adopta.html', labelKey: 'adoption' }),
   Object.freeze({ section: 'ayuda', href: 'ayuda.html', labelKey: 'help' }),
   Object.freeze({ section: 'faq', href: 'faq.html', labelKey: 'faq' }),

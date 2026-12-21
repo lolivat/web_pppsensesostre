@@ -59,6 +59,13 @@ describe('section pages smoke test', () => {
     expect(pages['ayuda.html']).toContain('<a href="ayuda.html" aria-current="page">');
   });
 
+  it('lists the dogs tab before the people tab in the navigation (owner request 2026-12)', () => {
+    const nav = pages['ayuda.html'].match(/<nav id="site-nav"[\s\S]*?<\/nav>/)[0];
+    const hrefs = [...nav.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+    expect(hrefs).toEqual(['perros.html', 'manada.html', 'adopta.html', 'ayuda.html', 'faq.html']);
+    expect(nav.indexOf('Nuestros peludos')).toBeLessThan(nav.indexOf('Las personas'));
+  });
+
   it('renders the catalog cards, filters and escaped names', () => {
     const html = pages['perros.html'];
     expect(html).toContain('href="dogs/roibos.html"');
