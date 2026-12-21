@@ -8,7 +8,7 @@ const RUNS = { numRuns: 300 };
 
 const ALLOWED_EXTS = MEDIA_ALLOWLIST.map((e) => e.extension);
 const ALLOWED_MIMES = [...new Set(MEDIA_ALLOWLIST.map((e) => e.mimeType))];
-const FORBIDDEN_EXTS = ['pdf', 'docx', 'txt', 'zip', 'exe', 'svg', 'html', 'heic', 'heif', 'mov', 'gif', 'js', 'avi', ''];
+const FORBIDDEN_EXTS = ['pdf', 'docx', 'txt', 'zip', 'exe', 'svg', 'html', 'heic', 'heif', 'gif', 'js', 'avi', ''];
 const OTHER_MIMES = [
   'application/pdf',
   'image/svg+xml',
@@ -18,7 +18,6 @@ const OTHER_MIMES = [
   'application/x-msdownload',
   'image/heic',
   'image/heif',
-  'video/quicktime',
   'image/gif',
   'IMAGE/JPEG',
   'image/jpeg ',
@@ -117,24 +116,20 @@ describe('Property 40: media allowlist (security)', () => {
     );
   });
 
-  it('ignores any .mov file (any case) and any video/quicktime entry with reason mov-unsupported', () => {
+  it('accepts .mov (any case) only with video/quicktime, and video/quicktime only with .mov', () => {
     // Folder and HEIC checks take precedence by design, so they are excluded from the generated counterpart.
-    const notFolderOrHeicMime = mimeType.filter(
-      (m) => m !== FOLDER_MIME_TYPE && !/^image\/hei[cf]/i.test(m),
-    );
-    const movExt = mixedCase('mov');
+    const notFolderOrHeicMime = mimeType.filter((m) => m !== FOLDER_MIME_TYPE && !/^image\/hei[cf]/i.test(m));
     fc.assert(
-      fc.property(basePart, movExt, notFolderOrHeicMime, (base, ext, mime) => {
+      fc.property(basePart, mixedCase('mov'), notFolderOrHeicMime, (base, ext, mime) => {
         const result = classifyMedia({ name: `${base || 'x'}.${ext}`, mimeType: mime });
-        expect(result).toEqual({ kind: 'ignored', reason: 'mov-unsupported' });
+        expect(result.kind).toBe(mime === 'video/quicktime' ? 'video' : 'ignored');
       }),
       RUNS,
     );
-    const notHeicName = fileName.filter((n) => !/\.hei[cf]$/i.test(n));
+    const notMovOrHeicName = fileName.filter((n) => !/\.(hei[cf]|mov)$/i.test(n));
     fc.assert(
-      fc.property(notHeicName, (name) => {
-        const result = classifyMedia({ name, mimeType: 'video/quicktime' });
-        expect(result).toEqual({ kind: 'ignored', reason: 'mov-unsupported' });
+      fc.property(notMovOrHeicName, (name) => {
+        expect(classifyMedia({ name, mimeType: 'video/quicktime' }).kind).toBe('ignored');
       }),
       RUNS,
     );
