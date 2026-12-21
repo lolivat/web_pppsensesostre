@@ -266,6 +266,6 @@ describe('Whole generated site', () => {
       for (const phrase of banned) expect(lower.includes(phrase.toLowerCase()), `${name} contains "${phrase}"`).toBe(false);
     }
     expect(config.navLabels.help).toBe('Ayúdanos');
-    expect(config.navLabels.dogs).toBe('Nuestros besties');
+    expect(config.navLabels.dogs).toBe('Nuestros peludos');
   });
 });

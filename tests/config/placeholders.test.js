@@ -46,8 +46,8 @@ describe('default Placeholder_Config', () => {
 
   it('has the default navigation labels', () => {
     expect(NAV_LABEL_KEYS.map((key) => DEFAULT_CONFIG.navLabels[key])).toEqual([
-      'Nuestra manada',
-      'Nuestros besties',
+      'Las personas',
+      'Nuestros peludos',
       'Adóptame',
       'Ayúdanos',
       'FAQ',

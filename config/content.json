@@ -4,7 +4,7 @@
   },
   "home": {
     "headline": { "text": "Detrás de cada etiqueta hay un perro que solo quiere un sofá y alguien a quien querer.", "status": "borrador" },
-    "cta": { "text": "Conoce a nuestros besties", "status": "borrador" },
+    "cta": { "text": "Conoce a nuestros peludos", "status": "borrador" },
     "heroAlt": { "text": "Perros del refugio Animals Sense Sostre esperando una familia", "status": "borrador" }
   },
   "manada": {
@@ -19,14 +19,14 @@
       ]
     },
     "siguesInteresado": {
-      "text": { "text": "Rellena el formulario de voluntariado y nos pondremos en contacto contigo para contarte cómo empezar. Hay un bestie esperando su paseo.", "status": "borrador" },
+      "text": { "text": "Rellena el formulario de voluntariado y nos pondremos en contacto contigo para contarte cómo empezar. Hay un peludo esperando su paseo.", "status": "borrador" },
       "button": { "text": "Quiero ser voluntario/a", "status": "borrador" }
     }
   },
   "adoptionSteps": [
     {
       "title": { "text": "Conócelos", "status": "borrador" },
-      "description": { "text": "Mira las fichas de nuestros besties y descubre quién encaja contigo.", "status": "borrador" }
+      "description": { "text": "Mira las fichas de nuestros peludos y descubre quién encaja contigo.", "status": "borrador" }
     },
     {
       "title": { "text": "Rellena el formulario", "status": "borrador" },
@@ -42,7 +42,7 @@
     },
     {
       "title": { "text": "¡Bienvenido a casa!", "status": "borrador" },
-      "description": { "text": "Tu bestie empieza su nueva vida contigo. Seguimos a tu lado para lo que necesites.", "status": "borrador" }
+      "description": { "text": "Tu peludo empieza su nueva vida contigo. Seguimos a tu lado para lo que necesites.", "status": "borrador" }
     }
   ],
   "help": {
@@ -53,7 +53,7 @@
     },
     "adopta": {
       "title": { "text": "Adopta", "status": "borrador" },
-      "text": { "text": "Dale un hogar para siempre a uno de nuestros besties. Te devolverá cada gesto de cariño multiplicado.", "status": "borrador" },
+      "text": { "text": "Dale un hogar para siempre a uno de nuestros peludos. Te devolverá cada gesto de cariño multiplicado.", "status": "borrador" },
       "label": { "text": "Cómo adoptar", "status": "borrador" }
     },
     "dona": {
@@ -81,7 +81,7 @@
     },
     "merch": {
       "title": { "text": "Llévate nuestro merch", "status": "borrador" },
-      "text": { "text": "Lleva a nuestros besties contigo. Todo lo que recaudamos va para los perros del refugio.", "status": "borrador" }
+      "text": { "text": "Lleva a nuestros peludos contigo. Todo lo que recaudamos va para los perros del refugio.", "status": "borrador" }
     },
     "wishlist": {
       "title": { "text": "Lista de deseos de Animals Sense Sostre", "status": "borrador" },

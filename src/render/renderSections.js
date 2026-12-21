@@ -93,7 +93,7 @@ export function renderDogCard(dog, { rootPrefix = '' } = {}) {
 }
 
 /**
- * perros.html ("Nuestros besties"): Filter_Panel, hidden "no dogs found" message and one Dog_Card per dog.
+ * perros.html ("Nuestros peludos"): Filter_Panel, hidden "no dogs found" message and one Dog_Card per dog.
  * @param {{ dogs: object[], config: object, content: object }} params
  */
 export function renderCatalogPage({ dogs, config, content }) {
@@ -106,7 +106,7 @@ export function renderCatalogPage({ dogs, config, content }) {
     `<h1 id="t-perros" class="big">${escapeHtml(title)}</h1>`,
     '</div></section>',
     '<section class="band light" aria-label="Catálogo de perros"><div class="wrap">',
-    kicker(1, 'Encuentra a tu bestie'),
+    kicker(1, 'Encuentra a tu peludo'),
     renderFilterPanel(list),
     `<p class="no-results" id="no-results" role="status"${noResultsHidden}>${NO_RESULTS_TEXT}</p>`,
     `<ul class="grid dog-grid" id="dog-grid">${list.map((dog) => renderDogCard(dog)).join('\n')}</ul>`,

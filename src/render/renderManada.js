@@ -58,7 +58,7 @@ export function renderVolunteerGrid(volunteerPhotos) {
 }
 
 /**
- * manada.html ("Nuestra manada").
+ * manada.html ("Las personas").
  * @param {{ config: object, content: object, volunteerPhotos?: object[] }} params
  * @returns {string}
  */
