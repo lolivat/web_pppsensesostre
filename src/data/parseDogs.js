@@ -7,9 +7,9 @@ import { parseArrivalYear, MIN_ARRIVAL_YEAR } from '../domain/arrivalYear.js';
 import { computeTimeRange } from '../domain/timeRange.js';
 
 /** Required headers, in the order used in error messages. */
-export const REQUIRED_HEADERS = Object.freeze(['Nombre', 'Sexo', 'Tamaño', 'Raza', 'Año de llegada', 'Descripción']);
-/** Optional headers. */
-export const OPTIONAL_HEADERS = Object.freeze(['Edad', 'Instagram']);
+export const REQUIRED_HEADERS = Object.freeze(['Nombre', 'Sexo', 'Tamaño', 'Año de llegada', 'Descripción']);
+/** Optional headers (Raza became optional on 2026-12-21: the owner's Sheet has no breed column). */
+export const OPTIONAL_HEADERS = Object.freeze(['Raza', 'Edad', 'Instagram']);
 
 const FIELD_BY_HEADER = Object.freeze({
   Nombre: 'name',

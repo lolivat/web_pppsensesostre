@@ -46,8 +46,8 @@ describe('default Placeholder_Config', () => {
 
   it('has the default navigation labels', () => {
     expect(NAV_LABEL_KEYS.map((key) => DEFAULT_CONFIG.navLabels[key])).toEqual([
-      'Nuestra manada',
-      'Nuestros besties',
+      'Las personas',
+      'Nuestros peludos',
       'Adóptame',
       'Ayúdanos',
       'FAQ',
@@ -183,9 +183,9 @@ describe('donations.bank.iban', () => {
   });
 });
 
-describe('volunteerGrid flag (owner decision D2)', () => {
-  it('is off in the committed config', () => {
-    expect(JSON.parse(readFileSync(new URL('../../config/placeholders.json', import.meta.url), 'utf8')).volunteerGrid.enabled).toBe(false);
+describe('volunteerGrid flag (owner decisions D2, D13)', () => {
+  it('is on in the committed config (D13)', () => {
+    expect(JSON.parse(readFileSync(new URL('../../config/placeholders.json', import.meta.url), 'utf8')).volunteerGrid.enabled).toBe(true); // owner confirmed written consent on 2026-12-21
   });
 
   it('is optional and must be a boolean when present', () => {

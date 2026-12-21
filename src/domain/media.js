@@ -17,12 +17,15 @@ export const MEDIA_ALLOWLIST = Object.freeze([
   Object.freeze({ extension: 'webp', mimeType: 'image/webp', kind: 'image' }),
   Object.freeze({ extension: 'mp4', mimeType: 'video/mp4', kind: 'video' }),
   Object.freeze({ extension: 'webm', mimeType: 'video/webm', kind: 'video' }),
+  // iPhone videos: transcoded with ffmpeg to H.264/AAC MP4 (max 720p, metadata removed) before publishing.
+  Object.freeze({ extension: 'mov', mimeType: 'video/quicktime', kind: 'video', transcodeTo: 'mp4' }),
 ]);
+
+/** Largest MOV source accepted for transcoding; the 50/100 MiB policy applies to the MP4 output. */
+export const MOV_SOURCE_MAX_BYTES = 500 * MiB;
 
 const HEIC_EXTENSIONS = new Set(['heic', 'heif']);
 const HEIC_MIME_TYPES = new Set(['image/heic', 'image/heif', 'image/heic-sequence', 'image/heif-sequence']);
-const MOV_EXTENSIONS = new Set(['mov']);
-const MOV_MIME_TYPES = new Set(['video/quicktime']);
 
 const ALLOWED_MIME_TYPES = new Set(MEDIA_ALLOWLIST.map((e) => e.mimeType));
 
@@ -60,9 +63,6 @@ export function classifyMedia(file) {
   if (mimeType === FOLDER_MIME_TYPE) return { kind: 'ignored', reason: 'folder' };
   if (HEIC_EXTENSIONS.has(ext) || HEIC_MIME_TYPES.has(mimeType.toLowerCase())) {
     return { kind: 'ignored', reason: 'heic-unsupported' };
-  }
-  if (MOV_EXTENSIONS.has(ext) || MOV_MIME_TYPES.has(mimeType.toLowerCase())) {
-    return { kind: 'ignored', reason: 'mov-unsupported' };
   }
 
   const entry = allowlistEntryForExtension(ext);

@@ -59,6 +59,13 @@ describe('section pages smoke test', () => {
     expect(pages['ayuda.html']).toContain('<a href="ayuda.html" aria-current="page">');
   });
 
+  it('lists the dogs tab before the people tab in the navigation (owner request 2026-12)', () => {
+    const nav = pages['ayuda.html'].match(/<nav id="site-nav"[\s\S]*?<\/nav>/)[0];
+    const hrefs = [...nav.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+    expect(hrefs).toEqual(['perros.html', 'manada.html', 'adopta.html', 'ayuda.html', 'faq.html']);
+    expect(nav.indexOf('Nuestros peludos')).toBeLessThan(nav.indexOf('Las personas'));
+  });
+
   it('renders the catalog cards, filters and escaped names', () => {
     const html = pages['perros.html'];
     expect(html).toContain('href="dogs/roibos.html"');
@@ -91,7 +98,7 @@ describe('section pages smoke test', () => {
 
   it('renders the help blocks in configuration order', () => {
     const html = pages['ayuda.html'];
-    const order = ['help-acoge', 'help-links', 'help-donate', 'help-merch'].map((c) => html.indexOf(`help-block ${c}`));
+    const order = ['help-item help-type-acoge', 'help-item help-type-links', 'help-item help-type-donate', 'help-merch'].map((c) => html.indexOf(c));
     expect(order.every((i, k) => i > 0 && (k === 0 || i > order[k - 1]))).toBe(true);
     expect(html).toContain('mailto:ppp.sensesostre%40gmail.com?subject=Quiero%20ser%20casa%20de%20acogida');
     expect(html).toContain('<a class="btn btn-solid" href="adopta.html">');
@@ -100,7 +107,7 @@ describe('section pages smoke test', () => {
     expect(html).toContain('<ul class="material-list">');
     expect(html).toContain('Donar por Bizum');
     expect(html).toContain('href="https://forms.gle/1dnnH9YYvGz8Ch7y8" target="_blank" rel="noopener noreferrer">Ven al refugio</a>');
-    for (const label of ['Calendario', 'Tote bag', 'Sudadera']) expect(html).toContain(`>${label}</a>`);
+    for (const label of ['sudaderas', 'calendarios', 'tote bags']) expect(html).toContain(`>Comprar ${label}</a>`);
   });
 });
 

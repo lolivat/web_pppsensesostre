@@ -9,7 +9,7 @@ import { renderPhotoImg } from './renderSections.js';
 import { isPlaceholder } from '../domain/placeholder.js';
 
 /** Alternative text of a Volunteer_Photo whose Volunteer_Caption is empty (Requirement 8.11). */
-export const DEFAULT_VOLUNTEER_ALT = 'Voluntario/a de Animals Sense Sostre';
+export const DEFAULT_VOLUNTEER_ALT = 'Voluntaria o voluntario de PPP Sense Sostre';
 export const INSTAGRAM_BUTTON_TEXT = 'Conoce nuestro día a día';
 export const INSTAGRAM_FEED_TITLE = 'Instagram de PPP Sense Sostre';
 const VOLUNTEER_SIZES = '(min-width: 768px) 25vw, 50vw';
@@ -58,7 +58,7 @@ export function renderVolunteerGrid(volunteerPhotos) {
 }
 
 /**
- * manada.html ("Nuestra manada").
+ * manada.html ("Las personas").
  * @param {{ config: object, content: object, volunteerPhotos?: object[] }} params
  * @returns {string}
  */

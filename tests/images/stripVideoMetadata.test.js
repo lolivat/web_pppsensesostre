@@ -7,7 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { describe, expect, it } from 'vitest';
-import { stripVideoMetadata } from '../../src/images/stripVideoMetadata.js';
+import { stripVideoMetadata, transcodeMovToMp4 } from '../../src/images/stripVideoMetadata.js';
 import { processDogVideos } from '../../src/images/videoPipeline.js';
 
 const run = promisify(execFile);
@@ -48,4 +48,60 @@ describe('stripVideoMetadata', () => {
       await rm(outDir, { recursive: true, force: true });
     }
   });
+});
+
+/** Generates a short QuickTime .mov (H.264 + AAC) carrying fake location and title tags. */
+async function makeMov(width, height) {
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'ppp-mov-'));
+  try {
+    const file = path.join(dir, 'clip.mov');
+    await run('ffmpeg', [
+      '-v', 'error', '-y',
+      '-f', 'lavfi', '-i', `testsrc=size=${width}x${height}:rate=10:duration=1`,
+      '-f', 'lavfi', '-i', 'sine=frequency=440:duration=1',
+      '-c:v', 'libx264', '-preset', 'ultrafast', '-c:a', 'aac', '-shortest',
+      '-metadata', 'location=+41.3851+002.1734/', '-metadata', 'title=demo-secret-title',
+      '-metadata', 'com.apple.quicktime.location.ISO6709=+41.3851+002.1734/',
+      file,
+    ]);
+    return await readFile(file);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+}
+
+describe('transcodeMovToMp4 (iPhone .mov)', () => {
+  it('outputs an H.264/AAC mp4 with no location or title, shorter side capped at 720', async () => {
+    const mov = await makeMov(1440, 1080);
+    expect(await probe(mov, 'format_tags')).toMatch(/location|demo-secret-title/);
+    const out = await transcodeMovToMp4(mov);
+    expect(await probe(out, 'format_tags:stream_tags')).not.toMatch(/location|41\.3851|demo-secret-title/);
+    const streams = JSON.parse(await probe(out, 'stream=codec_name,width,height,pix_fmt')).streams;
+    const video = streams.find((st) => st.width);
+    expect(video).toMatchObject({ codec_name: 'h264', width: 960, height: 720, pix_fmt: 'yuv420p' });
+    expect(streams.some((st) => st.codec_name === 'aac')).toBe(true);
+    expect(JSON.parse(await probe(out, 'format=format_name')).format.format_name).toContain('mp4');
+  }, 60_000);
+
+  it('never upscales a small portrait video', async () => {
+    const out = await transcodeMovToMp4(await makeMov(360, 640));
+    const video = JSON.parse(await probe(out, 'stream=width,height')).streams.find((st) => st.width);
+    expect(video).toMatchObject({ width: 360, height: 640 });
+  }, 60_000);
+
+  it('publishes a .mov from a dog folder as .mp4 through processDogVideos', async () => {
+    const outDir = await mkdtemp(path.join(os.tmpdir(), 'ppp-video-'));
+    try {
+      const mov = await makeMov(640, 360);
+      const driveClient = { downloadFile: async () => mov };
+      const videos = [{ id: 'v1', name: 'IMG_0815.MOV', mimeType: 'video/quicktime', size: mov.length }];
+      const res = await processDogVideos({ dogName: 'Pollito', slug: 'pollito', videos, driveClient, outDir });
+      expect(res.warnings).toEqual([]);
+      expect(res.videos).toEqual([{ path: 'videos/pollito-1.mp4', mimeType: 'video/mp4', sizeBytes: expect.any(Number) }]);
+      const published = await readFile(path.join(outDir, 'videos/pollito-1.mp4'));
+      expect(published.includes('demo-secret-title')).toBe(false);
+    } finally {
+      await rm(outDir, { recursive: true, force: true });
+    }
+  }, 60_000);
 });

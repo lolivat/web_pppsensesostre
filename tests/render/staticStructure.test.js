@@ -49,7 +49,11 @@ function renderSite() {
 
 const anchors = (html) => html.match(/<a [^>]*>/g) ?? [];
 const block = (html, type) => {
-  const m = html.match(new RegExp(`<section class="help-block help-${type}"[\\s\\S]*?</section>(?=\\n<section class="help-block|\\n</div>)`));
+  const re =
+    type === 'merch'
+      ? /<section class="band light help-merch"[\s\S]*?<\/section>/
+      : new RegExp(`<details class="faq-item help-item help-type-${type}"[\\s\\S]*?</details>`);
+  const m = html.match(re);
   return m ? m[0] : '';
 };
 
@@ -133,17 +137,30 @@ describe('Adoption page (Requirements 13.1, 13.3, 13.5 to 13.7)', () => {
 
 describe('How_To_Help page (Requirements 14.4, 14.15, 14.23, 14.24, 14.27 to 14.30, 14.32)', () => {
   const html = renderHelpPage({ config, content });
-  const titles = [...html.matchAll(/<section class="help-block [^"]+"[^>]*><h2 id="help-\d+">([^<]+)<\/h2>/g)].map((m) => m[1]);
+  const titles = [...html.matchAll(/<details class="faq-item help-item [^"]+"[^>]*><summary><span class="help-summary"><strong>([^<]+)<\/strong>/g)].map((m) => m[1]);
 
-  it('has the default block order Acoge, Adopta, Dona, Merch, Amazon wish list, Ven a ayudar', () => {
-    expect(titles).toEqual([
-      'Acoge',
-      'Adopta',
-      'Dona',
-      'Llévate nuestro merch',
-      'Lista de deseos de Animals Sense Sostre',
-      'Ven a ayudar',
-    ]);
+  it('has the accordion order Acoge, Adopta, Dona, Amazon wish list, Ven a ayudar, then the merch section', () => {
+    expect(titles).toEqual(['Acoge', 'Adopta', 'Dona', 'Lista de deseos de Animals Sense Sostre', 'Ven a ayudar']);
+    expect(html.indexOf('help-merch')).toBeGreaterThan(html.lastIndexOf('<details'));
+    expect(html).toContain('<h2 id="t-merch" class="big">Merchandising</h2>');
+  });
+
+  it('uses the FAQ accordion markup: collapsed <details> with bold title and brief summary', () => {
+    expect(html).toContain('<div class="faq help-accordion">');
+    expect(html).not.toMatch(/<details[^>]* open/);
+    expect(html).toContain(
+      '<summary><span class="help-summary"><strong>Acoge</strong>: abre tu casa a un perro mientras encuentra su familia definitiva</span></summary>',
+    );
+    const acoge = block(html, 'acoge');
+    expect(acoge).toContain('Unas semanas en un hogar le cambian la vida');
+    expect(acoge).toContain('gastos veterinarios y médicos');
+    expect(acoge).toContain('alimentación especial');
+  });
+
+  it('keeps the Bizum and IBAN copy buttons inside the Dona accordion item', () => {
+    const dona = block(html, 'donate');
+    expect(dona).toContain('data-copy-target="bizum-identifier"');
+    expect(dona).toContain('data-copy-target="bank-iban"');
   });
 
   it('has the Dona sub-blocks in the order Bizum, transferencia, Material', () => {
@@ -178,10 +195,12 @@ describe('How_To_Help page (Requirements 14.4, 14.15, 14.23, 14.24, 14.27 to 14.
     expect(tag).not.toContain('target=');
   });
 
-  it('has the three merch buttons opening in a new tab', () => {
+  it('has the three merch boxes (sudaderas, calendarios, tote bags) with image, title and a buy link in a new tab', () => {
     const merch = block(html, 'merch');
-    for (const label of ['Calendario', 'Tote bag', 'Sudadera']) {
-      expect(merch).toMatch(new RegExp(`<a [^>]*${EXTERNAL}>${label}</a>`));
+    const titles = [...merch.matchAll(/<li class="merch-card"><img [^>]*alt="[^"]+"[^>]*><h3>([^<]+)<\/h3>/g)].map((m) => m[1]);
+    expect(titles).toEqual(['Sudaderas', 'Calendarios', 'Tote bags']);
+    for (const label of ['sudaderas', 'calendarios', 'tote bags']) {
+      expect(merch).toMatch(new RegExp(`<a [^>]*${EXTERNAL}>Comprar ${label}</a>`));
     }
   });
 
@@ -211,8 +230,9 @@ describe('Placeholder values are hidden (owner decision D5)', () => {
     }
   });
 
-  it('hides the merch block and the Bizum and bank rows, keeps the material list and the foster mailto', () => {
-    expect(help).not.toContain('help-merch');
+  it('shows the merch boxes without buy links, hides the Bizum and bank rows, keeps the material list and the foster mailto', () => {
+    expect(help.match(/<li class="merch-card">/g)).toHaveLength(3);
+    expect(help).not.toContain('>Comprar ');
     expect(help).not.toContain('help-bizum');
     expect(help).not.toContain('help-bank');
     expect(help).toContain('help-material');
@@ -228,7 +248,7 @@ describe('Whole generated site', () => {
   const site = renderSite();
 
   it('opens every Google Form link in a new tab (Requirements 7.1, 7.4, 7.6)', () => {
-    const formUrls = [config.forms.adoption, config.forms.foster, config.forms.volunteer].map(escapeHtml);
+    const formUrls = [config.forms.adoption, config.forms.foster, config.forms.volunteer, config.moreInfoForm.url].map(escapeHtml);
     const seen = new Set();
     for (const [name, html] of Object.entries(site)) {
       for (const tag of anchors(html)) {
@@ -266,6 +286,6 @@ describe('Whole generated site', () => {
       for (const phrase of banned) expect(lower.includes(phrase.toLowerCase()), `${name} contains "${phrase}"`).toBe(false);
     }
     expect(config.navLabels.help).toBe('Ayúdanos');
-    expect(config.navLabels.dogs).toBe('Nuestros besties');
+    expect(config.navLabels.dogs).toBe('Nuestros peludos');
   });
 });

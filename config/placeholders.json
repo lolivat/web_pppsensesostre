@@ -1,7 +1,7 @@
 {
   "navLabels": {
-    "whoWeAre": "Nuestra manada",
-    "dogs": "Nuestros besties",
+    "whoWeAre": "Las personas",
+    "dogs": "Nuestros peludos",
     "adoption": "Adóptame",
     "help": "Ayúdanos",
     "faq": "FAQ"
@@ -25,6 +25,10 @@
     "foster": "https://forms.google.com/PLACEHOLDER_FOSTER",
     "volunteer": "https://forms.gle/1dnnH9YYvGz8Ch7y8"
   },
+  "moreInfoForm": {
+    "url": "https://docs.google.com/forms/d/1jJfBrIuhgOOZN24wueIYRG88FUtBDv_Hy7SicqT0QZM/viewform",
+    "dogNameEntry": "entry.PLACEHOLDER"
+  },
   "amazonWishlist": {
     "url": "https://www.amazon.es/hz/wishlist/ls/1NMRGCHD5OHNP/ref=hz_ls_biz_ex"
   },
@@ -32,18 +36,21 @@
     {
       "type": "acoge",
       "titleKey": "help.acoge.title",
+      "summaryKey": "help.acoge.summary",
       "textKey": "help.acoge.text",
       "links": [{ "labelKey": "help.acoge.formLabel", "urlFrom": "forms.foster" }]
     },
     {
       "type": "links",
       "titleKey": "help.adopta.title",
+      "summaryKey": "help.adopta.summary",
       "textKey": "help.adopta.text",
       "links": [{ "labelKey": "help.adopta.label", "page": "adopta.html" }]
     },
     {
       "type": "donate",
       "titleKey": "help.dona.title",
+      "summaryKey": "help.dona.summary",
       "textKey": "help.dona.text",
       "subBlocks": [
         { "type": "bizum", "titleKey": "help.dona.bizum.title", "textKey": "help.dona.bizum.text" },
@@ -61,20 +68,22 @@
       "titleKey": "help.merch.title",
       "textKey": "help.merch.text",
       "links": [
+        { "label": "Sudadera", "url": "https://example.org/PLACEHOLDER_MERCH_SUDADERA" },
         { "label": "Calendario", "url": "https://example.org/PLACEHOLDER_MERCH_CALENDARIO" },
-        { "label": "Tote bag", "url": "https://example.org/PLACEHOLDER_MERCH_TOTE" },
-        { "label": "Sudadera", "url": "https://example.org/PLACEHOLDER_MERCH_SUDADERA" }
+        { "label": "Tote bag", "url": "https://example.org/PLACEHOLDER_MERCH_TOTE" }
       ]
     },
     {
       "type": "links",
       "titleKey": "help.wishlist.title",
+      "summaryKey": "help.wishlist.summary",
       "textKey": "help.wishlist.text",
-      "links": [{ "label": "Lista de deseos de Animals Sense Sostre", "urlFrom": "amazonWishlist.url" }]
+      "links": [{ "label": "Ver la lista en Amazon", "urlFrom": "amazonWishlist.url" }]
     },
     {
       "type": "links",
       "titleKey": "help.venAAyudar.title",
+      "summaryKey": "help.venAAyudar.summary",
       "textKey": "help.venAAyudar.text",
       "links": [{ "label": "Ven al refugio", "urlFrom": "forms.volunteer" }]
     }
@@ -94,6 +103,6 @@
   },
   "logoPath": "assets/placeholder-logo.svg",
   "volunteerGrid": {
-    "enabled": false
+    "enabled": true
   }
 }

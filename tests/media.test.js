@@ -49,10 +49,10 @@ describe('classifyMedia', () => {
     expect(c('a.jpg', 'image/heif').reason).toBe('heic-unsupported');
   });
 
-  it('flags MOV by extension or video/quicktime', () => {
-    expect(c('IMG_2.MOV', 'video/quicktime').reason).toBe('mov-unsupported');
-    expect(c('a.mov', 'video/mp4').reason).toBe('mov-unsupported');
-    expect(c('a.mp4', 'video/quicktime').reason).toBe('mov-unsupported');
+  it('accepts MOV (video/quicktime) as a video to transcode; mismatched pairs are ignored', () => {
+    expect(c('IMG_2.MOV', 'video/quicktime')).toEqual({ kind: 'video', reason: 'allowed' });
+    expect(c('a.mov', 'video/mp4').reason).toBe('type-mismatch');
+    expect(c('a.mp4', 'video/quicktime').reason).toBe('type-mismatch');
   });
 
   it('recognises Drive folders', () => {

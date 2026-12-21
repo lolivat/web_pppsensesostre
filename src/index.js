@@ -2,12 +2,15 @@
 // CLI entry point (task 11.1).
 //   Real build:  PERIOD=202612 GOOGLE_...=... node src/index.js
 //   Demo build:  node src/index.js --demo   (fixtures in demo/, no secrets; PERIOD optional)
+//   Local build: node src/index.js --local <dir>  or  LOCAL_DATA_DIR=<dir>  (real data from a local folder,
+//                no Google access; see src/data/localAdapters.js; PERIOD defaults to the current month)
 // Exits non-zero with a descriptive (redacted) message on any error.
 
 import { pathToFileURL } from 'node:url';
 import { loadSecrets } from './config/loadConfig.js';
 import { createDemoDriveClient, createDemoSheetsClient, DEMO_IDS, DEMO_PERIOD } from './data/demoAdapters.js';
 import { buildDriveApi, createDriveClient } from './data/driveClient.js';
+import { createLocalAdapters, currentPeriod } from './data/localAdapters.js';
 import { createSheetsClient, parseServiceAccountKey } from './data/sheetsClient.js';
 import { InvalidDogDataError } from './errors.js';
 import { redact } from './report/redact.js';
@@ -20,6 +23,13 @@ import { runBuild } from './build.js';
 export function prepareBuild({ argv, env }) {
   const demo = argv.includes('--demo') || env.DEMO === 'true';
   const outDir = env.OUT_DIR || 'dist';
+  const localFlag = argv.indexOf('--local');
+  const localDir = localFlag >= 0 ? argv[localFlag + 1] : env.LOCAL_DATA_DIR;
+  if (localFlag >= 0 && (!localDir || localDir.startsWith('--'))) throw new Error('--local needs a folder: --local <dir>');
+  if (!demo && localDir) {
+    const local = createLocalAdapters(localDir);
+    return { demo, local: true, period: env.PERIOD || currentPeriod(), ...local, secrets: [], outDir };
+  }
   if (demo) {
     return {
       demo,
@@ -68,7 +78,9 @@ export async function main({ argv = process.argv.slice(2), env = process.env, lo
     const prepared = prepareBuild({ argv, env });
     secrets = prepared.secrets;
     if (prepared.demo) log('Demo build: using the fixtures in demo/ (no Google access).');
-    await runBuild({ ...prepared, log, stepSummaryPath: env.GITHUB_STEP_SUMMARY || undefined });
+    if (prepared.local) log('Local build: reading the Sheet rows and photos from a local folder (no Google access).');
+    const { local, ...buildParams } = prepared;
+    await runBuild({ ...buildParams, log, stepSummaryPath: env.GITHUB_STEP_SUMMARY || undefined });
     return 0;
   } catch (error) {
     // Also hide raw secret env values if a failure happened before they were parsed.

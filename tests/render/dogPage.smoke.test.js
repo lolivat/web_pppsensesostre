@@ -73,12 +73,23 @@ describe('Dog_Page smoke test', () => {
     expect(html).toContain('Le encanta jugar');
     expect(html).toContain('<video class="dog-video" controls preload="metadata" playsinline');
     expect(html).toContain('<source src="../videos/roibos-2.webm" type="video/webm">');
-    expect(html).toContain('href="mailto:ppp.sensesostre%40gmail.com?subject=Quiero%20saber%20m%C3%A1s%20de%20Ro%C3%AFbos">Cuéntame más de él</a>');
+    expect(html).toContain(`href="${config.moreInfoForm.url}" target="_blank" rel="noopener noreferrer">Cuéntame más de él</a>`);
     expect(html).toMatch(/<iframe src="https:\/\/www\.instagram\.com\/p\/ABC123\/embed"[^>]*sandbox="[^"]+"[^>]*referrerpolicy="no-referrer"/);
     expect(html).toContain('frame-src https://www.instagram.com');
     for (const img of html.match(/<img [^>]*>/g).filter((tag) => tag.includes('images/roibos'))) {
       expect(img).toContain('Roïbos');
     }
+  });
+
+  it('links "Cuéntame más" to the Google Form with the dog name pre-filled, or to mailto without a form', () => {
+    const form = { url: 'https://docs.google.com/forms/d/abc/viewform', dogNameEntry: 'entry.42' };
+    const prefilled = renderDogPages({ dogs, config: { ...config, moreInfoForm: form }, content })['dogs/roibos.html'];
+    expect(prefilled).toContain(
+      'href="https://docs.google.com/forms/d/abc/viewform?usp=pp_url&amp;entry.42=Ro%C3%AFbos" target="_blank" rel="noopener noreferrer">Cuéntame más de él</a>',
+    );
+    const { moreInfoForm, ...noForm } = config;
+    const mail = renderDogPages({ dogs, config: noForm, content })['dogs/roibos.html'];
+    expect(mail).toContain('href="mailto:ppp.sensesostre%40gmail.com?subject=Quiero%20saber%20m%C3%A1s%20de%20Ro%C3%AFbos">Cuéntame más de él</a>');
   });
 
   it('renders a single static image without gallery controls for a one-photo dog', () => {

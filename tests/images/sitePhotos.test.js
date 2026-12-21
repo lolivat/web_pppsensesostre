@@ -70,7 +70,7 @@ describe('selectImagesOnly', () => {
     expect(warnings).toEqual([
       { type: 'skipped-file', folderLabel: 'hero', fileName: 'clip.mp4', reason: 'images-only' },
       { type: 'skipped-file', folderLabel: 'hero', fileName: 'iphone.heic', reason: 'heic-unsupported' },
-      { type: 'skipped-file', folderLabel: 'hero', fileName: 'iphone.mov', reason: 'mov-unsupported' },
+      { type: 'skipped-file', folderLabel: 'hero', fileName: 'iphone.mov', reason: 'images-only' },
       { type: 'skipped-file', folderLabel: 'hero', fileName: 'doc.pdf', reason: 'extension-not-allowed' },
       { type: 'nested-folder', dogName: 'hero', folderLabel: 'hero', folderName: 'subcarpeta' },
     ]);

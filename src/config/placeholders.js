@@ -114,6 +114,7 @@ function validateHelpBlocks(helpBlocks) {
     if (!HELP_BLOCK_TYPES.includes(block.type)) fail(`${base}.type`, `expected one of ${HELP_BLOCK_TYPES.join(', ')}.`);
     requireString(block.titleKey, `${base}.titleKey`);
     requireString(block.textKey, `${base}.textKey`);
+    if (Object.hasOwn(block, 'summaryKey')) requireString(block.summaryKey, `${base}.summaryKey`);
 
     if (block.type === 'donate') {
       validateSubBlocks(block.subBlocks, `${base}.subBlocks`);
@@ -155,6 +156,11 @@ export function validatePlaceholderConfig(config, content) {
   const forms = requireObject(config.forms, 'forms');
   for (const key of REQUIRED_FORMS) requireString(forms[key], `forms.${key}`);
   requireObject(config.amazonWishlist, 'amazonWishlist');
+  if (config.moreInfoForm !== undefined) {
+    const form = requireObject(config.moreInfoForm, 'moreInfoForm');
+    requireString(form.url, 'moreInfoForm.url');
+    if (form.dogNameEntry !== undefined) requireString(form.dogNameEntry, 'moreInfoForm.dogNameEntry');
+  }
 
   validateHelpBlocks(config.helpBlocks);
   validateDonations(config.donations);

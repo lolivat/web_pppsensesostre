@@ -1,6 +1,6 @@
 // Video pipeline (design section 9, Requirements 4.8, 4.9, 4.14, 17.1, 17.3 to 17.6, 17.10, 20.12, 20.15).
-// Receives the `videos` list that `selectMedia` produced for one dog (mp4/webm whose extension and
-// mimeType agree; every other file was already skipped from metadata and is never downloaded here).
+// Receives the `videos` list that `selectMedia` produced for one dog (mp4/webm/mov whose extension and
+// mimeType agree; mov is transcoded to mp4; every other file was already skipped from metadata and is never downloaded here).
 // Output names are built only from the Dog_Slug, a sequence number and the allowlist extension.
 import { mkdir, writeFile, readdir, lstat } from 'node:fs/promises';
 import path from 'node:path';
@@ -12,9 +12,10 @@ import {
   fileExtension,
   allowlistEntryForExtension,
   videoSizePolicy,
+  MOV_SOURCE_MAX_BYTES,
 } from '../domain/media.js';
 import { ValidationError } from '../errors.js';
-import { stripVideoMetadata } from './stripVideoMetadata.js';
+import { stripVideoMetadata, transcodeMovToMp4 } from './stripVideoMetadata.js';
 
 export const DEFAULT_OUT_DIR = 'dist';
 export const VIDEOS_SUBDIR = 'videos';
@@ -69,7 +70,15 @@ export function videoOutputPath(slug, n, extension) {
  *                     warnings: Array<object> }>}
  *          `path` is relative to `outDir` (e.g. `videos/luna-1.mp4`).
  */
-export async function processDogVideos({ dogName, slug, videos, driveClient, outDir = DEFAULT_OUT_DIR, stripMetadata = stripVideoMetadata }) {
+export async function processDogVideos({
+  dogName,
+  slug,
+  videos,
+  driveClient,
+  outDir = DEFAULT_OUT_DIR,
+  stripMetadata = stripVideoMetadata,
+  transcodeMov = transcodeMovToMp4,
+}) {
   assertSlug(slug);
   if (!driveClient || typeof driveClient.downloadFile !== 'function') {
     throw new Error('processDogVideos requires a Drive client with downloadFile.');
@@ -89,44 +98,72 @@ export async function processDogVideos({ dogName, slug, videos, driveClient, out
       continue;
     }
     const entry = allowlistEntryForExtension(fileExtension(fileName));
+    const transcode = entry.transcodeTo === 'mp4';
+    const output = transcode ? allowlistEntryForExtension('mp4') : entry;
 
     const declaredSize = file.size;
-    const policy = videoSizePolicy(declaredSize);
-    if (policy === 'exclude') {
+    if (transcode) {
+      // MOV sources are re-encoded (much smaller): only refuse unknown or huge sources before downloading.
+      const size = Number(declaredSize);
+      if (!Number.isFinite(size) || size < 0 || size > MOV_SOURCE_MAX_BYTES) {
+        warnings.push({ type: 'video-skipped', dogName, fileName, sizeBytes: Number.isFinite(size) ? size : 0 });
+        continue;
+      }
+    } else if (videoSizePolicy(declaredSize) === 'exclude') {
       warnings.push({ type: 'video-skipped', dogName, fileName, sizeBytes: Number.isFinite(Number(declaredSize)) ? Number(declaredSize) : 0 });
       continue;
     }
 
     const buffer = await driveClient.downloadFile(file.id);
-    const sizeBytes = buffer.length;
-    // The downloaded size is authoritative: re-apply the policy in case the metadata was wrong.
-    const actualPolicy = videoSizePolicy(sizeBytes);
-    if (actualPolicy === 'exclude') {
-      warnings.push({ type: 'video-skipped', dogName, fileName, sizeBytes });
-      continue;
-    }
-    if (actualPolicy === 'include-with-warning') {
-      warnings.push({ type: 'large-video', dogName, fileName, sizeBytes });
+
+    // Never publish a video with its metadata (it can hold the GPS location): skip it if this fails.
+    let cleaned;
+    if (transcode) {
+      // Transcoding also removes the metadata. Two attempts, then skip with a warning.
+      for (let attempt = 1; attempt <= 2 && cleaned === undefined; attempt += 1) {
+        try {
+          cleaned = await transcodeMov(buffer);
+        } catch {
+          // retried once below; then reported
+        }
+      }
+      if (cleaned === undefined) {
+        warnings.push({ type: 'video-transcode-failed', dogName, fileName });
+        continue;
+      }
+    } else {
+      // The downloaded size is authoritative: re-apply the policy in case the metadata was wrong.
+      if (videoSizePolicy(buffer.length) === 'exclude') {
+        warnings.push({ type: 'video-skipped', dogName, fileName, sizeBytes: buffer.length });
+        continue;
+      }
+      try {
+        cleaned = await stripMetadata(buffer, entry.extension);
+      } catch {
+        warnings.push({ type: 'video-metadata-failed', dogName, fileName });
+        continue;
+      }
     }
 
-    // Never publish a video with its metadata (it can hold the GPS location): skip it if stripping fails.
-    let cleaned;
-    try {
-      cleaned = await stripMetadata(buffer, entry.extension);
-    } catch {
-      warnings.push({ type: 'video-metadata-failed', dogName, fileName });
+    // Size policy on the published file.
+    const outPolicy = videoSizePolicy(cleaned.length);
+    if (outPolicy === 'exclude') {
+      warnings.push({ type: 'video-skipped', dogName, fileName, sizeBytes: cleaned.length });
       continue;
+    }
+    if (outPolicy === 'include-with-warning') {
+      warnings.push({ type: 'large-video', dogName, fileName, sizeBytes: cleaned.length });
     }
 
     n += 1;
-    const relPath = videoOutputPath(slug, n, entry.extension);
+    const relPath = videoOutputPath(slug, n, output.extension);
     const absPath = confinedPath(outDir, relPath);
     if (!created) {
       await mkdir(path.dirname(absPath), { recursive: true });
       created = true;
     }
     await writeFile(absPath, cleaned);
-    result.push({ path: relPath, mimeType: entry.mimeType, sizeBytes: cleaned.length });
+    result.push({ path: relPath, mimeType: output.mimeType, sizeBytes: cleaned.length });
   }
 
   return { videos: result, warnings };

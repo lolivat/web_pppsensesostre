@@ -81,3 +81,23 @@ export function buildAdoptionContactLink(adoption) {
   }
   return buildMailto({ to: adoption.to, bcc: adoption.bcc, subject: ADOPTION_SUBJECT });
 }
+
+/** Pre-fill field id of a Google Form question, for example "entry.123456789". */
+export const FORM_ENTRY_ID = /^entry\.\d+$/;
+
+/**
+ * Link of the "Cuéntame más" button to the Google Form, pre-filling the dog's name when the
+ * question id is known (`?usp=pp_url&entry.N=<name>`, name percent-encoded). Returns null when the
+ * form is not configured or its URL is still a placeholder, so the caller can fall back to mailto.
+ * A placeholder or malformed entry id only skips the pre-fill: the plain form link still works.
+ * @param {{ url?: string, dogNameEntry?: string } | undefined} form
+ * @param {string} dogName
+ * @returns {string | null}
+ */
+export function buildMoreInfoFormLink(form, dogName) {
+  if (!form || typeof form.url !== 'string' || !form.url.startsWith('https://') || /placeholder/i.test(form.url)) return null;
+  const entry = typeof form.dogNameEntry === 'string' ? form.dogNameEntry : '';
+  if (!FORM_ENTRY_ID.test(entry)) return form.url;
+  const sep = form.url.includes('?') ? '&' : '?';
+  return `${form.url}${sep}usp=pp_url&${entry}=${encodeURIComponent(String(dogName))}`;
+}

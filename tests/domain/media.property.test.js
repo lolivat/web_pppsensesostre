@@ -22,13 +22,13 @@ const PAIRS = {
   webp: { mimeType: 'image/webp', kind: 'image' },
   mp4: { mimeType: 'video/mp4', kind: 'video' },
   webm: { mimeType: 'video/webm', kind: 'video' },
+  mov: { mimeType: 'video/quicktime', kind: 'video' }, // transcoded to mp4 by the video pipeline
 };
 const IGNORED_REASONS = new Set([
   'extension-not-allowed',
   'mimetype-not-allowed',
   'type-mismatch',
   'heic-unsupported',
-  'mov-unsupported',
   'folder',
 ]);
 const KNOWN_MIME_TYPES = [
@@ -154,17 +154,15 @@ describe('Property 27: media classification', () => {
     );
   });
 
-  it('reports .mov and video/quicktime as mov-unsupported', () => {
+  it('accepts .mov only with video/quicktime (any case), as a video to transcode', () => {
     const notHeicOrFolder = (m) => m !== FOLDER_MIME_TYPE && !m.toLowerCase().startsWith('image/hei');
     const movByExt = fc
       .tuple(baseName, randomCase('mov'), mimeType.filter(notHeicOrFolder))
       .map(([b, e, m]) => ({ name: `${b}.${e}`, mimeType: m }));
-    const movByMime = fc
-      .tuple(fileName.filter((n) => !['heic', 'heif'].includes(oracleExtension(n))))
-      .map(([n]) => ({ name: n, mimeType: 'video/quicktime' }));
     fc.assert(
-      fc.property(fc.oneof(movByExt, movByMime), (file) => {
-        expect(classifyMedia(file)).toEqual({ kind: 'ignored', reason: 'mov-unsupported' });
+      fc.property(movByExt, (file) => {
+        const kind = file.mimeType === 'video/quicktime' ? 'video' : 'ignored';
+        expect(classifyMedia(file).kind).toBe(kind);
       }),
       RUNS,
     );

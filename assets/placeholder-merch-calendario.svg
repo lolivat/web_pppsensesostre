@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Calendario (imagen provisional)">
+  <rect x="0" y="0" width="400" height="400" fill="#e3e3e3"/>
+  <rect x="80" y="90" width="240" height="230" rx="8" fill="#8a8a8a"/>
+  <rect x="80" y="90" width="240" height="55" rx="8" fill="#5c5c5c"/>
+  <rect x="125" y="70" width="14" height="45" rx="7" fill="#5c5c5c"/>
+  <rect x="261" y="70" width="14" height="45" rx="7" fill="#5c5c5c"/>
+  <g fill="#e3e3e3">
+    <rect x="105" y="165" width="34" height="30"/><rect x="153" y="165" width="34" height="30"/><rect x="201" y="165" width="34" height="30"/><rect x="249" y="165" width="34" height="30"/>
+    <rect x="105" y="210" width="34" height="30"/><rect x="153" y="210" width="34" height="30"/><rect x="201" y="210" width="34" height="30"/><rect x="249" y="210" width="34" height="30"/>
+    <rect x="105" y="255" width="34" height="30"/><rect x="153" y="255" width="34" height="30"/><rect x="201" y="255" width="34" height="30"/>
+  </g>
+</svg>

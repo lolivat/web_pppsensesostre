@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Tote bag (imagen provisional)">
+  <rect x="0" y="0" width="400" height="400" fill="#e3e3e3"/>
+  <path d="M150 150 V110 Q150 60 200 60 Q250 60 250 110 V150" fill="none" stroke="#8a8a8a" stroke-width="14"/>
+  <path d="M100 140 H300 L320 340 H80 Z" fill="#8a8a8a"/>
+  <circle cx="200" cy="240" r="38" fill="none" stroke="#e3e3e3" stroke-width="8"/>
+</svg>

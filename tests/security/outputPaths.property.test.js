@@ -28,7 +28,7 @@ const ALLOWED = [
   ['WebM', 'video/webm'],
 ];
 const OTHER = [
-  ['mov', 'video/quicktime'],
+  ['mov', 'video/mp4'], // mismatched pair; real MOVs are transcoded (tests/images/videoPipeline.test.js)
   ['heic', 'image/heic'],
   ['pdf', 'application/pdf'],
   ['jpg', 'text/html'],

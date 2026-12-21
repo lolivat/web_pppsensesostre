@@ -541,7 +541,7 @@ h2.big {
 @media (min-width: 900px) {
   .home {
     grid-template-columns: 1fr 1fr;
-    align-items: end;
+    align-items: center;
     gap: 3rem;
   }
 
@@ -1378,4 +1378,68 @@ video,
   .hero-slide:not([hidden]) {
     animation: none;
   }
+}
+
+/* ---------- How_To_Help accordion and merch boxes (owner request 2026-12) ---------- */
+.help-accordion {
+  margin-top: 1.5rem;
+}
+
+.help-summary strong {
+  font-weight: 900;
+}
+
+.help-summary {
+  font-weight: 600;
+}
+
+.help-accordion .help-links {
+  margin-top: 1rem;
+}
+
+.help-accordion .help-sub:first-of-type {
+  margin-top: 1rem;
+}
+
+.merch-grid {
+  display: grid;
+  gap: 1.5rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .merch-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.merch-card {
+  min-width: 0;
+  padding: 1rem;
+  border: 3px solid var(--line);
+}
+
+.merch-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  margin-bottom: .75rem;
+}
+
+.merch-card h3 {
+  margin: 0;
+  font-size: clamp(1.2rem, 4vw, 1.5rem);
+}
+
+.merch-card .help-links {
+  margin-top: .75rem;
+}
+
+/* Accordion summary text fills the row so the +/− always sits at the right edge */
+.help-accordion .help-summary {
+  flex: 1;
 }

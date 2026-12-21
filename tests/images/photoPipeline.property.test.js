@@ -33,7 +33,7 @@ const KINDS = {
   corruptPng: { ext: 'png', mimeType: 'image/png', corrupt: 1, download: true, valid: false },
   corruptWebp: { ext: 'webp', mimeType: 'image/webp', corrupt: 2, download: true, valid: false },
   heic: { ext: 'heic', mimeType: 'image/heic', source: 'jpg', download: false },
-  mov: { ext: 'mov', mimeType: 'video/quicktime', source: 'jpg', download: false },
+  movMismatch: { ext: 'mov', mimeType: 'video/mp4', source: 'jpg', download: false }, // real MOVs are videos (transcoded)
   gif: { ext: 'gif', mimeType: 'image/gif', source: 'png', download: false },
   txt: { ext: 'txt', mimeType: 'text/plain', source: 'png', download: false },
   mismatch: { ext: 'png', mimeType: 'image/jpeg', source: 'jpg', download: false },

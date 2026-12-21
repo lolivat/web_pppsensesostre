@@ -71,6 +71,8 @@ export function formatWarning(warning) {
       return `Video "${warning.fileName}" for dog "${warning.dogName}" excluded: ${formatSize(warning.sizeBytes)} is over 100 MiB.`;
     case 'video-metadata-failed':
       return `Video "${warning.fileName}" for dog "${warning.dogName}" excluded: its metadata (date, location) could not be removed. Check that ffmpeg is installed.`;
+    case 'video-transcode-failed':
+      return `Video "${warning.fileName}" for dog "${warning.dogName}" excluded: the MOV could not be converted to MP4 (two attempts). Check that ffmpeg is installed, or export the video as MP4.`;
     case 'skipped-file':
       return skippedFileMessage(warning);
     case 'corrupt-image':

@@ -13,7 +13,7 @@
 //   figure.dog-photo > img                               exactly one photo (or the placeholder): no controls
 //   div.instagram-embed[data-instagram-embed] > iframe   only when embeds are enabled and the URL is valid
 
-import { buildMoreInfoLink, moreInfoLabel } from '../domain/contactLinks.js';
+import { buildMoreInfoFormLink, buildMoreInfoLink, moreInfoLabel } from '../domain/contactLinks.js';
 import { parseInstagramPostUrl } from '../security/urlPolicy.js';
 import { escapeHtml } from './escape.js';
 import { EXTERNAL_LINK_ATTRS, FRAME_ORIGINS, renderLayout } from './layout.js';
@@ -103,10 +103,9 @@ function renderInstagram(dog, embedUrl) {
 const fact = (label, value) => `<div><dt>${label}</dt><dd>${escapeHtml(value)}</dd></div>`;
 
 function renderFacts(dog) {
-  const rows = [
-    fact('Raza', dog.breed),
-    fact('Sexo', SEX_LABELS[dog.sex] ?? dog.sex),
-  ];
+  const rows = [];
+  if (dog.breed) rows.push(fact('Raza', dog.breed));
+  rows.push(fact('Sexo', SEX_LABELS[dog.sex] ?? dog.sex));
   if (hasAge(dog)) rows.push(fact('Edad', formatAge(dog.age)));
   rows.push(fact('Tamaño', dog.size));
   return `<dl class="facts">${rows.join('')}</dl>`;
@@ -119,7 +118,9 @@ function renderFacts(dog) {
  */
 export function renderDogPage({ dog, config, content }) {
   const embedUrl = dogInstagramEmbedUrl(dog, config);
-  const more = buildMoreInfoLink(config.contact.email, dog.name);
+  // Google Form (new tab, dog name pre-filled) when configured; otherwise the mailto fallback.
+  const formLink = buildMoreInfoFormLink(config.moreInfoForm, dog.name);
+  const more = formLink ?? buildMoreInfoLink(config.contact.email, dog.name);
   const media = [renderDogPhotos(dog), renderDogVideos(dog)].filter(Boolean).join('\n');
   const main = [
     '<section class="band dark" aria-labelledby="dog-name"><div class="wrap">',
@@ -131,7 +132,7 @@ export function renderDogPage({ dog, config, content }) {
     renderFacts(dog),
     `<p class="desc">${escapeHtml(dog.description)}</p>`,
     '<div class="actions">',
-    `<a class="btn btn-line" href="${escapeHtml(more)}">${escapeHtml(moreInfoLabel(dog.sex, dog.name))}</a>`,
+    `<a class="btn btn-line" href="${escapeHtml(more)}"${formLink ? EXTERNAL_LINK_ATTRS : ''}>${escapeHtml(moreInfoLabel(dog.sex, dog.name))}</a>`,
     `<a class="btn btn-solid" href="${escapeHtml(config.forms.adoption)}"${EXTERNAL_LINK_ATTRS}>Quiero adoptar</a>`,
     '</div>',
     `<a class="back-link" href="${ROOT}perros.html">Volver a ${escapeHtml(config.navLabels.dogs)}</a>`,

@@ -61,6 +61,12 @@
       "required": ["url"],
       "properties": { "url": { "$ref": "#/$defs/httpsUrl" } }
     },
+    "moreInfoForm": {
+      "type": "object",
+      "$comment": "Optional. Google Form opened by the 'Cuéntame más' button of each Dog_Page (new tab). dogNameEntry is the pre-fill id of the dog-name question (entry.<digits>); any other value skips the pre-fill. Without this object, or with a placeholder url, the button is a mailto.",
+      "required": ["url"],
+      "properties": { "url": { "type": "string", "pattern": "^https://" }, "dogNameEntry": { "type": "string" } }
+    },
     "helpBlocks": {
       "type": "array",
       "minItems": 1,
@@ -147,6 +153,7 @@
       "properties": {
         "type": { "enum": ["acoge", "donate", "merch", "links"] },
         "titleKey": { "$ref": "#/$defs/nonEmptyString" },
+        "summaryKey": { "$ref": "#/$defs/nonEmptyString", "$comment": "Optional brief sentence shown next to the bold title in the ayuda.html accordion." },
         "textKey": { "$ref": "#/$defs/nonEmptyString" },
         "links": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/helpLink" } },
         "subBlocks": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/helpSubBlock" } }

@@ -10,7 +10,8 @@
   "scripts": {
     "test": "vitest --run --passWithNoTests",
     "build": "node src/index.js",
-    "build:demo": "node src/index.js --demo"
+    "build:demo": "node src/index.js --demo",
+    "build:local": "node src/index.js --local"
   },
   "dependencies": {
     "googleapis": "191.0.0",

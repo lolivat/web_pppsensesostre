@@ -92,7 +92,7 @@ describe('default config/content.json drafts', () => {
     );
     const venKey = helpTitleKey((block) => (block.links ?? []).some((link) => link.urlFrom === 'forms.volunteer'));
 
-    expect(textAt(content, merchKey)).toBe('Llévate nuestro merch');
+    expect(textAt(content, merchKey)).toBe('Merchandising');
     expect(textAt(content, wishlistKey)).toBe('Lista de deseos de Animals Sense Sostre');
     expect(textAt(content, venKey)).toBe('Ven a ayudar');
   });

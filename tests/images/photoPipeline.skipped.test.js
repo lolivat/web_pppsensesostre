@@ -8,7 +8,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { FOLDER_MIME_TYPE } from '../../src/domain/media.js';
 import { buildDogMedia } from '../../src/images/photoPipeline.js';
 import { renderDogCard } from '../../src/render/renderSections.js';
-import { HEIC_HINT, MOV_HINT, formatWarning } from '../../src/report/warnings.js';
+import { HEIC_HINT, formatWarning } from '../../src/report/warnings.js';
 
 const dirs = [];
 afterEach(async () => {
@@ -79,7 +79,7 @@ describe('buildDogMedia: skipped files and warnings', () => {
       { id: 'svg', name: 'dibujo.svg', mimeType: 'image/svg+xml' },
       { id: 'html', name: 'pagina.html', mimeType: 'text/html' },
       { id: 'heic', name: 'IMG_0001.heic', mimeType: 'image/heic' },
-      { id: 'mov', name: 'IMG_0002.mov', mimeType: 'video/quicktime' },
+      { id: 'mov', name: 'IMG_0002.mov', mimeType: 'video/mp4' }, // mismatched pair (a real MOV is transcoded)
       { id: 'fakejpg', name: 'factura.jpg', mimeType: 'application/pdf' },
       { id: 'disguised', name: 'texto.png', mimeType: 'image/png' },
       { id: 'truncated', name: 'roto.jpg', mimeType: 'image/jpeg' },
@@ -142,11 +142,7 @@ describe('buildDogMedia: skipped files and warnings', () => {
     expect(heic).toMatch(/JPEG/);
     expect(heic).toContain('Formatos');
     expect(heic).toContain('Más compatible');
-    const mov = formatWarning(byName('IMG_0002.mov'));
-    expect(mov).toContain(MOV_HINT);
-    expect(mov).toMatch(/MP4/);
-    expect(mov).toContain('Más compatible');
-    expect(mov).toContain('H.264');
+    expect(byName('IMG_0002.mov')).toMatchObject({ type: 'skipped-file', reason: 'type-mismatch' });
 
     // No video was published either.
     expect(dogs[0].videos).toEqual([]);

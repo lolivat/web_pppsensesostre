@@ -50,13 +50,13 @@ Una fila por perro. La primera fila son los títulos de las columnas; el orden d
 
 ### Carpeta `voluntarios`
 
-- Ahora mismo **la web no muestra fotos de voluntarios** (está desactivado por privacidad). No hace falta subir nada aquí.
+- La página "Las personas" muestra las fotos de esta carpeta (hay consentimiento por escrito de los voluntarios). Solo se muestra un nombre si el archivo se llama como la persona (por ejemplo `Marta.jpg` o `Marta_y_Pau.jpg`); los archivos tipo `IMG_0815.jpeg` se publican sin nombre. Sube solo fotos de voluntarios que hayan dado su consentimiento.
 
 ### Formatos que funcionan
 
 - Fotos: **jpg, png, webp**.
 - Vídeos: **mp4, webm**. Mejor cortos (menos de 20 MB). Los de más de 50 MB dan aviso y los de más de 100 MB no se publican.
-- **iPhone:** las fotos HEIC y los vídeos MOV no se publican. Cambia en el iPhone *Ajustes > Cámara > Formatos > "Más compatible"*, o exporta la foto como JPEG y el vídeo como MP4.
+- **iPhone:** los vídeos MOV se convierten solos a MP4 (720p) al publicar. Las fotos HEIC no se publican: cambia en el iPhone *Ajustes > Cámara > Formatos > "Más compatible"*, o exporta la foto como JPEG.
 
 ## 3. Textos y enlaces de la web
 
@@ -88,7 +88,7 @@ Abre la ejecución en Actions: el **resumen** muestra cuántos perros, fotos y v
 | Aviso | Qué hacer |
 |---|---|
 | HEIC no soportado | Exporta la foto como JPEG o usa "Más compatible" en el iPhone |
-| MOV no soportado | Exporta el vídeo como MP4 o usa "Más compatible" |
+| Video "..." excluded: the MOV could not be converted to MP4 | Exporta el vídeo como MP4 y súbelo otra vez |
 | Folder "..." ignored: the name does not match YYYYMM_nombre | Renombra la carpeta como `AAAAMM_nombre` |
 | Folder "..." matches no dog in the Sheet | Revisa que el nombre de la carpeta y el de la hoja coincidan |
 | Dog "..." has no photos | Ese perro sale con una imagen genérica: añade una carpeta con fotos |
