@@ -74,7 +74,7 @@
       "titleKey": "help.wishlist.title",
       "summaryKey": "help.wishlist.summary",
       "textKey": "help.wishlist.text",
-      "links": [{ "label": "Lista de deseos de Animals Sense Sostre", "urlFrom": "amazonWishlist.url" }]
+      "links": [{ "label": "Ver la lista en Amazon", "urlFrom": "amazonWishlist.url" }]
     },
     {
       "type": "links",
