@@ -38,7 +38,7 @@ Hay que hacerlo una sola vez, antes de la primera publicación real:
   - `GOOGLE_SHEET_ID`: el ID de la hoja (la parte de la URL entre `/d/` y `/edit`).
   - `GOOGLE_PICTURES_FOLDER_ID`: el ID de la carpeta `pictures` (la parte final de la URL de la carpeta).
   - `GOOGLE_HERO_FOLDER_ID`: el ID de la carpeta del carrusel.
-  - `GOOGLE_VOLUNTEERS_FOLDER_ID`: el ID de la carpeta `voluntarios` (necesario aunque la cuadrícula de voluntarios esté desactivada).
+  - `GOOGLE_VOLUNTEERS_FOLDER_ID`: el ID de la carpeta `voluntarios`.
 - [ ] **GitHub Pages**: Settings > Pages > *Build and deployment* > Source: **GitHub Actions**.
 - [ ] **Aprobación obligatoria**: Settings > Environments > `github-pages` > *Required reviewers*: añadir a la persona responsable. Así cada publicación espera su aprobación. (El entorno aparece después de la primera ejecución de `build`; si no existe aún, crearlo con ese nombre.)
 - [ ] **Alertas de seguridad**: Settings > Code security > activar *Dependabot alerts*.

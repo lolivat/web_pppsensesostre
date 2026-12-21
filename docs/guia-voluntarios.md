@@ -50,7 +50,7 @@ Una fila por perro. La primera fila son los títulos de las columnas; el orden d
 
 ### Carpeta `voluntarios`
 
-- Ahora mismo **la web no muestra fotos de voluntarios** (está desactivado por privacidad). No hace falta subir nada aquí.
+- La página "Las personas" muestra las fotos de esta carpeta (hay consentimiento por escrito de los voluntarios). Solo se muestra un nombre si el archivo se llama como la persona (por ejemplo `Marta.jpg` o `Marta_y_Pau.jpg`); los archivos tipo `IMG_0815.jpeg` se publican sin nombre. Sube solo fotos de voluntarios que hayan dado su consentimiento.
 
 ### Formatos que funcionan
 

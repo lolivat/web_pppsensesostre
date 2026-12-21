@@ -3,6 +3,7 @@
 Read this first, then `SPEC-SUMMARY.md`. Never load the full `.kiro/specs/` files. Plan: "Lean task order" in `docs/spec-review.md`.
 
 ## Status
+- Iteration 2026-12 (Ayúdanos accordion, merch, renames, form link, volunteer grid, MOV) is on PR `feat/iteration-ayudanos`, waiting for the owner's preview. Do not merge without the owner's OK.
 - Steps 1-10 of the lean plan are done. All v1 implementation tasks are ticked; only deferred test tasks (8.x, 9.x) remain unticked on purpose.
 - Next: step 11, **owner hand-off and go-live** (owner only, see "Owner actions" below). Agents must not deploy to production or change domains/DNS without the owner's OK.
 
@@ -55,6 +56,28 @@ Read this first, then `SPEC-SUMMARY.md`. Never load the full `.kiro/specs/` file
 - `INSTALL.md`: removed outdated statements (no repo/lockfile, single test file, no video tools), added ffmpeg (optional) and the demo build.
 - Final checkpoint 12 ticked: 57 test files, 401 tests, all pass.
 
+### Iteration 2026-12 "Ayúdanos" (branch `feat/iteration-ayudanos`, PR for owner preview, not merged)
+- Renames: "Nuestra manada" -> "Las personas", "Nuestros besties" -> "Nuestros peludos", every "bestie(s)" -> "peludo(s)" (content.json, nav labels, catalog kicker, tests). File names/URLs unchanged (`manada.html`, `perros.html`).
+- Nav order: dogs tab (`perros.html`) before people tab (`manada.html`).
+- `ayuda.html`: help blocks are now an accordion with the FAQ markup/CSS (native `<details>`, collapsed, "+"/"−"): summary = **bold title** + brief sentence (`summaryKey` in `helpBlocks`, new `help.*.summary` keys, all "borrador"); the "+" shows the full text and the actions. Bizum/IBAN copy buttons and placeholder hiding unchanged. Acoge text now says the shelter covers vet/medical costs and special food. New `h2` "Formas de ayudar" keeps the heading order.
+- Merch: separate "Merchandising" section at the bottom with 3 boxes (Sudaderas, Calendarios, Tote bags), placeholder SVGs `assets/placeholder-merch-*.svg` with alt text; 3 columns from 768 px, 1 on mobile. Boxes always show; a "Comprar ..." link appears only when its URL in `placeholders.json` is no longer a placeholder.
+- Amazon wish list: real URL (was already in config); button label "Ver la lista en Amazon".
+- Dog page "Cuéntame más de él/ella": opens `moreInfoForm.url` (Google Form, new tab). Pre-fills the dog name (`?usp=pp_url&entry.N=<name>`, percent-encoded) once `moreInfoForm.dogNameEntry` holds the real `entry.<digits>` id; today it is `entry.PLACEHOLDER`, so the plain form link is used. Without `moreInfoForm` it falls back to the old mailto. A link needs no CSP change.
+- Volunteer grid on (D13). Captions only when the file name looks like a human name (letters/spaces, no digits, no IMG/DSC/PXL/WhatsApp... prefix); otherwise no caption and alt "Voluntaria o voluntario de PPP Sense Sostre". The real files (IMG_0815.jpeg, UUID names) therefore show no names.
+- iPhone `.mov` videos: accepted (`video/quicktime`) and transcoded with ffmpeg to H.264/AAC MP4, shorter side max 720 px (never upscaled), CRF 26, preset veryfast, `+faststart`, `-map_metadata -1`. Two attempts, then skipped with `video-transcode-failed`. MOV sources up to 500 MiB are accepted; the 50/100 MiB policy applies to the MP4 output. Tested with real ffmpeg (metadata gone, h264/aac, 960x720).
+- Folder matching is case/accent-insensitive (`normalizeName`): `202612_pollito` matches "Pollito" in the Sheet. File names inside the folder don't matter.
+- Local data mode for private previews (below).
+- Lighthouse not re-run: the lighthouse package is no longer cached in this session (Chrome is). The accordion reuses the FAQ markup, which scored 100; re-run on the preview.
+- Tests: 58 files, 421 tests, all pass. `npm run build:demo` works.
+
+## Private preview with real photos (no Google access)
+1. Make a folder outside the repo, or `local-data/` inside it (git-ignored), with:
+   - `dogs.json`: array of objects with the Sheet column names, e.g. `[{"Nombre":"Pollito","Sexo":"macho","Tamaño":"Grande","Raza":"...","Año de llegada":"2025","Descripción":"..."}]` (optional `Edad`, `Instagram`); or `dogs.csv` (File > Download > CSV of the Sheet).
+   - `pictures/YYYYMM_<dog>/...` (e.g. `pictures/202612_pollito/pollito_20260815.jpeg`, `.MOV` files too),
+   - `hero/...` (optional), `volunteers/...` (optional; `voluntarios/` also accepted).
+2. `npm run build:local -- <folder>` (or `LOCAL_DATA_DIR=<folder> npm run build`). `PERIOD` defaults to the current month; `OUT_DIR` defaults to `dist`. ffmpeg with libx264 is needed for the .MOV files.
+3. `cd dist && python3 -m http.server 8000` and open http://localhost:8000. Don't commit or publish the folder or `dist/`.
+
 ## Owner actions (step 11)
 1. Go through the "Checklist de configuración" in `README.md` (secrets, sharing as Viewer with the service account, Pages source = GitHub Actions, required reviewer on `github-pages`, Dependabot alerts).
 2. Run Actions > build with `demo` checked to preview, approve the deploy, and check the run went green (agents could not run or inspect Actions).
@@ -77,6 +100,13 @@ Read this first, then `SPEC-SUMMARY.md`. Never load the full `.kiro/specs/` file
 - D11: `ffmpeg` comes from the GitHub runner image (preinstalled on ubuntu-latest); no npm dependency added.
 
 - D12: the demo build is deployable through the same workflow (`demo: true`), so the owner can preview the site before the real data is ready. It shows fictional dogs marked [DEMO].
+
+- D13 (owner): volunteer photo grid on; owner confirmed written consent on 2026-12-21. Captions only from file names that look like human names (D2 superseded).
+- D14 (owner): nav order dogs then people; labels "Nuestros peludos" and "Las personas"; URLs kept.
+- D15: `ayuda.html` uses the FAQ accordion; merch shown as 3 boxes with placeholder images until real photos and links exist.
+- D16: "Cuéntame más" goes to the Google Form `1jJfBrIuhgOOZN24wueIYRG88FUtBDv_Hy7SicqT0QZM` (`/viewform`). The dog-name pre-fill id is unknown (the agent cannot reach docs.google.com): set `moreInfoForm.dogNameEntry` to `entry.<digits>` (Form > ⋮ > "Obtener enlace prellenado", type a name, copy the link, read the `entry.` number). Until then the link works without pre-fill. The Form must accept responses without sign-in to work for visitors.
+- D17: iPhone `.mov` is transcoded to MP4 (720p, CRF 26) instead of being skipped.
+- D18: `--local <dir>` / `LOCAL_DATA_DIR` build mode reuses the demo Drive adapter on a local folder; `local-data/` is git-ignored.
 
 ## Blockers
 - None.
